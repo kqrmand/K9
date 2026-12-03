@@ -723,7 +723,7 @@
   .toast.show{opacity:1;}
   .toast.error{background:var(--danger);}
 
-  /* ---------- Chunk (9500 chars) tab ---------- */
+  /* ---------- بەشی دەق (دەق دەرهێنەر) ---------- */
   .chunk-part{
     background:var(--surface-2);
     border:1px solid var(--border-soft);
@@ -739,14 +739,39 @@
   .field-label .count.ok{color:var(--ok);font-weight:600;}
   .field-label .count.bad{color:var(--danger);font-weight:600;}
 
-  /* ---------- Horizontal layout: بژار / هەڵەچن / دەق دەرهێنان ---------- */
-  #panel-extract.active, #panel-chunk.active, #panel-clean.active{
+  /* ---------- ڕاستنووس ---------- */
+  .rn-progress{height:6px;border-radius:6px;background:var(--border);overflow:hidden;margin-top:14px;}
+  .rn-progress > div{height:100%;width:0;background:var(--accent);transition:width .25s;}
+  .rn-settings{margin-top:16px;font-size:13px;}
+  .rn-settings summary{cursor:pointer;color:var(--text-faint);}
+  .rn-input{width:100%;box-sizing:border-box;padding:9px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text);font-family:var(--font-mono);font-size:13px;}
+  .rn-debug{max-height:220px;overflow:auto;white-space:pre-wrap;word-break:break-all;font-size:11.5px;padding:10px;border:1px dashed var(--border);border-radius:10px;color:var(--text-faint);margin:0;}
+  .rn-box{margin-top:10px;border:1px solid var(--border);border-radius:12px;background:var(--surface);overflow:hidden;}
+  .rn-box-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 10px;border-bottom:1px solid var(--border);font-size:13px;font-weight:600;color:var(--text);}
+  .rn-box-head .sp{flex:1;}
+  .rn-list{max-height:320px;overflow:auto;}
+  .rn-item{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-bottom:1px solid var(--border);cursor:pointer;font-size:14px;line-height:1.7;}
+  .rn-item:last-child{border-bottom:0;}
+  .rn-item input{margin-top:6px;flex:none;accent-color:var(--ok);}
+  .rn-item .rn-body{flex:1;min-width:0;}
+  .rn-item .rn-pos{display:block;font-size:11.5px;color:var(--text-faint);font-family:var(--font-mono);direction:ltr;text-align:right;}
+  .rn-item .rn-fix{font-weight:600;}
+  .rn-item del{background:var(--danger-soft);color:var(--danger);border-radius:4px;padding:0 4px;}
+  .rn-item ins{background:var(--ok-soft);color:var(--ok);text-decoration:none;border-radius:4px;padding:0 4px;}
+  .rn-item .rn-ctx{display:block;font-size:12.5px;color:var(--text-faint);}
+  .rn-item .rn-ctx mark{background:var(--accent-soft);color:var(--text);border-radius:3px;padding:0 2px;}
+  .rn-item.off{opacity:.5;}
+  .rn-item.off ins{text-decoration:line-through;}
+  .rn-empty{padding:12px;font-size:13px;color:var(--ok);}
+  .rn-err{padding:12px;font-size:13px;color:var(--danger);}
+  /* ---------- Horizontal layout: بژار / ڕاستنووس / دەق دەرهێنان ---------- */
+  #panel-extract.active, #panel-proof.active, #panel-clean.active{
     display:flex;
     flex-wrap:wrap;
     align-items:flex-start;
     gap:16px;
   }
-  #panel-extract > .card, #panel-chunk > .card, #panel-clean > .card{
+  #panel-extract > .card, #panel-proof > .card, #panel-clean > .card{
     flex:1 1 380px;
     min-width:0;
     margin-bottom:0;
@@ -769,7 +794,7 @@
   .hscroll::-webkit-scrollbar-thumb{background:var(--border);border-radius:var(--r-chip);}
   .hscroll::-webkit-scrollbar-track{background:transparent;}
 
-  #extractPairsContainer, #chunkPairsContainer, #cleanRowsList{
+  #extractPairsContainer, #cleanRowsList{
     display:flex;
     flex-wrap:nowrap;
     align-items:flex-start;
@@ -782,11 +807,11 @@
     scroll-snap-type:x proximity;
   }
   #extractPairsContainer::-webkit-scrollbar,
-  #chunkPairsContainer::-webkit-scrollbar, #cleanRowsList::-webkit-scrollbar{height:6px;}
+  #cleanRowsList::-webkit-scrollbar{height:6px;}
   #extractPairsContainer::-webkit-scrollbar-thumb,
-  #chunkPairsContainer::-webkit-scrollbar-thumb, #cleanRowsList::-webkit-scrollbar-thumb{background:var(--border);border-radius:var(--r-chip);}
+  #cleanRowsList::-webkit-scrollbar-thumb{background:var(--border);border-radius:var(--r-chip);}
 
-  .extract-pair, .chunk-pair{
+  .extract-pair{
     flex:0 0 300px;
     min-width:280px;
     max-width:340px;
@@ -795,10 +820,10 @@
     gap:12px;
     scroll-snap-align:start;
   }
-  .extract-pair .chunk-part, .chunk-pair .chunk-part{margin-bottom:0;}
+  .extract-pair .chunk-part{margin-bottom:0;}
   #cleanRowsList > .clean-row{flex:0 0 300px; min-width:280px; margin-bottom:0; scroll-snap-align:start;}
   .paste-field{flex:1 1 260px; min-width:260px; display:flex; flex-direction:column;}
-  .extract-pair .paste-field, .chunk-pair .paste-field{min-width:0; flex:1;}
+  .extract-pair .paste-field{min-width:0; flex:1;}
   .paste-field .field-label{margin-top:0;}
   .paste-field textarea{flex:1;min-height:160px;}
 
@@ -909,11 +934,11 @@
   }
   .content{min-width:0;max-width:100%;}
   .card{box-sizing:border-box;max-width:100%;min-width:0;}
-  #panel-extract > .card, #panel-chunk > .card, #panel-clean > .card{flex:1 1 100%;}
+  #panel-extract > .card, #panel-proof > .card, #panel-clean > .card{flex:1 1 100%;}
   @media(min-width:1500px){
-    #panel-extract > .card, #panel-chunk > .card, #panel-clean > .card{flex:1 1 420px;}
+    #panel-extract > .card, #panel-proof > .card, #panel-clean > .card{flex:1 1 420px;}
   }
-  #extractPairsContainer,#chunkPairsContainer,#cleanRowsList,.hscroll{max-width:100%;min-width:0;}
+  #extractPairsContainer,#cleanRowsList,.hscroll{max-width:100%;min-width:0;}
   .cols,.stats,.deep-item .di-body{min-width:0;}
   textarea,input,select,.drop{max-width:100%;box-sizing:border-box;}
   img,iframe,table,pre{max-width:100%;}
@@ -2015,6 +2040,25 @@
   .btn.btn-sm{padding:5px 14px;font-size:12px;border-radius:999px;min-height:0;line-height:1.5;gap:4px;box-shadow:none;}
   .extract-pair .btn-row{gap:6px;margin-top:8px!important;}
   .btn.btn-sm.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft);}
+  /* ===== ڕاستنووس: لیستی بچووک و تەواوی ڕستە ===== */
+  .rn-box{border-radius:12px;}
+  .rn-box-head{padding:6px 10px;font-size:12px;gap:6px;}
+  .rn-box-head .badge{font-size:11px;padding:1px 8px;}
+  .rn-list{max-height:280px;}
+  .rn-item{gap:8px;padding:6px 10px;font-size:12px;line-height:1.55;}
+  .rn-item input{margin-top:3px;width:14px;height:14px;}
+  .rn-item del,.rn-item ins{padding:0 3px;font-size:12px;}
+  .rn-item .rn-fix{font-weight:600;font-size:12px;}
+  .rn-item .rn-ctx{font-size:11.5px;line-height:1.6;margin-top:2px;white-space:normal;word-break:break-word;overflow-wrap:anywhere;}
+  .rn-item .rn-pos{font-size:10.5px;margin-top:1px;}
+  .rn-empty,.rn-err{padding:8px 10px;font-size:12px;}
+  .rn-btns{display:flex;gap:6px;flex-wrap:nowrap;align-items:center;}
+  .rn-cats{display:flex;gap:6px;flex-wrap:wrap;padding:6px 10px;border-bottom:1px solid var(--border);}
+  .rn-cats .btn b{font-weight:700;margin-inline-start:2px;}
+  .rn-tag{display:inline-block;font-size:10.5px;line-height:1.5;padding:0 8px;border-radius:999px;border:1px solid var(--border);color:var(--text-faint);margin-inline-start:6px;vertical-align:middle;}
+  .rn-tag.punct{background:var(--accent-soft);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 40%,transparent);}
+  .rn-tag.spell{background:var(--danger-soft);color:var(--danger);border-color:color-mix(in srgb,var(--danger) 40%,transparent);}
+  .rn-tag.letters{background:var(--ok-soft);color:var(--ok);border-color:color-mix(in srgb,var(--ok) 40%,transparent);}
   /* ===== editor: skip layout/paint of off-screen blocks ===== */
   .se-list:not(.solo) .se-blk{content-visibility:auto;contain-intrinsic-size:auto 96px;}
   .se-list.se-cvoff .se-blk{content-visibility:visible!important;}
@@ -2237,7 +2281,7 @@
     <button class="tab-btn" data-tab="player">▶&nbsp; پلەیەر</button>
     <button class="tab-btn" data-tab="movie"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="1.5"/><path d="M8 5v14M16 5v14M4 9.5h4M4 14.5h4M16 9.5h4M16 14.5h4"/></svg>&nbsp; زانیاری فیلم</button>
     <button class="tab-btn" data-tab="links"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>&nbsp; لینکەکان</button>
-    <button class="tab-btn" data-tab="chunk">✂&nbsp; هەڵەچن</button>
+    <button class="tab-btn" data-tab="proof">✓&nbsp; ڕاستنووس</button>
     <button class="tab-btn" data-tab="compare">⇄&nbsp; بەراورد</button>
   </nav>
 
@@ -2277,46 +2321,59 @@
     </div>
   </section>
 
-  <!-- ===================== TAB: CHUNK (9500 CHARS) ===================== -->
-  <section class="panel" id="panel-chunk">
+  <!-- ===================== TAB: ڕاستنووس ===================== -->
+  <section class="panel" id="panel-proof">
 
     <div class="card">
       <h2><span class="step-badge">1</span>فایلی SRT باربکە</h2>
-      <p class="sub">دەقەکە بەبێ ژمارە و کات دەردەهێنرێت و دابەش دەکرێت بۆ بەشی کەمتر لە ٩٥٠٠ پیت.</p>
+      <p class="sub">دەقی بلۆکەکان بە ڕاستنووس ڕاست دەکرێنەوە، کات و ژمارەکان وەک خۆیان دەمێننەوە.</p>
 
-      <div class="drop" id="dropChunk" style="max-width:420px;">
-        <input type="file" id="fileChunk" accept=".srt,text/plain">
+      <div class="drop" id="dropProof" style="max-width:420px;">
+        <input type="file" id="fileProof" accept=".srt,text/plain">
         <span class="drop-icon">◍</span>
         <div class="label">فایلی SRT</div>
         <div class="hint">کرتە بکە یان فایلەکە فڕێبدەرە ئێرەوە</div>
-        <div class="filename" id="filenameChunk"></div>
+        <div class="filename" id="filenameProof"></div>
       </div>
 
-      <div class="status" id="statusChunk"></div>
+
+      <div class="chunk-part rn-apibox" style="max-width:420px;margin-top:14px;padding:10px 12px;">
+        <div class="field-label" style="margin-top:0;">کلیلی API</div>
+        <input type="password" id="proofKey" dir="ltr" class="rn-input" placeholder="API key ی خۆت لێرە بنووسە" autocomplete="off">
+      </div>
+
+      <div class="status" id="statusProofFile"></div>
     </div>
 
-    <div class="card" id="chunkCard" style="display:none;">
-      <h2><span class="step-badge">2</span>بەشەکانی دەق و گەڕاندنەوەی وەرگێڕان <span class="badge" id="chunkBlockBadge">0 بلۆک</span><span class="badge" id="chunkPartBadge">0 بەش</span></h2>
-      <p class="sub">هەر بەشێک کۆپی بکە و وەرگێڕانەکەی لە بۆکسی ژێری دابنێ. <span class="badge" style="margin-inline-start:2px;">&amp;</span> مەسڕەوە، و ژمارەی بلۆکەکان دەبێت یەک بگرنەوە.</p>
-
-      <div id="chunkPairsContainer" class="hscroll"></div>
-
+    <div class="card" id="rnCard">
+      <h2><span class="step-badge">2</span>ڕاستنووس <span class="badge" id="rnBlockBadge">0 بلۆک</span></h2>
+      <p class="sub">دوگمەی «ڕاستکردنەوە» دابگرە. هەڵەکان وەک لیست لە خوارەوە دەردەکەون؛ دەتوانیت هەر ڕاستکردنەوەیەک قبوڵ یان ڕەت بکەیتەوە، دواتر SRT ی ڕاستکراوە دابگرە.</p>
       <div class="btn-row">
-        <button class="btn btn-ghost" id="btnChunkCopy">دروستکردن و کۆپیکردنی SRT</button>
+        <button class="btn btn-ghost" id="btnRnAll" type="button">ڕاستکردنەوە</button>
+        <button class="btn btn-ghost" id="btnRnStop" type="button" style="display:none;">وەستاندن</button>
+      </div>
+      <div class="rn-progress" id="rnProgress" style="display:none;"><div id="rnBar"></div></div>
+      <div class="status" id="statusRn"></div>
+
+      <div class="rn-box" id="rnBox" style="display:none;"></div>
+
+      <div class="btn-row" id="rnApply" style="display:none;margin-top:12px;">
+        <button class="btn btn-ghost" id="btnRnCopy" type="button">کۆپیکردن</button>
+        <button class="btn btn-ghost" id="btnRnDownload" type="button">داگرتن</button>
       </div>
 
-      <div class="status" id="statusChunkRebuild"></div>
-    </div>
-
-    <div class="card">
-      <h2><span class="step-badge">3</span>halachn.krd</h2>
-      <div class="btn-row" style="margin-bottom:10px;">
-        <a class="btn btn-ghost" href="https://halachn.krd" target="_blank" rel="noopener" style="text-decoration:none;">کردنەوە لە پەڕەیەکی نوێ ↗</a>
-      </div>
-      <iframe id="halachnFrame" src="https://halachn.krd" title="halachn.krd" loading="lazy"
-        allow="clipboard-read; clipboard-write; fullscreen"
-        style="width:100%;height:80vh;min-height:500px;border:1px solid var(--border,#ddd);border-radius:12px;background:#fff;"></iframe>
-      <p class="sub" style="margin-top:8px;">ئەگەر سایتەکە نەکرایەوە، «کردنەوە لە پەڕەیەکی نوێ» بەکاربهێنە.</p>
+      <details class="rn-settings">
+        <summary>ڕێکخستنی زیاتری API</summary>
+        <div class="field-label">ناونیشانی API</div>
+        <input type="text" id="proofEndpoint" dir="ltr" class="rn-input" value="https://api.pawan.krd/v1/proofreadings">
+        <div class="field-label">Model ID</div>
+        <input type="text" id="proofModel" dir="ltr" class="rn-input" value="pkrd/RastNus-Base-12B">
+        <div class="field-label">پرۆکسی CORS (ئارەزوومەندانە)</div>
+        <input type="text" id="proofProxy" dir="ltr" class="rn-input" placeholder="https://corsproxy.io/?url={url}">
+        <p class="sub" style="margin-top:8px;">کلیلەکە تەنها لەم وێبگەڕەدا هەڵدەگیرێت.</p>
+        <div class="field-label">تۆماری داواکارییەکان</div>
+        <pre id="proofDebug" dir="ltr" class="rn-debug">—</pre>
+      </details>
     </div>
 
   </section>
@@ -3816,8 +3873,12 @@
   });
 
   // جیاکەرەوە: &&& (بە بۆشاییشەوە قبوڵ دەکرێت، وەک & & &) — هێڵی بەتاڵی ناو بلۆک پاک دەکرێتەوە
+  function tidyBlockText(s){
+    // هێڵی بەتاڵ لەناو بلۆکێکدا فایلی SRT تێکدەدات، بۆیە لادەبرێت
+    return s.trim().replace(/\n[ \t]*\n+/g, '\n');
+  }
   function splitChunks(value){
-    return value.replace(/\r/g,'').split(/&\s*&\s*&/).map(s => tidyChunk(s));
+    return value.replace(/\r/g,'').split(/&\s*&\s*&/).map(s => tidyBlockText(s));
   }
 
   // ئەگەر ژمارەی بەشەکان بەرامبەر بلۆکە پڕەکان بێت → ڕاستەوخۆ.
@@ -3918,247 +3979,9 @@
     clearStatus(statusRebuild);
   });
 
-  /* ===================== CHUNK (9500 CHARS) TAB LOGIC ===================== */
-  // هەر بەشێک دەبێت لە ٩٥٠٠ پیت کەمتر بێت (جیاکەرەوەکانیش دەژمێردرێن).
-  const CHUNK_MAX_CHARS = 9500;
-  const CHUNK_SEP = '\n\n&\n\n';   // & تەنها لە هێڵێکی تایبەتی خۆیدا
-  let chunkState = null;
-  const statusChunk = document.getElementById('statusChunk');
-  const statusChunkRebuild = document.getElementById('statusChunkRebuild');
-  const chunkPairsContainer = document.getElementById('chunkPairsContainer');
-
-  // بلۆکەکان یەک بە یەک دەخاتە ناو بەشێک تا ئەو کاتەی بەشەکە لە سنوورەکە نزیک دەبێتەوە.
-  // هیچ بلۆکێک لەت ناکرێت، بۆیە هەموو دەقەکان دەگەڕێنەوە شوێنی خۆیان.
-  function computeChunkParts(texts){
-    const parts = [];
-    let start = 0, len = 0, count = 0;
-    function close(end){
-      const text = texts.slice(start, end).join(CHUNK_SEP);
-      parts.push({ start, end, text, over: text.length >= CHUNK_MAX_CHARS });
-    }
-    for(let i=0; i<texts.length; i++){
-      const add = (count === 0 ? 0 : CHUNK_SEP.length) + texts[i].length;
-      if(count > 0 && len + add >= CHUNK_MAX_CHARS){
-        close(i);
-        start = i; len = texts[i].length; count = 1;
-      } else {
-        len += add; count++;
-      }
-    }
-    if(count > 0) close(texts.length);
-    return parts;
-  }
-
-  const CHUNK_INVISIBLES = '\\s\\u200B-\\u200F\\u202A-\\u202E\\u2066-\\u2069\\uFEFF';
-  const CHUNK_AMP_LINE = new RegExp('^[' + CHUNK_INVISIBLES + ']*&[' + CHUNK_INVISIBLES + ']*$');
-
-  function tidyChunk(s){
-    // هێڵی بەتاڵ لەناو بلۆکێکدا فایلی SRT تێکدەدات، بۆیە لادەبرێت
-    return s.trim().replace(/\n[ \t]*\n+/g, '\n');
-  }
-  // & کە تەنها لە هێڵێکی خۆیدایە (شێوازی سەرەکی)
-  function splitChunksByLine(value){
-    const out = [];
-    let cur = [];
-    value.replace(/\r/g, '').split('\n').forEach(line=>{
-      if(CHUNK_AMP_LINE.test(line)){ out.push(cur.join('\n')); cur = []; }
-      else cur.push(line);
-    });
-    out.push(cur.join('\n'));
-    return out.map(tidyChunk);
-  }
-  // پلانی یەدەگ: هەر & یەک، ئەگەر وەرگێڕەکە نیشانەکەی لە ناو هێڵێکدا نووسیبێت
-  function splitChunksInline(value){
-    return value.replace(/\r/g, '').split('&').map(tidyChunk);
-  }
-  function resolveChunkPart(value, expected){
-    const byLine = splitChunksByLine(value);
-    if(byLine.length === expected) return { chunks: byLine, ok: true };
-    const inline = splitChunksInline(value);
-    if(inline.length === expected) return { chunks: inline, ok: true };
-    return { chunks: byLine, ok: false };
-  }
-
-  function renderChunkParts(){
-    chunkPairsContainer.innerHTML = '';
-
-    chunkState.parts.forEach((p, idx)=>{
-      const n = idx + 1;
-      const rangeLabel = 'بلۆکی ' + (p.start+1) + ' تا ' + p.end;
-
-      const col = document.createElement('div');
-      col.className = 'chunk-pair';
-
-      // ---- سەرەوە: بۆکسی کۆپیکردن ----
-      const wrap = document.createElement('div');
-      wrap.className = 'chunk-part';
-
-      const head = document.createElement('div');
-      head.className = 'chunk-head';
-      const title = document.createElement('strong');
-      title.textContent = 'بەشی ' + n;
-      const b1 = document.createElement('span');
-      b1.className = 'badge';
-      b1.textContent = rangeLabel;
-      const b2 = document.createElement('span');
-      b2.className = 'badge' + (p.over ? ' warn' : '');
-      b2.textContent = p.text.length.toLocaleString('en-US') + ' / ' + CHUNK_MAX_CHARS.toLocaleString('en-US') + ' پیت';
-      head.appendChild(title); head.appendChild(b1); head.appendChild(b2);
-
-      const ta = document.createElement('textarea');
-      ta.readOnly = true;
-      ta.value = p.text;
-
-      const row = document.createElement('div');
-      row.className = 'btn-row';
-      row.style.marginTop = '10px';
-      const copyBtn = document.createElement('button');
-      copyBtn.type = 'button';
-      copyBtn.className = 'btn btn-primary';
-      copyBtn.textContent = 'کۆپیکردنی بەشی ' + n;
-      copyBtn.addEventListener('click', ()=>{
-        copyTextToClipboard(p.text, ()=>{
-          setStatus(statusChunk, 'success', 'بەشی ' + n + ' (' + rangeLabel + ') کۆپیکرا. ✓');
-          copyBtn.textContent = '✓ کۆپی کرا';
-          setTimeout(()=>{ copyBtn.textContent = 'کۆپیکردنی بەشی ' + n; }, 1800);
-        }, ()=>{
-          setStatus(statusChunk, 'error', 'کۆپیکردن سەرکەوتوو نەبوو، تکایە دووبارە هەوڵبدەوە.');
-        });
-      });
-      row.appendChild(copyBtn);
-      const flatBtn = document.createElement('button');
-      flatBtn.type = 'button';
-      flatBtn.className = 'btn btn-ghost btn-sm';
-      flatBtn.textContent = 'لاین برەیک';
-      flatBtn.title = 'لابردنی لاین برەیکەکان';
-      flatBtn.addEventListener('click', ()=>{
-        flatOn = !flatOn;
-        ta.value = getPartText();
-        ta.scrollTop = 0;
-        flatBtn.title = flatOn ? 'گەڕاندنەوەی لاین برەیکەکان' : 'لابردنی لاین برەیکەکان';
-        flatBtn.classList.toggle('on', flatOn);
-      });
-      row.appendChild(flatBtn);
-
-      wrap.appendChild(head); wrap.appendChild(ta); wrap.appendChild(row);
-
-      // ---- ژێرەوە: بۆکسی گەڕاندنەوە (هەمان بەش) ----
-      const field = document.createElement('div');
-      field.className = 'paste-field';
-
-      const label = document.createElement('div');
-      label.className = 'field-label';
-      const span = document.createElement('span');
-      span.textContent = 'وەرگێڕانی بەشی ' + n;
-      const count = document.createElement('span');
-      count.className = 'count';
-      count.id = 'chunkPasteCount' + idx;
-      count.textContent = '0 / ' + (p.end - p.start) + ' بلۆک';
-      label.appendChild(span); label.appendChild(count);
-
-      const pta = document.createElement('textarea');
-      pta.id = 'chunkTranslated' + idx;
-      pta.placeholder = 'وەرگێڕانی بەشی ' + n + ' لێرە بلکێنە (paste بکە)...';
-      pta.addEventListener('input', refreshChunkCounts);
-
-      field.appendChild(label);
-      field.appendChild(pta);
-
-      col.appendChild(wrap);
-      col.appendChild(field);
-      chunkPairsContainer.appendChild(col);
-    });
-  }
-
-  function refreshChunkCounts(){
-    if(!chunkState) return;
-    chunkState.parts.forEach((p, idx)=>{
-      const ta = document.getElementById('chunkTranslated' + idx);
-      const countEl = document.getElementById('chunkPasteCount' + idx);
-      if(!ta || !countEl) return;
-      const expected = p.end - p.start;
-      const has = ta.value.trim().length > 0;
-      const r = has ? resolveChunkPart(ta.value, expected) : { chunks: [], ok: false };
-      countEl.textContent = r.chunks.length + ' / ' + expected + ' بلۆک';
-      countEl.className = 'count' + (!has ? '' : (r.ok ? ' ok' : ' bad'));
-    });
-  }
-
-  wireDrop(document.getElementById('dropChunk'), document.getElementById('fileChunk'), document.getElementById('filenameChunk'), (content, name)=>{
-    const blocks = parseSRT(content);
-    if(blocks.length === 0){
-      setStatus(statusChunk, 'error', 'فایلەکە بە دروستی ناخوێنرێتەوە وەک SRT.');
-      document.getElementById('chunkCard').style.display = 'none';
-      chunkState = null;
-      return;
-    }
-    const parts = computeChunkParts(blocks.map(b=>b.text.trim()));
-    chunkState = { blocks, fileName: name, parts };
-    document.getElementById('chunkBlockBadge').textContent = blocks.length + ' بلۆک';
-    document.getElementById('chunkPartBadge').textContent = parts.length + ' بەش';
-    renderChunkParts();
-    clearStatus(statusChunkRebuild);
-    document.getElementById('chunkCard').style.display = 'block';
-    if(parts.some(p=>p.over)){
-      setStatus(statusChunk, 'error', 'بلۆکێک هەیە کە بە تەنیا لە ٩٥٠٠ پیت زیاترە، بۆیە ناچارە بەتەنیا بەشێک بێت.');
-    } else {
-      clearStatus(statusChunk);
-    }
-  });
-
-  function makeChunkResult(){
-    const newBlocks = chunkState.blocks.map(b=>({ start: b.start, end: b.end, text: b.text }));
-    const notes = [];
-    let hasMismatch = false;
-    const translated = [];
-
-    chunkState.parts.forEach((p, idx)=>{
-      const n = idx + 1;
-      const ta = document.getElementById('chunkTranslated' + idx);
-      const value = ta ? ta.value : '';
-      const expected = p.end - p.start;
-      if(!value.trim()){
-        notes.push('بەشی ' + n + ' هێشتا وەرگێڕدراو نەکراوە');
-        return;
-      }
-      const r = resolveChunkPart(value, expected);
-      if(!r.ok){
-        notes.push('بەشی ' + n + ' ژمارەی بلۆکەکانی یەک ناگرێتەوە (' + r.chunks.length + ' لە جیاتی ' + expected + ')');
-        hasMismatch = true;
-        return;
-      }
-      r.chunks.forEach((t, k)=>{ newBlocks[p.start + k].text = t; translated.push(t); });
-    });
-
-    return {
-      srt: buildSRT(newBlocks),
-      filename: withActionPrefix('TRA', chunkState.fileName, 'translated.srt'),
-      notes, hasMismatch, translated
-    };
-  }
-
-  function reportChunk(res, verb){
-    if(res.notes.length === 0){
-      setStatus(statusChunkRebuild, 'success', 'فایلی SRT ' + verb + ' (هەموو بەشەکان وەرگێڕدراو بوون). ✓');
-    } else {
-      setStatus(statusChunkRebuild, res.hasMismatch ? 'error' : 'info',
-        'فایلی SRT ' + verb + '، بەڵام: ' + res.notes.join('، ') + ' — ئەو بەشانە بە دەقی سەرەتایی نووسران. کاتێک ئامادەبوو، دەقەکەی ڕاست بکەرەوە و دووبارە دروستیکەرەوە.');
-    }
-  }
-
-  document.getElementById('btnChunkCopy').addEventListener('click', ()=>{
-    if(!chunkState){
-      setStatus(statusChunkRebuild, 'error', 'سەرەتا فایلی SRT باربکە.');
-      return;
-    }
-    const res = makeChunkResult();
-    res.tab = 'هەڵەچن';
-    if(window.PS_logTranslation) window.PS_logTranslation(res);
-    copyBtnFeedback(document.getElementById('btnChunkCopy'), res.srt, ()=>{
-      reportChunk(res, 'دروستکرا و کۆپیکرا');
-    }, ()=>{
-      setStatus(statusChunkRebuild, 'error', 'کۆپیکردن سەرکەوتوو نەبوو.');
-    });
+  /* ===================== ڕاستنووس TAB: فایلی SRT ===================== */
+  wireDrop(document.getElementById('dropProof'), document.getElementById('fileProof'), document.getElementById('filenameProof'), (content, name)=>{
+    if(window.RN_load) window.RN_load(parseSRT(content), name);
   });
 
 
@@ -8927,6 +8750,334 @@ admProbe.addEventListener("click", probeVisitWrite);
   document.querySelectorAll('#bbTabs button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.g)));
   new MutationObserver(()=>{if(win.classList.contains('open')){if(win.dataset.g==='snake'&&snInited)snDraw();if(win.dataset.g==='arch'&&arInited)runAr()}else{stopSn();stopAr()}})
     .observe(win,{attributes:true,attributeFilter:['class']});
+})();
+</script>
+<script>
+/* ===================== ڕاستنووس — api.pawan.krd/v1/proofreadings ===================== */
+(function(){
+  const $ = id => document.getElementById(id);
+  const epEl = $('proofEndpoint'), keyEl = $('proofKey'), modelEl = $('proofModel'), proxyEl = $('proofProxy');
+  const statusEl = $('statusRn'), fileStatus = $('statusProofFile'), dbg = $('proofDebug'), box = $('rnBox');
+  const btnAll = $('btnRnAll'), btnStop = $('btnRnStop'), btnDl = $('btnRnDownload'), btnCopy = $('btnRnCopy'), applyRow = $('rnApply');
+  const GROUP_MAX = 3000, MARK = ' ⏎ ';
+  let st = null, aborter = null, busy = false;
+
+  // ---------- ڕێکخستنەکان ----------
+  [['proof.endpoint', epEl], ['proof.key', keyEl], ['proof.model', modelEl], ['proof.proxy', proxyEl]].forEach(([k, el])=>{
+    try{ const v = localStorage.getItem(k); if(v) el.value = v; }catch(e){}
+    el.addEventListener('change', ()=>{ try{ localStorage.setItem(k, el.value.trim()); }catch(e){} });
+  });
+  function status(type, msg){ statusEl.className = 'status show ' + type; statusEl.textContent = msg; }
+  function log(line){
+    if(dbg.textContent === '—') dbg.textContent = '';
+    dbg.textContent = (dbg.textContent + line + '\n').split('\n').slice(-60).join('\n');
+  }
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+  // ---------- خوێندنەوەی وەڵامی API ----------
+  function pickRep(m){
+    let rep = m.replacement ?? m.correction ?? m.corrected ?? m.correct ?? m.suggestion ?? m.fixed ?? m.to ?? m.new;
+    if(rep == null){ const arr = m.replacements || m.suggestions || m.corrections || m.candidates; if(Array.isArray(arr) && arr.length) rep = arr[0]; }
+    if(rep && typeof rep === 'object') rep = rep.value ?? rep.text ?? rep.word ?? rep.correction;
+    return rep == null ? null : String(rep);
+  }
+  function applyEdits(text, list){
+    const pos = [], words = [];
+    list.forEach(m=>{
+      if(!m || typeof m !== 'object') return;
+      const rep = pickRep(m); if(rep == null) return;
+      const off = m.offset ?? m.start ?? m.startIndex ?? m.begin ?? m.index ?? m.position;
+      let len = m.length ?? m.len;
+      if(len == null && off != null && (m.end ?? m.endIndex) != null) len = (m.end ?? m.endIndex) - off;
+      const orig = m.original ?? m.wrong ?? m.incorrect ?? m.error ?? m.word ?? m.from ?? m.old ?? m.text;
+      if(off != null && len == null && typeof orig === 'string') len = orig.length;
+      if(off != null && len != null) pos.push({ off: +off, len: +len, rep });
+      else if(typeof orig === 'string' && orig) words.push({ orig, rep });
+    });
+    let t = text;
+    pos.sort((a, b) => b.off - a.off).forEach(e=>{ t = t.slice(0, e.off) + e.rep + t.slice(e.off + e.len); });
+    words.forEach(e=>{ t = t.split(e.orig).join(e.rep); });
+    return t;
+  }
+  function extract(data, original){
+    if(typeof data === 'string') return data;
+    if(!data || typeof data !== 'object') return null;
+    // ١) خانەی دەقی ڕاستکراوە
+    for(const k of ['corrected','correctedText','corrected_text','correction','fixed','fixedText','fixed_text','proofread','proofreadText','proofread_text','revised','output','output_text','result']){
+      if(typeof data[k] === 'string') return data[k];
+    }
+    if(Array.isArray(data.choices) && data.choices[0]){ const c = data.choices[0]; const s = (c.message && c.message.content) || c.text; if(typeof s === 'string') return s; }
+    // ٢) لیستی هەڵەکان
+    for(const k of ['corrections','errors','matches','mistakes','edits','suggestions','changes','issues']){
+      if(Array.isArray(data[k])){
+        const base = typeof data.text === 'string' ? data.text : typeof data.original === 'string' ? data.original : original;
+        return applyEdits(base, data[k]);
+      }
+    }
+    // ٣) ناو ئۆبجێکتە ناوەکییەکان
+    for(const k of ['data','result','response','proofreading','output','choices']){
+      if(data[k] && typeof data[k] === 'object'){ const r = extract(Array.isArray(data[k]) ? data[k][0] : data[k], original); if(r != null) return r; }
+    }
+    // ٤) دوایین هەوڵ
+    for(const k of ['text','content','message']){ if(typeof data[k] === 'string' && k !== 'message') return data[k]; }
+    return null;
+  }
+
+  // ---------- ناردن ----------
+  const M = ()=> modelEl.value.trim() || 'pkrd/RastNus-Base-12B';
+  const J = o => JSON.stringify(Object.assign({ model: M() }, o));
+  const FORMATS = [
+    { id:'input',   body:t=>J({ input: t }) },
+    { id:'text',    body:t=>J({ text: t }) },
+    { id:'content', body:t=>J({ content: t }) },
+    { id:'messages',body:t=>J({ messages:[{ role:'user', content:t }] }) },
+    { id:'prompt',  body:t=>J({ prompt: t }) }
+  ];
+  let goodFormat = null; try{ goodFormat = localStorage.getItem('proof.format3'); }catch(e){}
+
+  async function proofread(text, signal){
+    if(!text.trim()) return text;
+    const ep = epEl.value.trim() || 'https://api.pawan.krd/v1/proofreadings';
+    const proxy = proxyEl.value.trim();
+    const url = !proxy ? ep : proxy.includes('{url}') ? proxy.replace('{url}', encodeURIComponent(ep)) : proxy + encodeURIComponent(ep);
+    const key = keyEl.value.trim().replace(/^["']|["']$/g, '');
+    const order = goodFormat ? FORMATS.filter(f=>f.id===goodFormat).concat(FORMATS.filter(f=>f.id!==goodFormat)) : FORMATS;
+    let lastErr = null;
+    for(const f of order){
+      const headers = { 'Accept': 'application/json', 'Content-Type': 'application/json' };
+      if(key) headers['Authorization'] = /^bearer /i.test(key) ? key : 'Bearer ' + key;
+      let res, raw;
+      try{ res = await fetch(url, { method: 'POST', headers, body: f.body(text), signal }); raw = await res.text(); }
+      catch(e){
+        if(e.name === 'AbortError') throw e;
+        log('[' + f.id + '] ✗ ' + e.message);
+        throw new Error('پەیوەندی بە API وە نەکرا (ئینتەرنێت یان CORS).');
+      }
+      log('[' + f.id + '] → ' + res.status + '  ' + raw.slice(0, 1200));
+      let data; try{ data = JSON.parse(raw); }catch(e){ data = raw; }
+      if(!res.ok){
+        const m = data && typeof data === 'object' ? (data.error && (data.error.message || data.error)) || data.message || data.detail : raw;
+        lastErr = new Error('هەڵەی API (' + res.status + '): ' + String(typeof m === 'object' ? JSON.stringify(m) : (m || res.statusText)).slice(0, 200));
+        if(res.status === 401 || res.status === 403){ lastErr.message += ' — کلیلی API لە «ڕێکخستنی API» بپشکنە.'; throw lastErr; }
+        if(res.status === 429 || res.status >= 500) throw lastErr;
+        continue;
+      }
+      const out = extract(data, text);
+      if(out == null){ lastErr = new Error('وەڵامی API نەناسرایەوە — تۆماری داواکارییەکان بپشکنە.'); continue; }
+      if(goodFormat !== f.id){ goodFormat = f.id; try{ localStorage.setItem('proof.format3', f.id); }catch(e){} }
+      return String(out);
+    }
+    throw lastErr || new Error('API وەڵامی نەدایەوە.');
+  }
+
+  // بلۆکەکان بە کۆمەڵ دەنێردرێن (هەر بلۆکێک لە یەک دێڕدا)؛ ئەگەر ژمارەی دێڕەکان گۆڕا، بلۆکەکانی ئەو کۆمەڵە یەک یەک دەنێردرێنەوە
+  async function correctBlocks(texts, signal, onStep){
+    const out = texts.slice(), groups = []; let g = [], len = 0;
+    texts.forEach((t, i)=>{
+      if(!t.trim()) return;
+      const l = t.length + 1;
+      if(g.length && len + l > GROUP_MAX){ groups.push(g); g = []; len = 0; }
+      g.push(i); len += l;
+    });
+    if(g.length) groups.push(g);
+    for(let gi = 0; gi < groups.length; gi++){
+      const grp = groups[gi];
+      const sent = grp.map(i => texts[i].replace(/\n/g, MARK)).join('\n');
+      let got = (await proofread(sent, signal)).replace(/\r/g, '').replace(/^\n+|\n+$/g, '').split('\n');
+      if(got.length > grp.length) got = got.filter(l => l.trim());
+      if(got.length === grp.length){
+        grp.forEach((i, k)=>{ out[i] = got[k].replace(/\s*⏎\s*/g, '\n').trim(); });
+      } else {
+        log('کۆمەڵی ' + (gi + 1) + ': ژمارەی دێڕەکان گۆڕا (' + got.length + '/' + grp.length + ') — یەک یەک دەنێردرێنەوە');
+        for(const i of grp){ out[i] = (await proofread(texts[i], signal)).trim() || texts[i]; }
+      }
+      if(onStep) onStep(gi + 1, groups.length);
+    }
+    return out;
+  }
+
+  // ---------- جیاوازی وشە بە وشە ----------
+  function diffSegs(a, b){
+    const A = a.split(/(\s+)/).filter(x=>x!==''), B = b.split(/(\s+)/).filter(x=>x!=='');
+    if(a === b) return [{ eq: a }];
+    if(A.length * B.length > 2e6) return [{ del: a, ins: b }];
+    const n = A.length, m = B.length, dp = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1));
+    for(let i = n - 1; i >= 0; i--) for(let j = m - 1; j >= 0; j--)
+      dp[i][j] = A[i] === B[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+    const segs = []; let i = 0, j = 0, del = '', ins = '';
+    const push = s => { const last = segs[segs.length - 1]; if(last && last.eq != null) last.eq += s; else segs.push({ eq: s }); };
+    const flush = ()=>{
+      if(!del && !ins) return;
+      if(del.trim() === ins.trim()) push(del);
+      else {
+        const lead = (del.match(/^\s*/)[0].length && ins.match(/^\s*/)[0].length) ? del.match(/^\s*/)[0] : '';
+        const tail = (/\s$/.test(del) && /\s$/.test(ins)) ? del.match(/\s*$/)[0] : '';
+        if(lead) push(lead);
+        segs.push({ del: del.slice(lead.length, del.length - tail.length), ins: ins.slice(lead.length ? ins.match(/^\s*/)[0].length : 0, ins.length - (tail ? ins.match(/\s*$/)[0].length : 0)) });
+        if(tail) push(tail);
+      }
+      del = ''; ins = '';
+    };
+    while(i < n && j < m){
+      if(A[i] === B[j]){ flush(); push(A[i]); i++; j++; }
+      else if(dp[i + 1][j] >= dp[i][j + 1]) del += A[i++];
+      else ins += B[j++];
+    }
+    while(i < n) del += A[i++]; while(j < m) ins += B[j++]; flush();
+    return segs;
+  }
+  const blockText = segs => segs.map(s => s.eq != null ? s.eq : (s.on ? s.ins : s.del)).join('');
+
+  // ---------- فایلی SRT (لە ڕێگەی wireDrop ی سەرەکییەوە دێت) ----------
+  window.RN_load = function(blocks, name){
+    box.style.display = 'none'; box.innerHTML = '';
+    btnDl.disabled = true; applyRow.style.display = 'none'; statusEl.className = 'status';
+    if(!blocks || !blocks.length){
+      st = null; $('rnBlockBadge').textContent = '0 بلۆک';
+      fileStatus.className = 'status show error'; fileStatus.textContent = 'فایلەکە بە دروستی ناخوێنرێتەوە وەک SRT.';
+      return;
+    }
+    st = { blocks, fileName: name, items: null };
+    fileStatus.className = 'status'; fileStatus.textContent = '';
+    $('rnBlockBadge').textContent = blocks.length + ' بلۆک';
+  };
+
+  // ---------- پۆلێنی هەڵەکان ----------
+  const CATS = { punct: 'خاڵبەندی', spell: 'ڕێنووس', letters: 'شێوەی پیت', edit: 'زیادکراو / لابراو' };
+  const CAT_ORDER = ['punct', 'spell', 'letters', 'edit'];
+  const PUNCT_RE = /[\p{P}\p{S}\s\u200b\u200d-\u200f\u202a-\u202e\u2066-\u2069\ufeff]/gu;
+  const normLetters = t => t.replace(/[يى]/g, 'ی').replace(/ك/g, 'ک').replace(/ھ/g, 'ه').replace(/[\u200c\u0640\u064b-\u065f\u0670]/g, '');
+  function classify(del, ins){
+    const d = del.replace(PUNCT_RE, ''), i = ins.replace(PUNCT_RE, '');
+    if(d === i) return 'punct';
+    if(normLetters(d) === normLetters(i)) return 'letters';
+    if(!d || !i) return 'edit';
+    return 'spell';
+  }
+
+  // ---------- لیستی هەڵەکان ----------
+  function render(){
+    const items = [];
+    st.items.forEach((bk, k)=> bk.segs.forEach((s, si)=>{ if(s.eq == null) items.push({ k, si, s, bk }); }));
+    const on = items.filter(x => x.s.on).length;
+    const cnt = { punct: 0, spell: 0, letters: 0, edit: 0 };
+    items.forEach(x => { cnt[x.s.cat]++; });
+    const flt = st.filter || 'all';
+    let html = '<div class="rn-box-head"><span class="badge' + (items.length ? ' warn' : '') + '">' + items.length + ' هەڵە</span>';
+    if(items.length){
+      html += '<span class="badge rn-on">' + on + ' قبوڵکراو</span><span class="sp"></span><span class="rn-btns">'
+        + '<button type="button" class="btn btn-ghost btn-sm" data-all="1">قبوڵکردنی ' + (flt === 'all' ? 'هەموو' : CATS[flt]) + '</button>'
+        + '<button type="button" class="btn btn-ghost btn-sm" data-all="0">ڕەتکردنەوەی ' + (flt === 'all' ? 'هەموو' : CATS[flt]) + '</button>'
+        + '</span>';
+    }
+    html += '</div>';
+    if(items.length){
+      html += '<div class="rn-cats"><button type="button" class="btn btn-ghost btn-sm' + (flt === 'all' ? ' on' : '') + '" data-cat="all">هەموو <b>' + items.length + '</b></button>';
+      CAT_ORDER.forEach(c => { if(cnt[c]) html += '<button type="button" class="btn btn-ghost btn-sm' + (flt === c ? ' on' : '') + '" data-cat="' + c + '">' + CATS[c] + ' <b>' + cnt[c] + '</b></button>'; });
+      html += '</div>';
+    }
+    const shown = items.filter(x => flt === 'all' || x.s.cat === flt);
+    if(!items.length) html += '<div class="rn-empty">هیچ هەڵەیەک نەدۆزرایەوە ✓</div>';
+    else {
+      html += '<div class="rn-list">';
+      shown.forEach(({ k, si, s, bk })=>{
+        const b = st.blocks[bk.i];
+        const before = bk.segs.slice(0, si).map(x => x.eq != null ? x.eq : x.del).join('');
+        const after = bk.segs.slice(si + 1).map(x => x.eq != null ? x.eq : x.del).join('');
+        const del = s.del.trim() ? '<del>' + esc(s.del) + '</del>' : '<del>∅</del>';
+        const ins = s.ins.trim() ? '<ins>' + esc(s.ins) + '</ins>' : '<ins>(سڕینەوە)</ins>';
+        html += '<label class="rn-item' + (s.on ? '' : ' off') + '" data-k="' + k + '" data-si="' + si + '"><input type="checkbox"' + (s.on ? ' checked' : '') + '>'
+          + '<span class="rn-body"><span class="rn-fix">' + del + ' ← ' + ins + '<span class="rn-tag ' + s.cat + '">' + CATS[s.cat] + '</span></span>'
+          + '<span class="rn-ctx">' + esc(before.replace(/\n/g, ' ')) + '<mark>' + esc(s.del.replace(/\n/g, ' ') || '∅') + '</mark>' + esc(after.replace(/\n/g, ' ')) + '</span>'
+          + '<span class="rn-pos">#' + (bk.i + 1) + ' · ' + esc(b.start) + '</span></span></label>';
+      });
+      html += '</div>';
+    }
+    box.innerHTML = html; box.style.display = '';
+    box.querySelectorAll('.rn-item input').forEach(cb => cb.addEventListener('change', ()=>{
+      const l = cb.closest('.rn-item'); st.items[+l.dataset.k].segs[+l.dataset.si].on = cb.checked;
+      l.classList.toggle('off', !cb.checked); updateHead();
+    }));
+    box.querySelectorAll('[data-all]').forEach(b => b.addEventListener('click', ()=>{
+      const v = b.dataset.all;
+      st.items.forEach(bk => bk.segs.forEach(s => {
+        if(s.eq != null) return;
+        if(flt === 'all' || s.cat === flt) s.on = v === '1';
+      }));
+      render();
+    }));
+    box.querySelectorAll('[data-cat]').forEach(b => b.addEventListener('click', ()=>{ st.filter = b.dataset.cat; render(); }));
+  }
+  function updateHead(){
+    let on = 0;
+    st.items.forEach(bk => bk.segs.forEach(s => { if(s.eq == null && s.on) on++; }));
+    const el = box.querySelector('.rn-on'); if(el) el.textContent = on + ' قبوڵکراو';
+  }
+
+  function setBusy(on){
+    busy = on; btnAll.disabled = on; btnStop.style.display = on ? '' : 'none';
+    $('rnProgress').style.display = on ? '' : 'none'; if(on) $('rnBar').style.width = '0';
+  }
+  async function run(){
+    if(busy) return;
+    if(!st){ status('error', 'سەرەتا فایلی SRT لە بەشی ١ باربکە.'); return; }
+    aborter = new AbortController(); setBusy(true); dbg.textContent = '—';
+    try{
+      status('info', 'ڕاستکردنەوە… چاوەڕێ بکە');
+      const texts = st.blocks.map(b => b.text.trim());
+      const fixed = await correctBlocks(texts, aborter.signal, (a, b)=>{
+        $('rnBar').style.width = Math.round((a / b) * 100) + '%';
+        status('info', 'ڕاستکردنەوە (' + a + ' / ' + b + ')…');
+      });
+      st.items = texts.map((t, k)=> ({ i: k, segs: diffSegs(t, fixed[k]).map(s => s.eq == null ? Object.assign(s, { on: true, cat: classify(s.del, s.ins) }) : s) }));
+      st.filter = 'all'; render(); btnDl.disabled = false; applyRow.style.display = '';
+      const total = st.items.reduce((n, bk) => n + bk.segs.filter(s => s.eq == null).length, 0);
+      status('success', total ? ('تەواو بوو: ' + total + ' هەڵە دۆزرایەوە. لیستەکە لە خوارەوە ببینە.') : 'تەواو بوو: هیچ هەڵەیەک نەدۆزرایەوە.');
+    }catch(e){
+      status('error', e.name === 'AbortError' ? 'وەستێنرا.' : e.message);
+    }finally{ setBusy(false); aborter = null; }
+  }
+  btnAll.addEventListener('click', run);
+  btnStop.addEventListener('click', ()=>{ if(aborter) aborter.abort(); });
+
+  // دەقی SRT ی کۆتایی: تەنها ئەو گۆڕانکارییانە دەچنە ناو کە قبوڵکراون
+  function buildSrt(){
+    return st.blocks.map((b, i)=>{
+      const t = blockText(st.items[i].segs).trim().replace(/\n[ \t]*\n+/g, '\n');
+      return (i + 1) + '\n' + b.start + ' --> ' + b.end + (t ? '\n' + t : '');
+    }).join('\n\n') + '\n';
+  }
+  const outName = ()=> 'FIX_' + (st.fileName || 'subtitle.srt').replace(/\.srt$/i, '') + '.srt';
+
+  btnCopy.addEventListener('click', ()=>{
+    if(!st || !st.items) return;
+    const srt = buildSrt();
+    if(window.PS_logTranslation) window.PS_logTranslation({ srt, filename: outName() });
+    const ok = ()=>{
+      status('success', 'فایلی SRT دروستکرا و کۆپیکرا. ✓');
+      const old = btnCopy.textContent; btnCopy.textContent = '✓ کۆپیکرا';
+      setTimeout(()=>{ btnCopy.textContent = old; }, 1800);
+    };
+    const fallback = ()=>{
+      const ta = document.createElement('textarea'); ta.value = srt; ta.style.cssText = 'position:fixed;opacity:0;';
+      document.body.appendChild(ta); ta.select();
+      let done = false; try{ done = document.execCommand('copy'); }catch(e){}
+      ta.remove();
+      if(done) ok(); else status('error', 'کۆپیکردن سەرکەوتوو نەبوو.');
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(srt).then(ok, fallback);
+    else fallback();
+  });
+
+  btnDl.addEventListener('click', ()=>{
+    if(!st || !st.items) return;
+    const srt = buildSrt(), filename = outName();
+    if(window.PS_logTranslation) window.PS_logTranslation({ srt, filename });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['\uFEFF' + srt], { type: 'text/plain;charset=utf-8' }));
+    a.download = filename;
+    document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  });
 })();
 </script>
 </body>
