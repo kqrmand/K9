@@ -402,6 +402,19 @@
     text-overflow:ellipsis;
   }
 
+  /* editable text in compare views */
+  textarea.cmp-ed{display:block;width:100%;box-sizing:border-box;resize:none;overflow:hidden;font:inherit;line-height:1.6;margin:4px 0 0;padding:4px 6px;border:1px solid transparent;border-radius:var(--r-sm);background:transparent;white-space:pre-wrap;min-height:0;box-shadow:none;}
+  textarea.cmp-ed:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);}
+  .deep-item .di-col textarea.cmp-ed{font-size:16px;color:var(--text);border-color:var(--border-soft);background:var(--surface-2);cursor:text;}
+  .diff-popup textarea.cmp-ed{font-size:12.5px;color:#f3ebd7;max-height:none;padding:2px 0;}
+  .diff-popup.pin{pointer-events:auto;max-height:calc(100dvh - 16px);overflow-y:auto;overscroll-behavior:contain;}
+  .diff-popup.pin textarea.cmp-ed{font-size:16px;padding:4px 6px;border-color:rgba(255,255,255,.18);background:rgba(0,0,0,.25);cursor:text;}
+  .diff-popup .dp-title{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+  .diff-popup .dp-hint{font-weight:500;color:#cdbf9a;font-size:10.5px;}
+  .diff-popup .dp-x{border:0;background:rgba(255,255,255,.12);color:#fff;width:26px;height:26px;border-radius:50%;cursor:pointer;font-size:13px;line-height:1;flex:none;}
+  .cmp-ed-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px;padding:8px 10px;border:1px solid var(--accent-line);border-radius:var(--r-lg);background:var(--accent-soft);font-size:12.5px;color:var(--text);}
+  .cmp-ed-bar span{flex:1 1 100%;}
+
   /* ---------- Deep structural diff ---------- */
   .deep-item{
     border:1px solid var(--border-soft);
@@ -969,11 +982,14 @@
   .se-hide{display:none!important;}
   /* in-page dialog (replaces alert/confirm/prompt, which kick the browser out of full screen) */
   #seDlg{position:fixed;inset:0;z-index:10050;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;}
-  #seDlg .se-dlg-box{background:var(--card,#fff);color:var(--text,#000);border:1px solid var(--border,#dbe7f0);border-radius:14px;padding:16px;width:min(420px,100%);display:flex;flex-direction:column;gap:12px;box-shadow:0 10px 40px rgba(0,0,0,.35);}
+  #seDlg .se-dlg-box{background:var(--surface,#141414);color:var(--text,#fff);border:1px solid var(--border,#dbe7f0);border-radius:14px;padding:16px;width:min(420px,100%);display:flex;flex-direction:column;gap:12px;box-shadow:0 10px 40px rgba(0,0,0,.35);}
   #seDlg .se-dlg-box{max-height:100%;overflow:auto;}
   #seDlg #seDlgMsg{font-size:14px;line-height:1.7;white-space:pre-wrap;}
   #seDlg #seDlgIn{width:100%;padding:8px 10px;border:1px solid var(--border,#dbe7f0);border-radius:8px;font:inherit;background:var(--bg);color:inherit;}
   #seDlg .se-dlg-btns{display:flex;gap:8px;justify-content:flex-start;flex-wrap:wrap;}
+  #seDlg #seDlgMsg{color:var(--text);}
+  #seDlg .se-dlg-btns .btn-ghost{background:var(--surface-2);border:1px solid var(--border);color:var(--text);}
+  html[data-theme="black"] #seDlg .se-dlg-box{background:#111114;border-color:rgba(255,255,255,.16);}
   .se-app{display:flex;flex-direction:column;height:min(78vh,760px);}
   #seRoot:fullscreen .se-app,#seRoot.se-pfs .se-app{height:auto;flex:1;min-height:0;}
   #seRoot:-webkit-full-screen .se-app{height:auto;flex:1;min-height:0;}
@@ -1074,7 +1090,7 @@
   .se-lw.solo{display:flex;flex-direction:column;}
   .se-lw.solo .se-list{flex:0 1 auto;height:auto;padding:4px 4px 84px 4px;}
   .se-lw.solo .se-sb{display:none!important;}
-  .se-lw.solo .se-nav{display:flex;}
+  .se-lw.solo .se-nav,.se-nav.se-on{display:flex;}
   .se-list.solo .se-blk:not(.sv){display:none;}
   #panel-seditor .se-tw .se-ta{touch-action:manipulation;}
   #panel-seditor.active::after{content:"";display:block;height:55vh;}
@@ -1149,6 +1165,10 @@
   #seRepList .se-rt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.7;}
   #seRepList .se-rt mark{background:var(--accent);color:var(--on-accent);border-radius:3px;padding:0 3px;}
   #seRepList .se-ri.off .se-rt{opacity:.45;}
+  #seRepList .se-rl{display:flex;align-items:center;gap:8px;flex:none;cursor:pointer;}
+  #seRepList .se-red-go{cursor:text;border-radius:var(--r-sm);}
+  #seRepList .se-red-go:hover{background:var(--accent-soft);}
+  #seRepList textarea.se-red{flex:1;min-width:0;width:100%;display:block;resize:none;overflow:hidden;font:inherit;font-size:16px;line-height:1.6;padding:6px 9px;margin:0;border:1.5px solid var(--accent);border-radius:var(--r-sm);background:var(--surface);color:var(--text);caret-color:var(--text);outline:0;box-shadow:0 0 0 3px var(--accent-soft);white-space:pre-wrap;}
   #seRepList .se-rmore{padding:7px 10px;font-size:12px;color:var(--text-dim);text-align:center;}
 
   /* ---------- Theme picker (tap the logo) ---------- */
@@ -2108,6 +2128,23 @@
     content:"";position:absolute;top:0;left:0;right:0;height:1px;pointer-events:none;
     background:linear-gradient(90deg,transparent 0,var(--se-div) 22%,var(--se-div) 78%,transparent 100%);
   }
+
+  /* ===== ڕەشی تەواو: خوێندنەوەی نووسین =====
+     Here the accent is white, so the "light-mode look" (bright hex net at 50%, accent-tinted fills)
+     turned the background behind text light grey. Keep everything behind text dark. */
+  html[data-theme="black"][style] #pentaNet{opacity:.12;}
+  html[data-theme="black"]{--lg-tint:rgba(10,10,13,.80);--lg-field:rgba(8,8,11,.82);}
+  html[data-theme="black"] body::before,html[data-theme="black"] body::after{opacity:.35;}
+  html[data-theme="black"] #panel-seditor .se-list{--se-hi:rgba(255,255,255,.09);--se-chip:rgba(255,255,255,.08);}
+  html[data-theme="black"] #panel-seditor .se-list:not(.solo) .se-blk:nth-child(odd){background-color:#161618;}
+  html[data-theme="black"] #panel-seditor .se-list:not(.solo) .se-blk:nth-child(even){background-color:#0e0e10;}
+  html[data-theme="black"] #panel-seditor .se-list .se-blk.cur{box-shadow:inset 3px 0 0 #fff,inset 0 0 0 1px rgba(255,255,255,.16);}
+  html[data-theme="black"] footer{color:var(--text-dim);text-shadow:0 1px 3px #000,0 0 8px #000;}
+  html[data-theme="black"] .drop .hint,html[data-theme="black"] .sub,html[data-theme="black"] .tagline{color:var(--text-dim);}
+  html[data-theme="black"] ::placeholder{color:#8a8a92;opacity:1;}
+  html[data-theme="black"] .tab-ind{background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.04) 50%,rgba(255,255,255,.08)),rgba(40,40,46,.85);}
+  html[data-theme="black"] .tabs-inverted-layer .tab-btn{color:#fff!important;}
+  html[data-theme="black"] .diff-popup{background:#0d0d10;}
 </style>
 <style>
   /* ---------- ناو و وێنەی سەرەکی: دوگمەی قەڵەم ---------- */
@@ -2177,7 +2214,7 @@
      line = soft accent border, bg/bg2 = page, s = cards, s2 = inputs, b/bs = borders, t/td/tf = text shades */
   var T=[
     {id:'glass',n:'شووشەی تاریک',dark:1,a:'#3b6fe0',lt:'#7aa8ff',dim:'#2a52b0',soft:'#16223f',ink:'#b4ceff',line:'#2b3f6e',bg:'#0b1020',bg2:'#10172b',s:'#131a30',s2:'#1a2340',b:'#2a3558',bs:'#222b49',t:'#eaf0ff',td:'#a3afcf',tf:'#66739a',ds:'#3d1b22',os:'#143522'},
-    {id:'black',n:'ڕەشی تەواو',dark:1,on:'#000000',a:'#d8d8dd',lt:'#ffffff',dim:'#b2b2b8',soft:'#19191d',ink:'#f1f1f4',line:'#3a3a40',bg:'#000000',bg2:'#050506',s:'#0a0a0c',s2:'#111113',b:'#28282d',bs:'#1b1b1f',t:'#f5f5f7',td:'#a8a8b0',tf:'#68686f',ds:'#26181b',os:'#1a1d1a'},
+    {id:'black',n:'ڕەشی تەواو',dark:1,on:'#000000',a:'#d8d8dd',lt:'#ffffff',dim:'#b2b2b8',soft:'#19191d',ink:'#f1f1f4',line:'#3a3a40',bg:'#000000',bg2:'#050506',s:'#0a0a0c',s2:'#111113',b:'#28282d',bs:'#1b1b1f',t:'#f5f5f7',td:'#c2c2c9',tf:'#93939b',ds:'#26181b',os:'#1a1d1a'},
     {id:'barca',n:'بەرشەلۆنە',dark:1,a:'#0a5cc0',lt:'#4c9dff',dim:'#074a9b',soft:'#14233f',ink:'#a9cfff',line:'#2a4375',bg:'#0a0d1f',bg2:'#10142b',s:'#121731',s2:'#191f3d',b:'#2a3158',bs:'#222849',t:'#eef2ff',td:'#a3acd0',tf:'#6a7399',ds:'#3d1b22',os:'#143522'},
     {id:'gold',n:'زێڕ و ڕەش',dark:1,on:'#0a0907',a:'#d4a937',lt:'#f0cf74',dim:'#a98320',soft:'#2b2208',ink:'#f3d88a',line:'#4d3d12',bg:'#0a0907',bg2:'#100e0a',s:'#141210',s2:'#1b1814',b:'#2e281c',bs:'#262016',t:'#f6eedb',td:'#b8aa88',tf:'#7a6f55',ds:'#3d1b22',os:'#143522'},
     {id:'day',n:'زێڕ و قاوەیی',dark:1,on:'#14100a',a:'#c79a2e',lt:'#e8c767',dim:'#a07a1c',soft:'#2e2411',ink:'#f0d890',line:'#51401c',bg:'#14100a',bg2:'#1b160d',s:'#1f190f',s2:'#282013',b:'#3d3119',bs:'#31281a',t:'#f6ecd6',td:'#bba983',tf:'#7f6f4d',ds:'#3d1b22',os:'#143522'},
@@ -2539,6 +2576,11 @@
         <div class="stat"><div class="n" id="deepComplex">0</div><div class="l">جیاوازی ئاڵۆز</div></div>
       </div>
 
+      <div class="cmp-ed-bar" id="cmpEdInfo" style="display:none;">
+        <span>✎ دەقەکانت دەستکاری کرد — بۆ دەرهێنانی فایلە دەستکاریکراوەکە:</span>
+        <button class="btn btn-ghost btn-sm" type="button" id="btnCopyEdA">📋 فایلی یەکەم</button>
+        <button class="btn btn-ghost btn-sm" type="button" id="btnCopyEdB">📋 فایلی دووەم</button>
+      </div>
       <div class="deep-list" id="deepList" style="margin-top:14px;"></div>
 
       <div class="status" id="statusDeep"></div>
@@ -3127,6 +3169,50 @@
 
   let diffMask = [];
 
+  /* ---- hand-editing the two blocks shown side by side (strip popup + deep list) ---- */
+  function cmpFit(ta){ ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; }
+  let cmpDirty = false;
+  function cmpInput(e){
+    const ta = e.target;
+    if(!ta.classList || !ta.classList.contains('cmp-ed')) return;
+    const arr = ta.dataset.f === 'A' ? dataA : dataB, i = +ta.dataset.i;
+    if(!arr || !arr[i]) return;
+    arr[i].text = ta.value;
+    cmpDirty = true;
+    cmpFit(ta);
+    // keep every other view of the same block in sync
+    document.querySelectorAll('textarea.cmp-ed[data-f="' + ta.dataset.f + '"][data-i="' + i + '"]').forEach(o => {
+      if(o !== ta){ o.value = ta.value; cmpFit(o); }
+    });
+    const st = document.getElementById('cmpEdInfo');
+    if(st) st.style.display = '';
+  }
+  (function(){
+    const pop = document.getElementById('diffPopup');
+    const dl = document.getElementById('deepList');
+    [pop, dl].forEach(el => el && el.addEventListener('input', cmpInput));
+    pop.addEventListener('click', e => {
+      e.stopPropagation();
+      if(e.target.closest('.dp-x')){ pop.classList.remove('show', 'pin'); }
+    });
+    document.addEventListener('click', e => {
+      if(pop.classList.contains('pin') && !pop.contains(e.target) && !(e.target.closest && e.target.closest('.tick'))){
+        pop.classList.remove('show', 'pin');
+      }
+    });
+    document.addEventListener('keydown', e => { if(e.key === 'Escape' && pop.classList.contains('pin')) pop.classList.remove('show', 'pin'); });
+  })();
+  function copyEdited(which){
+    const arr = which === 'A' ? dataA : dataB;
+    if(!arr) return;
+    const srt = buildSRT(arr);
+    copyTextToClipboard(srt, ()=>{
+      setStatus(statusDeep, 'success', 'فایلی ' + (which === 'A' ? 'یەکەم' : 'دووەم') + ' لەگەڵ دەستکارییەکانت کۆپی کرا. ✓');
+    }, ()=>{
+      setStatus(statusDeep, 'error', 'کۆپیکردن سەرکەوتوو نەبوو، تکایە دووبارە هەوڵبدەوە.');
+    });
+  }
+
   btnCompare.addEventListener('click', ()=>{
     if(!dataA || !dataB) return;
     // تەنها ئەو بەشەی هەردوو فایلەکەی تێدایە بەراورد دەکرێت — ئەگەر یەکێک لە فایلەکان کورتترە
@@ -3154,22 +3240,27 @@
       const bA = dataA[i];
       const bB = dataB[i];
 
-      const blockHtml = (label, b) => {
+      const blockHtml = (label, b, f) => {
         if(!b){
           return '<div class="dp-block"><div class="dp-file">' + label + '</div>'
                + '<div class="dp-time missing">ئەم بلۆکە بوونی نییە لەم فایلەدا</div></div>';
         }
-        const text = (b.text || '').trim().slice(0, 160);
+        const text = (b.text || '').trim();
         return '<div class="dp-block"><div class="dp-file">' + label + '</div>'
              + '<div class="dp-time">' + b.start + ' &rarr; ' + b.end + '</div>'
-             + '<div class="dp-text">' + text.replace(/</g,'&lt;') + '</div></div>';
+             + '<textarea class="dp-text cmp-ed" dir="auto" rows="1" spellcheck="false" data-f="' + f + '" data-i="' + i + '">' + text.replace(/&/g,'&amp;').replace(/</g,'&lt;') + '</textarea></div>';
       };
 
-      t.addEventListener('mouseenter', (ev)=>{
+      const showPop = (pin)=>{
+        if(diffPopup.classList.contains('pin') && !pin) return; // a pinned (being edited) popup stays put
         const titleText = bad ? 'بلۆکی ' + (i+1) + ' — کاتەکان جیاوازن' : 'بلۆکی ' + (i+1) + ' — هاوشێوەن';
-        diffPopup.innerHTML = '<div class="dp-title">' + titleText + '</div>'
-          + blockHtml('فایلی یەکەم', bA)
-          + blockHtml('فایلی دووەم', bB);
+        diffPopup.classList.toggle('pin', !!pin);
+        diffPopup.innerHTML = '<div class="dp-title">' + titleText
+          + (pin ? '<button type="button" class="dp-x" aria-label="داخستن">✕</button>' : '<span class="dp-hint">کرتە بکە بۆ دەستکاری</span>') + '</div>'
+          + blockHtml('فایلی یەکەم', bA, 'A')
+          + blockHtml('فایلی دووەم', bB, 'B');
+        diffPopup.querySelectorAll('textarea.cmp-ed').forEach(cmpFit);
+        diffPopup.querySelectorAll('textarea.cmp-ed').forEach(ta => { ta.readOnly = !pin; });
         if(diffPopup.parentNode !== document.body) document.body.appendChild(diffPopup);
         diffPopup.style.visibility = 'hidden';
         diffPopup.classList.add('show');
@@ -3187,9 +3278,11 @@
         diffPopup.style.left = left + 'px';
         diffPopup.style.top = top + 'px';
         diffPopup.style.visibility = '';
-      });
+      };
+      t.addEventListener('mouseenter', ()=> showPop(false));
+      t.addEventListener('click', (ev)=>{ ev.stopPropagation(); diffPopup.classList.remove('pin'); showPop(true); });
       t.addEventListener('mouseleave', ()=>{
-        diffPopup.classList.remove('show');
+        if(!diffPopup.classList.contains('pin')) diffPopup.classList.remove('show');
       });
 
       strip.appendChild(t);
@@ -3452,9 +3545,11 @@
 
       const colHtml = (label, b) => {
         if(!b) return '<div class="di-col empty">'+label+' — بوونی نییە</div>';
+        let f = 'A', idx = dataA.indexOf(b);
+        if(idx < 0){ f = 'B'; idx = dataB.indexOf(b); }
         return '<div class="di-col"><div class="di-label">'+label+'</div>'
           + '<div class="di-time">'+b.start+' &rarr; '+b.end+'</div>'
-          + '<div class="di-txt">'+deepPreview(b.text).replace(/</g,'&lt;')+'</div></div>';
+          + '<textarea class="di-txt cmp-ed" dir="auto" rows="1" spellcheck="false" data-f="'+f+'" data-i="'+idx+'">'+(b.text||'').trim().replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</textarea></div>';
       };
 
       if(h.kind === 'onlyA'){
@@ -3496,6 +3591,7 @@
       deepList.appendChild(item);
     });
 
+    deepList.querySelectorAll('textarea.cmp-ed').forEach(cmpFit);
     document.getElementById('deepOnlyA').textContent = nOnlyA;
     document.getElementById('deepOnlyB').textContent = nOnlyB;
     document.getElementById('deepMerged').textContent = nMerged;
@@ -3519,6 +3615,8 @@
     }
   }
 
+  window.addEventListener('resize', ()=>{ document.querySelectorAll('#deepList textarea.cmp-ed').forEach(cmpFit); });
+  document.addEventListener('click', e => { if(e.target.closest && e.target.closest('.tab-btn[data-tab="compare"]')) setTimeout(()=>document.querySelectorAll('#deepList textarea.cmp-ed').forEach(cmpFit), 60); }, true);
   document.getElementById('deepBilingualMode').addEventListener('change', ()=>{
     if(dataA && dataB) runDeepAnalysis();
   });
@@ -3602,6 +3700,8 @@
     });
   }
 
+  document.getElementById('btnCopyEdA').addEventListener('click', ()=> copyEdited('A'));
+  document.getElementById('btnCopyEdB').addEventListener('click', ()=> copyEdited('B'));
   document.getElementById('btnFixA').addEventListener('click', ()=> copyFixed('A'));
   document.getElementById('btnFixB').addEventListener('click', ()=> copyFixed('B'));
 
@@ -5539,7 +5639,7 @@ function save(now,quiet){
   const go=()=>{
     const show=loud;loud=false;
     try{
-      if(visible()&&restored)S.scroll=solo?soloScroll:list.scrollTop;
+      if(visible()&&restored){const a=anchorNow();if(a)S.anc=a;S.scroll=solo?soloScroll:list.scrollTop;}
       localStorage.setItem(KEY,JSON.stringify(S));
       if(show&&visible())flash('se-saved',450);
     }catch(e){flash('se-err',1800);}
@@ -5617,13 +5717,48 @@ function render(){
   if(visible())onShow();
   markCur();
 }
-function onShow(){
+function onShow(tries){
   if(!S)return;
   requestAnimationFrame(()=>{
+    /* the panel can still be switching in: try again shortly instead of giving up */
+    if(!visible()||!list.clientHeight){if((tries|0)<20)setTimeout(()=>onShow((tries|0)+1),50);return;}
     fitAll();
-    if(!restored){list.scrollTop=S.scroll||0;restored=true;}
+    if(!solo)restoreAnc();
+    else{restored=true;placeNav();}
     sbUpdate();
   });
+}
+/* position = first block on screen + how far into it the view starts.
+   Pixel scrollTop alone is not enough: off-screen blocks only have an estimated height (content-visibility),
+   so the same pixel value lands on a different block after a reload. */
+function anchorNow(){
+  if(!S)return null;
+  if(solo){const rel=(S.cur===soloStart)?soloRel:6;return {i:S.cur,off:-rel};}
+  const ch=list.children,n=ch.length;if(!n||!list.clientHeight)return null;
+  const st=list.scrollTop;let lo=0,hi=n-1;
+  while(lo<hi){const m=(lo+hi+1)>>1;if(ch[m].offsetTop<=st)lo=m;else hi=m-1;}
+  return {i:lo,off:st-ch[lo].offsetTop};
+}
+let ancTok=0;
+function restoreAnc(){
+  const a=S.anc,tok=++ancTok;
+  restored=true;
+  if(!a||!list.children[a.i]){list.scrollTop=S.scroll||0;return;}
+  const blk=list.children[a.i];
+  /* render every block for real while settling, so the offsets are exact */
+  list.classList.add('se-cvoff');
+  fitAll();
+  const align=()=>{if(tok!==ancTok||solo)return;list.scrollTop=Math.max(0,blk.offsetTop+a.off);};
+  align();
+  requestAnimationFrame(()=>{align();sbUpdate();});
+  [60,150,300,500].forEach(ms=>setTimeout(align,ms));
+  setTimeout(()=>{
+    if(tok!==ancTok||solo)return;
+    const r=blk.offsetTop-list.scrollTop;
+    list.classList.remove('se-cvoff');
+    list.scrollTop=Math.max(0,blk.offsetTop-r);
+    sbUpdate();
+  },650);
 }
 function markCur(){
   list.querySelectorAll('.cur').forEach(e=>e.classList.remove('cur'));
@@ -6073,7 +6208,7 @@ list.addEventListener('focusout',e=>{
   setTimeout(()=>{const a=document.activeElement;
     if(!(a&&a.tagName==='TEXTAREA'&&list.contains(a)&&!a.readOnly))root.classList.remove('se-kb');},150);
 });
-list.addEventListener('scroll',()=>{closeMenu();if(S&&restored)save(false,true);},{passive:true});
+list.addEventListener('scroll',()=>{closeMenu();if(S&&restored&&visible()&&!list.classList.contains('se-cvoff')){const a=anchorNow();if(a)S.anc=a;}if(S&&restored)save(false,true);},{passive:true});
 list.addEventListener('mousedown',e=>{if(e.target.closest('.se-dots'))e.preventDefault();});
 menu.addEventListener('mousedown',e=>e.preventDefault());
 addEventListener('resize',closeMenu);
@@ -6101,15 +6236,25 @@ function vkH(){
   return(k&&k.overlaysContent&&k.boundingRect)?Math.round(k.boundingRect.height):0;
 }
 function inFs(){return fsEl()===root||root.classList.contains('se-pfs');}
+/* the nav row is position:fixed, but outside full screen it sits inside glass cards (backdrop-filter),
+   which turn "fixed" into "relative to the card" — so it ended up under the keyboard.
+   Outside full screen it is moved to <body>; in full screen it must stay inside the full-screen element. */
+function navHome(){
+  const want=(solo&&visible()&&!inFs())?document.body:lw;
+  if(nav.parentNode!==want)want.appendChild(nav);
+  nav.classList.toggle('se-on',solo&&visible());
+}
 function placeNav(){
-  if(!solo)return;
+  navHome();
+  if(!solo||!visible())return;
   /* bottom edge of what the user can really see: visual viewport, and above the keyboard when it overlays the page (fullscreen) */
   let bottom=VV?VV.offsetTop+VV.height:innerHeight;
   const kh=vkH();
   if(kh)bottom=Math.min(bottom,innerHeight-kh);
   const h=nav.offsetHeight||64;
+  const want=Math.max(0,Math.round(bottom-h));
   nav.style.bottom='auto';
-  nav.style.top=Math.max(0,Math.round(bottom-h))+'px';
+  nav.style.top=want+'px';
 }
 if(VV){VV.addEventListener('resize',()=>{placeNav();dlgPlace();});VV.addEventListener('scroll',()=>{placeNav();dlgPlace();});}
 addEventListener('resize',dlgPlace);
@@ -6118,7 +6263,10 @@ dlgIn.addEventListener('focus',()=>{dlgPlace();setTimeout(dlgPlace,150);setTimeo
 addEventListener('resize',placeNav);
 addEventListener('scroll',placeNav,{passive:true});
 /* fullscreen: browsers report the keyboard late / not at all, so keep re-checking while the nav is shown */
-setInterval(()=>{if(solo&&inFs())placeNav();},250);
+setInterval(()=>{if(solo&&(inFs()||root.classList.contains('se-kb')))placeNav();},250);
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.tab-btn'))setTimeout(placeNav,40);},true);
+document.addEventListener('fullscreenchange',()=>setTimeout(placeNav,60));
+document.addEventListener('webkitfullscreenchange',()=>setTimeout(placeNav,60));
 if(navigator.virtualKeyboard){
   navigator.virtualKeyboard.addEventListener('geometrychange',()=>{
     const kh=vkH();
@@ -6128,7 +6276,7 @@ if(navigator.virtualKeyboard){
 }
 function enterSolo(i){
   if(!solo){
-    exitTok++;list.classList.remove('se-cvoff');
+    exitTok++;ancTok++;list.classList.remove('se-cvoff');
     soloScroll=list.scrollTop;soloStart=i;solo=true;
     {const b0=list.children[i];soloRel=b0?b0.offsetTop-list.scrollTop:6;}
     soloWinY=window.scrollY;
@@ -6144,7 +6292,7 @@ function exitSolo(){
   if(a&&a.tagName==='TEXTAREA'&&list.contains(a))a.blur();
   clearTimeout(snapT[i]);snap(i);
   solo=false;
-  nav.style.top='';
+  nav.style.top='';navHome();
   /* render every block for real (no content-visibility estimates) while the block is put back where it was on screen */
   list.classList.add('se-cvoff');
   list.classList.remove('solo');lw.classList.remove('solo');
@@ -6172,7 +6320,7 @@ function exitSolo(){
 /* the user scrolls by hand: stop re-aligning, keep the current position */
 function cancelExitAlign(){
   if(!list.classList.contains('se-cvoff')||solo)return;
-  exitTok++;
+  exitTok++;ancTok++;
   const k=list.children[S.cur];
   if(k){const r=k.offsetTop-list.scrollTop;list.classList.remove('se-cvoff');list.scrollTop=Math.max(0,k.offsetTop-r);}
   else list.classList.remove('se-cvoff');
@@ -6523,13 +6671,15 @@ function repDraw(){
   const fr=document.createDocumentFragment();
   found.slice(0,REP_MAX).forEach(m=>{
     const x=S.blocks[m.i].x;
-    const row=document.createElement('label');row.className='se-ri'+(unchecked.has(m.key)?' off':'');
+    const row=document.createElement('div');row.className='se-ri'+(unchecked.has(m.key)?' off':'');
+    const lb=document.createElement('label');lb.className='se-rl';
     const cb=document.createElement('input');cb.type='checkbox';cb.checked=!unchecked.has(m.key);cb.dataset.k=m.key;
     const n=document.createElement('span');n.className='se-rn';n.textContent=S.blocks[m.i].n;
-    const t=document.createElement('span');t.className='se-rt';t.dir='auto';
+    lb.append(cb,n);
+    const t=document.createElement('span');t.className='se-rt se-red-go';t.dir='auto';t.dataset.i=m.i;t.dataset.s=m.s;t.title='کرتە بکە بۆ دەستکاریکردن';
     const mk=document.createElement('mark');mk.textContent=x.slice(m.s,m.e);
     t.append('…'+clean(x.slice(Math.max(0,m.s-26),m.s),-1),mk,clean(x.slice(m.e,m.e+26),1)+'…');
-    row.append(cb,n,t);fr.appendChild(row);
+    row.append(lb,t);fr.appendChild(row);
   });
   if(found.length>REP_MAX){
     const d=document.createElement('div');d.className='se-rmore';
@@ -6542,9 +6692,10 @@ function repDraw(){
       const row=document.createElement('div');row.className='se-ri done';
       const ck=document.createElement('span');ck.className='se-ck';ck.textContent='✓';
       const n=document.createElement('span');n.className='se-rn';n.textContent=r.n;
-      const t=document.createElement('span');t.className='se-rt';t.dir='auto';
-      const mk=document.createElement('mark');mk.textContent=r.w||'∅';
-      t.append('…'+r.b,mk,r.a+'…');
+      const t=document.createElement('span');t.className='se-rt'+(r.i!=null?' se-red-go':'');t.dir='auto';
+      if(r.i!=null){t.dataset.i=r.i;t.dataset.d=doneRows.indexOf(r);t.title='کرتە بکە بۆ دەستکاریکردن';}
+      if(r.ed){t.textContent='✎ '+r.a;}
+      else{const mk=document.createElement('mark');mk.textContent=r.w||'∅';t.append('…'+r.b,mk,r.a+'…');}
       row.append(ck,n,t);fr.appendChild(row);
     });
     if(doneTotal>doneRows.length){
@@ -6556,15 +6707,55 @@ function repDraw(){
   rL.appendChild(fr);
   repCounts();
 }
-function repScan(){
+function repScan(keep){
+  const prev=keep?new Set(unchecked):null;
   found=[];unchecked.clear();
   const f=rF.value;
   if(S&&f){
     const whole=repMode()==='word';
     S.blocks.forEach((b,i)=>findIn(b.x,f,whole).forEach((m,k)=>found.push({key:i+':'+k,i,k,s:m.s,e:m.e})));
   }
+  if(prev){const ks=new Set(found.map(m=>m.key));prev.forEach(k=>{if(ks.has(k))unchecked.add(k);});}
   repDraw();
 }
+/* hand-editing a line straight from the find / replace list: tap the text, edit the whole block, tap away to finish */
+let repEd=null;
+function repEdit(t){
+  if(!S||repEd)return;
+  const i=+t.dataset.i;if(!S.blocks[i])return;
+  const x=S.blocks[i].x,d=splitColors(x).d;
+  const ta=document.createElement('textarea');
+  ta.className='se-red';ta.dir=dirOf(d);ta.rows=1;ta.spellcheck=false;ta.value=d;
+  t.replaceWith(ta);
+  const sz=()=>{ta.style.height='auto';ta.style.height=ta.scrollHeight+'px';};
+  sz();
+  let pos=d.length;
+  if(t.dataset.s!=null){pos=Math.min(d.length,x.slice(0,+t.dataset.s).replace(/<[^>]*>/g,'').length);}
+  repEd={i,ta,di:t.dataset.d!=null?+t.dataset.d:null};
+  snap(i);
+  ta.focus({preventScroll:true});
+  try{ta.setSelectionRange(pos,pos);}catch(_){}
+  ta.scrollIntoView({block:'nearest'});
+  ta.addEventListener('input',()=>{
+    const r=reconcile(S.blocks[i].x,ta.value);
+    if(r.d!==ta.value){const cp=ta.selectionStart,sh=ta.value.length-r.d.length;ta.value=r.d;try{const q=Math.max(0,Math.min(r.d.length,cp-sh));ta.setSelectionRange(q,q);}catch(_){}}
+    setText(i,r.x,false);sz();
+  });
+  ta.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();ta.blur();}});
+  ta.addEventListener('blur',()=>{
+    const ed=repEd;repEd=null;
+    if(!ed)return;
+    snap(i);save(true);
+    if(ed.di!=null&&doneRows[ed.di]){const r=doneRows[ed.di];r.ed=true;r.a=clean(S.blocks[i].x,1);}
+    /* wait a moment: if the tap that closed this one opened another row, refresh only after that one is done */
+    setTimeout(()=>{if(!repEd&&!repBox.classList.contains('se-hide'))repScan(true);},280);
+  });
+}
+rL.addEventListener('click',e=>{
+  const t=e.target.closest&&e.target.closest('.se-red-go');
+  if(!t||!rL.contains(t))return;
+  e.preventDefault();repEdit(t);
+});
 function repAll(){
   if(!S)return;
   const f=rF.value;
@@ -6586,7 +6777,7 @@ function repAll(){
       for(const o of ms){
         const a=o.m.s+shift,e=a+to.length;shift+=to.length-(o.m.e-o.m.s);
         doneTotal++;
-        if(doneRows.length<REP_MAX)doneRows.push({n:S.blocks[i].n,b:clean(nv.slice(Math.max(0,a-26),a),-1),w:to,a:clean(nv.slice(e,e+26),1)});
+        if(doneRows.length<REP_MAX)doneRows.push({i,n:S.blocks[i].n,b:clean(nv.slice(Math.max(0,a-26),a),-1),w:to,a:clean(nv.slice(e,e+26),1)});
       }
     }
   }
@@ -7199,6 +7390,7 @@ goIn.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();goTo(
 
 /* save on leave, restore when tab is opened */
 addEventListener('beforeunload',()=>{if(S)save(true);});
+addEventListener('pagehide',()=>{if(S)save(true);});
 document.addEventListener('visibilitychange',()=>{if(S&&document.hidden)save(true);});
 const tabBtn=document.querySelector('.tab-btn[data-tab="seditor"]');
 if(tabBtn)tabBtn.addEventListener('click',()=>setTimeout(onShow,30));
