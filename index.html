@@ -7284,6 +7284,8 @@ function glToggle(show){
   if(on){glNames=[];glPick=[];glName.value='';glVars.value='';glStripDraw(false);glDetInfo.textContent='';}
 }
 glOpen.onclick=()=>glToggle();
+/* Enter inside the glossary boxes = press the change button */
+[glVars,glName].forEach(el=>el.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){e.preventDefault();$('seGlFix').click();}}));
 $('seGlX').onclick=()=>glToggle(false);
 rBtn.addEventListener('click',()=>{if(!repBox.classList.contains('se-hide'))glToggle(false);});
 
