@@ -6013,8 +6013,10 @@ function paint(blk){
   ta.dir=dr;h.dir=dr;h.innerHTML=hlt(r.d,r.c);blk.classList.toggle('an',r.c.an>=0);
 }
 const fit=t=>{t.style.height='auto';t.style.height=t.scrollHeight+'px';};
+let lastFitW=-1;
 const fitAll=()=>{
   if(FS)return;
+  lastFitW=list.clientWidth;
   const tas=Array.from(list.querySelectorAll('textarea')).filter(t=>t.offsetParent!==null||!list.classList.contains('solo'));
   /* write all, read all, write all: a single reflow */
   tas.forEach(t=>{t.style.height='auto';});
@@ -6040,6 +6042,7 @@ function render(){
   const fr=document.createDocumentFragment();
   S.blocks.forEach((b,i)=>fr.appendChild(mkBlk(b,i)));
   list.appendChild(fr);
+  lastFitW=-1;
   restored=false;
   if(visible())onShow();
   markCur();
@@ -6049,7 +6052,7 @@ function onShow(tries){
   requestAnimationFrame(()=>{
     /* the panel can still be switching in: try again shortly instead of giving up */
     if(!visible()||!list.clientHeight){if((tries|0)<20)setTimeout(()=>onShow((tries|0)+1),50);return;}
-    fitAll();
+    if(list.clientWidth!==lastFitW)fitAll(); /* heights are kept while the tab is hidden: skip the full-list reflow */
     if(!solo)restoreAnc();
     else{restored=true;placeNav();}
     sbUpdate();
@@ -9085,6 +9088,7 @@ admProbe.addEventListener("click", probeVisitWrite);
   var seen=null;
   panels.forEach(function(p){if(p.classList.contains('active'))seen=p;});
   function burst(panel){
+    if(panel.id==='panel-seditor')return; /* big list + glass cards: animating it janks the tab switch */
     var tab=document.querySelector('.tab-btn.active');
     if(!tab)return;
     var tr=tab.getBoundingClientRect(),ox=tr.left+tr.width/2,oy=tr.top+tr.height/2;
