@@ -1987,7 +1987,7 @@
   /* panel content bursts out from the tapped tab and spreads into place */
   .panel.active{animation:none;}
   .panel.burst-in > *{
-    animation:lg-burst .5s cubic-bezier(.22,.8,.24,1) calc(var(--bd,0ms) * .55) both;
+    animation:lg-burst .32s cubic-bezier(.22,.8,.24,1) calc(var(--bd,0ms) * .2) both;
     transform-origin:50% 50%;
   }
   @keyframes lg-burst{
@@ -2001,7 +2001,7 @@
     box-shadow:0 0 18px rgba(var(--accent-rgb),.55),inset 0 0 8px rgba(255,255,255,.5);
     animation:lg-ring .7s cubic-bezier(.15,.7,.3,1) both;
   }
-  .tab-burst.b2{animation-delay:.09s;animation-duration:.8s;border-width:1px;}
+  .tab-burst.b2{display:none;animation-delay:.09s;animation-duration:.8s;border-width:1px;}
   @keyframes lg-ring{
     0%{opacity:.95;transform:scale(.3);}
     100%{opacity:0;transform:scale(15);}
@@ -2152,12 +2152,10 @@
     display:inline-flex;align-items:center;justify-content:center;
     height:42px;padding:0 13px;gap:0;
   }
-  .tabs .tab-btn .tab-lbl{
-    display:grid;grid-template-columns:0fr;opacity:0;margin-inline-start:0;
-    transition:grid-template-columns .4s cubic-bezier(.4,0,.2,1),opacity .28s ease,margin-inline-start .4s cubic-bezier(.4,0,.2,1);
-  }
-  .tabs .tab-btn .tab-lbl>span{min-width:0;overflow:hidden;white-space:nowrap;font-size:13.5px;font-weight:inherit;line-height:1.5;}
-  .tabs .tab-btn.active .tab-lbl,.tabs .tab-btn.lbl-on .tab-lbl{grid-template-columns:1fr;opacity:1;margin-inline-start:7px;transition-delay:0s,.08s,0s;}
+  .tabs .tab-btn .tab-lbl{display:none;}
+  .tabs .tab-btn .tab-lbl>span{display:block;white-space:nowrap;font-size:13.5px;font-weight:inherit;line-height:1.5;}
+  .tabs .tab-btn.active .tab-lbl,.tabs .tab-btn.lbl-on .tab-lbl{display:block;margin-inline-start:7px;animation:tab-lbl-in .24s ease-out both;}
+  @keyframes tab-lbl-in{from{opacity:0;transform:translateX(5px);}to{opacity:1;transform:none;}}
   .tabs .tab-btn svg.ti{width:22px;height:22px;vertical-align:0;overflow:visible;flex:none;}
   .tabs .tab-btn svg.ti path{stroke-dasharray:1 2;stroke-dashoffset:0;}
   .tabs .tab-btn.ic-play svg.ti path{
@@ -8938,51 +8936,6 @@ admProbe.addEventListener("click", probeVisitWrite);
     }
   }
 
-  // widths change while a label slides open/closed: move the existing overlay copies (no rebuild) every frame
-  function syncLayer() {
-    const btns = visibleBtns();
-    if (btns.length !== layer.children.length) { layoutLayer(); return; }
-    minL = Math.min(...btns.map((b) => b.offsetLeft));
-    minT = Math.min(...btns.map((b) => b.offsetTop));
-    layerW = Math.max(...btns.map((b) => b.offsetLeft + b.offsetWidth)) - minL;
-    layerH = Math.max(...btns.map((b) => b.offsetTop + b.offsetHeight)) - minT;
-    layer.style.left = minL + "px";
-    layer.style.top = minT + "px";
-    layer.style.width = layerW + "px";
-    layer.style.height = layerH + "px";
-    btns.forEach((btn, i) => {
-      const c = layer.children[i];
-      c.classList.toggle("lbl-on", btn.classList.contains("active"));
-      c.style.left = btn.offsetLeft - minL + "px";
-      c.style.top = btn.offsetTop - minT + "px";
-      c.style.width = btn.offsetWidth + "px";
-      c.style.height = btn.offsetHeight + "px";
-    });
-  }
-  let followUntil = 0, followHard = 0, followId = null, lastSig = -1, stable = 0;
-  function follow() {
-    followId = null;
-    syncLayer();
-    const sig = Math.round(layerW * 4);
-    if (sig === lastSig) stable++; else { stable = 0; lastSig = sig; }
-    const b = getActiveTab();
-    if (b && !dragging) {
-      tgtA = mainStart(b);
-      tgtB = tgtA + mainLen(b);
-      startAnimation();
-    }
-    const now = performance.now();
-    // keep following until the widths stop changing (or a hard cap)
-    if ((now < followUntil || stable < 8) && now < followHard) followId = requestAnimationFrame(follow);
-    else if (!dragging) snapToActive(false);
-  }
-  function followLayout(ms) {
-    followUntil = performance.now() + ms;
-    followHard = performance.now() + 1800;
-    stable = 0; lastSig = -1;
-    if (followId === null) followId = requestAnimationFrame(follow);
-  }
-
   function relayout() {
     layoutLayer();
     snapToActive(true);
@@ -9074,8 +9027,8 @@ admProbe.addEventListener("click", probeVisitWrite);
     const now = getActiveTab();
     if (now !== lastActive) {
       lastActive = now;
+      layoutLayer();
       snapToActive(false);
-      followLayout(600);
       try { now.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" }); } catch (e) {}
     }
   }).observe(tabs, { attributes: true, attributeFilter: ["class"], subtree: true });
@@ -9104,13 +9057,9 @@ admProbe.addEventListener("click", probeVisitWrite);
     var n=btn.querySelectorAll("svg.ti path").length;
     var L=layer();
     var twin=L&&L.querySelector('.tab-btn[data-tab="'+btn.dataset.tab+'"]');
-    [btn,twin].forEach(function(el){
-      if(!el)return;
-      el.style.setProperty("--bd",bd+"ms");
-      el.classList.remove("ic-play");
-      void el.offsetWidth;
-      el.classList.add("ic-play");
-    });
+    var els=[btn,twin].filter(Boolean);
+    els.forEach(function(el){el.style.setProperty("--bd",bd+"ms");el.classList.remove("ic-play");});
+    requestAnimationFrame(function(){els.forEach(function(el){el.classList.add("ic-play");});});
     btn._icEnd=performance.now()+bd+DUR+n*STEP;
   }
   // intro: icons assemble one after another
@@ -9125,12 +9074,6 @@ admProbe.addEventListener("click", probeVisitWrite);
     var now=tabs.querySelector(":scope > .tab-btn.active");
     if(now&&now!==lastActive){lastActive=now;play(now,0);}
   }).observe(tabs,{attributes:true,attributeFilter:["class"],subtree:true});
-  // replay on hover (only when not already drawing)
-  tabs.addEventListener("pointerenter",function(e){
-    if(e.pointerType==="touch")return;
-    var b=e.target.closest&&e.target.closest(".tab-btn");
-    if(b&&b.parentNode===tabs&&(!b._icEnd||performance.now()>b._icEnd))play(b,0);
-  },true);
 })();
 </script>
 
