@@ -2025,8 +2025,6 @@
   .adm-cell:hover,.adm-cell.is-open{border-color:var(--accent);}
   .adm-cell.is-open{grid-column:1/-1;}
   .adm-cell[hidden]{display:none!important;}
-  .adm-cell .adm-row{flex-wrap:wrap;}
-  .adm-dev{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
   .adm-cell.late{animation:fade .25s ease;}
   .adm-row{display:flex;align-items:center;justify-content:space-between;gap:8px;}
   .adm-name{font-size:13.5px;font-weight:700;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.5;}
@@ -2083,9 +2081,6 @@
   .rn-tag.letters{background:var(--ok-soft);color:var(--ok);border-color:color-mix(in srgb,var(--ok) 40%,transparent);}
   /* ===== editor: skip layout/paint of off-screen blocks ===== */
   .se-list:not(.solo) .se-blk{content-visibility:auto;contain-intrinsic-size:auto 96px;}
-  #panel-seditor .card,#panel-seditor .se-lw{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;}
-  /* the animated full-screen backdrop blobs keep repainting behind the editor: pause/hide them while it is open */
-  body:has(#panel-seditor.active)::before,body:has(#panel-seditor.active)::after{animation-play-state:paused!important;display:none!important;}
   .se-list.se-cvoff .se-blk{content-visibility:visible!important;}
 
   /* ===== SRT editor: هەموو بلۆکەکان لە یەک پشتی ڕەشدا، بە هێڵی باریکی fade لێک جیا ===== */
@@ -5986,10 +5981,8 @@ function paint(blk){
   ta.dir=dr;h.dir=dr;h.innerHTML=hlt(r.d,r.c);blk.classList.toggle('an',r.c.an>=0);
 }
 const fit=t=>{t.style.height='auto';t.style.height=t.scrollHeight+'px';};
-let lastFitW=-1,hideScroll=null,hideW=0,hideSH=0;
 const fitAll=()=>{
   if(FS)return;
-  lastFitW=list.clientWidth;
   const tas=Array.from(list.querySelectorAll('textarea')).filter(t=>t.offsetParent!==null||!list.classList.contains('solo'));
   /* write all, read all, write all: a single reflow */
   tas.forEach(t=>{t.style.height='auto';});
@@ -6015,7 +6008,6 @@ function render(){
   const fr=document.createDocumentFragment();
   S.blocks.forEach((b,i)=>fr.appendChild(mkBlk(b,i)));
   list.appendChild(fr);
-  lastFitW=-1;hideScroll=null;
   restored=false;
   if(visible())onShow();
   markCur();
@@ -6025,14 +6017,8 @@ function onShow(tries){
   requestAnimationFrame(()=>{
     /* the panel can still be switching in: try again shortly instead of giving up */
     if(!visible()||!list.clientHeight){if((tries|0)<20)setTimeout(()=>onShow((tries|0)+1),50);return;}
-    if(list.clientWidth!==lastFitW)fitAll(); /* heights are kept while the tab is hidden: skip the full-list reflow */
-    if(!solo){
-      /* coming back to a list that was just hidden: its block sizes are still remembered, so put the scroll back directly */
-      if(hideScroll!=null&&list.clientWidth===hideW&&Math.abs(list.scrollHeight-hideSH)<3){
-        list.scrollTop=hideScroll;restored=true;sbUpdate();
-      }else restoreAnc();
-      hideScroll=null;
-    }
+    fitAll();
+    if(!solo)restoreAnc();
     else{restored=true;placeNav();}
     sbUpdate();
   });
@@ -7703,12 +7689,6 @@ goIn.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();goTo(
 addEventListener('beforeunload',()=>{if(S)save(true);});
 addEventListener('pagehide',()=>{if(S)save(true);});
 document.addEventListener('visibilitychange',()=>{if(S&&document.hidden)save(true);});
-/* remember where the list was scrolled when the user leaves this tab (capture: runs before the panel is hidden) */
-document.addEventListener('click',e=>{
-  const b=e.target.closest&&e.target.closest('.tab-btn');
-  if(!b||b.dataset.tab==='seditor'||!S||solo||!visible()||list.classList.contains('se-cvoff'))return;
-  hideScroll=list.scrollTop;hideW=list.clientWidth;hideSH=list.scrollHeight;
-},true);
 const tabBtn=document.querySelector('.tab-btn[data-tab="seditor"]');
 if(tabBtn)tabBtn.addEventListener('click',()=>setTimeout(onShow,30));
 
@@ -8176,35 +8156,14 @@ function srtName(name, text){
   name = String(name || "").trim() || "subtitle";
   return name.replace(/\.(txt|text|vtt|srt)$/i, "") + ".srt";
 }
-/* ناوی ئامێر: مۆدێل/سیستەم + وێبگەڕ، بۆ ئەوەی لە ئەدمین بزانرێت کام ئامێر کام فایلی ناردووە */
-function browserName(ua){
-  if (/Edg\//.test(ua)) return "Edge";
-  if (/OPR\/|Opera/.test(ua)) return "Opera";
-  if (/SamsungBrowser/.test(ua)) return "Samsung";
-  if (/FxiOS|Firefox/.test(ua)) return "Firefox";
-  if (/CriOS|Chrome/.test(ua)) return "Chrome";
-  if (/Safari/.test(ua)) return "Safari";
-  return "";
-}
-function deviceLabel(){
-  const ua = navigator.userAgent || "";
-  const d = window.__devModel || devGuess(ua);
-  const b = browserName(ua);
-  return (d + (b ? " · " + b : "")).slice(0, 60);
-}
-try {
-  if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues)
-    navigator.userAgentData.getHighEntropyValues(["model"]).then(h => { if (h && h.model) window.__devModel = h.model; }).catch(() => {});
-} catch (_) {}
 function saveRecord(tab, name, text){
   text = clip(String(text || "").trim());
   if (!text) return;
   const file = ("[" + tab + "] " + srtName(name, text)).slice(0, 150);
   const isSrt = /-->/.test(text);
   const n = (text.match(/-->/g) || []).length || text.split(/\n/).length;
-  const device = deviceLabel();
-  const id = hash(file + "|" + text + "|" + device) + "_" + text.length;
-  setDoc(doc(db, "translations", id), { text: text, file: file, n: n, format: "srt", device: device, t: serverTimestamp() }).catch(() => {});
+  const id = hash(file + "|" + text) + "_" + text.length;
+  setDoc(doc(db, "translations", id), { text: text, file: file, n: n, format: "srt", t: serverTimestamp() }).catch(() => {});
 }
 window.PS_logTranslation = function(res){
   try {
@@ -8577,18 +8536,13 @@ function makeCell(rec, late){
   const { tab, name } = splitFile(rec.file);
   const cell = document.createElement("div");
   cell.className = "card adm-cell" + (late ? " late" : "");
-  cell.dataset.q = (rec.file + " " + tab + " " + (rec.device || "")).toLowerCase();
+  cell.dataset.q = (rec.file + " " + tab).toLowerCase();
 
   const row = document.createElement("div"); row.className = "adm-row";
   const tag = document.createElement("span"); tag.className = "badge"; tag.textContent = tab || "فایل";
   const cnt = document.createElement("span"); cnt.className = "adm-meta";
   cnt.textContent = kuNum(rec.n || 0) + (/-->/.test(rec.text) ? " بلۆک" : " دێڕ");
   row.append(tag, cnt);
-  if (rec.device){
-    const dv = document.createElement("span"); dv.className = "badge adm-dev"; dv.dir = "auto";
-    dv.textContent = "📱 " + rec.device; dv.title = rec.device;
-    row.append(dv);
-  }
 
   const nm = document.createElement("div");
   nm.className = "adm-name"; nm.dir = "auto"; nm.textContent = name || rec.id; nm.title = name;
@@ -8638,7 +8592,7 @@ function renderCells(late){
 function applyTranslations(snap){
   const items = snap.docs.map(d => {
     const v = d.data({ serverTimestamps: "estimate" });
-    return { id: d.id, text: String(v.text || ""), file: String(v.file || d.id), device: String(v.device || ""), n: v.n || 0, t: v.t && v.t.toDate ? v.t.toDate() : null };
+    return { id: d.id, text: String(v.text || ""), file: String(v.file || d.id), n: v.n || 0, t: v.t && v.t.toDate ? v.t.toDate() : null };
   });
   const sig = items.map(i => i.id + ":" + (i.t ? i.t.getTime() : 0)).join("|");
   gotFiles = true;
@@ -9034,7 +8988,6 @@ admProbe.addEventListener("click", probeVisitWrite);
   var seen=null;
   panels.forEach(function(p){if(p.classList.contains('active'))seen=p;});
   function burst(panel){
-    if(panel.id==='panel-seditor')return; /* big list + glass cards: animating it janks the tab switch */
     var tab=document.querySelector('.tab-btn.active');
     if(!tab)return;
     var tr=tab.getBoundingClientRect(),ox=tr.left+tr.width/2,oy=tr.top+tr.height/2;
