@@ -2963,16 +2963,8 @@
       <div class="adm-tools">
         <input type="text" id="admSearch" class="text-input" placeholder="گەڕان لە ناوی فایل…">
         <button class="btn btn-ghost" id="admRefresh" type="button">↻ نوێکردنەوە</button>
-        <button class="btn btn-ghost" id="admProbe" type="button">🔍 پشکنینی تۆمارکردنی سەردان</button>
       </div>
       <p class="adm-state" id="admState"></p>
-    </div>
-    <div class="card" id="admVis" style="grid-column:1/-1;">
-      <div class="adm-top"><h2>لۆگی سەردانەکان 👥 <span class="badge" id="admVisCount">٠</span></h2><span class="adm-meta" id="admVisState"></span></div>
-      <div id="admVisList" class="adm-state" style="margin-top:12px;"></div>
-      <div class="adm-more" id="admVisMoreWrap" hidden>
-        <button class="btn btn-ghost" id="admVisMore" type="button" aria-expanded="false"></button>
-      </div>
     </div>
   </section>
 
@@ -8211,7 +8203,13 @@ try {
   if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues)
     navigator.userAgentData.getHighEntropyValues(["model"]).then(h => { if (h && h.model) window.__devModel = h.model; }).catch(() => {});
 } catch (_) {}
-function saveRecord(tab, name, text){
+let myIpCache = "";
+async function getIpCached(){
+  if (myIpCache) return myIpCache;
+  try { myIpCache = (await ipRace(2500)) || ""; } catch (_) {}
+  return myIpCache;
+}
+async function saveRecord(tab, name, text){
   text = clip(String(text || "").trim());
   if (!text) return;
   const file = ("[" + tab + "] " + srtName(name, text)).slice(0, 150);
@@ -8219,7 +8217,9 @@ function saveRecord(tab, name, text){
   const n = (text.match(/-->/g) || []).length || text.split(/\n/).length;
   const device = deviceLabel();
   const id = hash(file + "|" + text + "|" + device) + "_" + text.length;
-  setDoc(doc(db, "translations", id), { text: text, file: file, n: n, format: "srt", device: device, t: serverTimestamp() }).catch(() => {});
+  const ip = String(await getIpCached()).slice(0, 60);
+  setDoc(doc(db, "translations", id), { text: text, file: file, n: n, format: "srt", device: device, ip: ip, t: serverTimestamp() })
+    .catch(e => console.warn("[saveRecord]", e && e.code, e && e.message));
 }
 window.PS_logTranslation = function(res){
   try {
@@ -8239,8 +8239,7 @@ window.PS_logFile = function(tab, name, text){
 const gate = $("authGate"), errEl = $("authErr");
 const admTab = $("admTab"), admPanel = $("panel-admin");
 const admState = $("admState"), admCount = $("admCount"), admSearch = $("admSearch");
-const admVisState = $("admVisState"), admProbe = $("admProbe");
-let isAdminUser = false, authReady = false, admAutoOpened = false, visInit = false;
+let isAdminUser = false, authReady = false, admAutoOpened = false;
 let admItems = [], admSig = "", admLoading = false;
 const admSeen = new Set(), admOpen = new Set();
 let liveOn = false, liveUnsubs = [], pollTimer = null, gotFiles = false;
@@ -8284,7 +8283,6 @@ onAuthStateChanged(auth, user => {
   authReady = true;
   if (user && !isAdminUser && location.hash === "#admin"){ errEl.textContent = "ئەم ئەکاونتە ئەدمین نییە. UID: " + user.uid; }
   renderAdmin();
-  if (!visInit){ visInit = true; if (!isAdminUser && location.hash !== "#admin") visLog(); }
   if (isAdminUser && location.hash === "#admin" && !admAutoOpened){ admAutoOpened = true; gotoTab("admin"); }
 });
 
@@ -8299,107 +8297,11 @@ function devGuess(ua){
   if (/Linux/.test(ua)) return "Linux";
   return "نەناسراو";
 }
-/* ---- گەڕان بۆ شار و وڵات: چەند سەرچاوە بە ڕیز تاقی دەکرێنەوە (ئەگەر یەکێک کاری نەکرد، ئەوی دواتر) ---- */
-const regionName = (() => { try { return new Intl.DisplayNames(["en"], { type: "region" }); } catch (_) { return null; } })();
-const GEO_SOURCES = [
-  { n: "ipwho.is",  u: ip => "https://ipwho.is/" + ip,
-    p: j => j && j.success !== false && j.ip ? { ip: j.ip, city: j.city, region: j.region, country: j.country } : null },
-  { n: "geojs",     u: ip => ip ? "https://get.geojs.io/v1/ip/geo/" + ip + ".json" : "https://get.geojs.io/v1/ip/geo.json",
-    p: j => j && j.ip ? { ip: j.ip, city: j.city, region: j.region, country: j.country } : null },
-  { n: "ipapi.co",  u: ip => "https://ipapi.co/" + (ip ? ip + "/" : "") + "json/",
-    p: j => j && !j.error && j.ip ? { ip: j.ip, city: j.city, region: j.region, country: j.country_name } : null },
-  { n: "freeipapi", u: ip => "https://freeipapi.com/api/json/" + ip,
-    p: j => j && j.ipAddress ? { ip: j.ipAddress, city: j.cityName, region: j.regionName, country: j.countryName } : null },
-  { n: "ipinfo",    u: ip => "https://ipinfo.io/" + (ip ? ip + "/" : "") + "json",
-    p: j => j && j.ip && !j.error ? { ip: j.ip, city: j.city, region: j.region, country: (j.country && regionName && regionName.of(j.country)) || j.country } : null },
-  { n: "ipwhois",   u: ip => "https://ipwhois.app/json/" + ip,
-    p: j => j && j.success !== false && j.ip ? { ip: j.ip, city: j.city, region: j.region, country: j.country } : null },
-  { n: "reallyfreegeoip", u: ip => "https://reallyfreegeoip.org/json/" + ip,
-    p: j => j && j.ip ? { ip: j.ip, city: j.city, region: j.region_name, country: j.country_name } : null },
-  { n: "ipapi.is",  u: ip => "https://api.ipapi.is/" + (ip ? "?q=" + ip : ""),
-    p: j => j && j.ip && !j.error ? { ip: j.ip, city: j.location && j.location.city, region: j.location && j.location.state, country: j.location && j.location.country } : null }
-];
 const IP_RE = /^[0-9a-fA-F:.]{3,45}$/;
-const cleanGeo = g => ({
-  ip: String(g.ip || "").slice(0, 60),
-  city: String(g.city || "").slice(0, 60),
-  region: String(g.region || "").slice(0, 60),
-  country: String(g.country || "").slice(0, 60)
-});
-async function fetchJson(url, ms){
-  const c = new AbortController(), t = setTimeout(() => c.abort(), ms);
-  try {
-    const r = await fetch(url, { signal: c.signal, cache: "no-store" });
-    if (!r.ok) return null;
-    return await r.json();
-  } catch (_) { return null; }
-  finally { clearTimeout(t); }
-}
-/* ip نەدرێت = IPی خودی بەکارهێنەر. ئەنجامی بەتاڵ → null. هەوڵ دەدات شار بدۆزێتەوە، ئەگەر نەیدۆزییەوە لانی کەم وڵات. */
-async function geoLookup(ip, maxMs){
-  ip = ip && IP_RE.test(ip) ? ip : "";
-  const t0 = Date.now();
-  let fallback = null;
-  for (const src of GEO_SOURCES){
-    const left = (maxMs || 10000) - (Date.now() - t0);
-    if (left < 800) break;
-    const j = await fetchJson(src.u(ip), Math.min(3500, left));
-    let g = null;
-    try { g = src.p(j); } catch (_) {}
-    if (!g) continue;
-    g = cleanGeo(g);
-    if (g.city) return g;
-    if (!fallback && (g.country || g.ip)) fallback = g;
-    else if (fallback && !fallback.ip && g.ip) fallback.ip = g.ip;
-  }
-  return fallback;
-}
-async function getMyIp(){
-  const srcs = [
-    ["https://api64.ipify.org?format=json", j => j && j.ip],
-    ["https://api.ipify.org?format=json", j => j && j.ip],
-    ["https://www.cloudflare.com/cdn-cgi/trace", null],
-    ["https://icanhazip.com/", null]
-  ];
-  for (const [u, pick] of srcs){
-    try {
-      const c = new AbortController(), t = setTimeout(() => c.abort(), 2500);
-      const r = await fetch(u, { signal: c.signal, cache: "no-store" });
-      clearTimeout(t);
-      if (!r.ok) continue;
-      let ip = "";
-      if (pick) ip = pick(await r.json());
-      else { const tx = await r.text(); const m = /ip=([^\s]+)/.exec(tx); ip = m ? m[1] : tx.trim(); }
-      ip = String(ip || "").trim();
-      if (IP_RE.test(ip)) return ip;
-    } catch (_) {}
-  }
-  return "";
-}
-/* ---- تۆمارکردنی سەردان: خێرا (زۆرترین ~٣.٥ چرکە)، چەند سەرچاوە پێکەوە، و ئەگەر نووسین سەرنەکەوت دووبارە هەوڵ دەدرێتەوە ---- */
-const sleep = ms => new Promise(r => setTimeout(r, ms));
 const errText = e => e && e.code === "permission-denied"
   ? "ڕێگەپێدان نییە (permission-denied) — ڕێساکانی Firestore بپشکنە"
   : ((e && (e.message || e.code)) || "هەڵە");
-// هەموو سەرچاوەکان پێکەوە؛ یەکەمێک شاری هەبێت براوەیە، ئەگەرنا باشترین ئەنجام لە کۆتایی کاتەکەدا
-function geoRace(ms){
-  return new Promise(resolve => {
-    let best = null, left = 4, done = false, timer = null;
-    const fin = () => { if (done) return; done = true; clearTimeout(timer); resolve(best); };
-    timer = setTimeout(fin, ms);
-    GEO_SOURCES.slice(0, 4).forEach(src => {
-      fetchJson(src.u(""), ms).then(j => {
-        let g = null; try { g = src.p(j); } catch (_) {}
-        if (!g || done) return;
-        g = cleanGeo(g);
-        if (g.city){ best = g; fin(); }
-        else if (!best && (g.country || g.ip)) best = g;
-        else if (best && !best.ip && g.ip) best.ip = g.ip;
-      }).catch(() => {}).finally(() => { if (--left === 0) fin(); });
-    });
-  });
-}
-// تەنها IP (ئەگەر سەرچاوەکانی شار هەموو شکستیان هێنا)
+// دۆزینەوەی IPی بەکارهێنەر (چەند سەرچاوە پێکەوە)
 function ipRace(ms){
   return new Promise(resolve => {
     const srcs = [
@@ -8427,135 +8329,7 @@ function ipRace(ms){
     });
   });
 }
-async function visLog(){
-  try {
-    const ua = navigator.userAgent || "";
-    const [model, g, ip2] = await Promise.all([
-      (async () => { try { const h = navigator.userAgentData && await navigator.userAgentData.getHighEntropyValues(["model"]); return (h && h.model) || ""; } catch (_) { return ""; } })(),
-      geoRace(3500),
-      ipRace(3500)
-    ]);
-    const rec = {
-      ip: (g && g.ip) || ip2 || "", city: (g && g.city) || "", region: (g && g.region) || "", country: (g && g.country) || "",
-      device: String(model || devGuess(ua)).slice(0, 60), mobile: /Mobi|Android|iPhone|iPad/i.test(ua), t: serverTimestamp()
-    };
-    // نووسین: ئەگەر هەڵە بوو (نەک permission-denied) سێ جار هەوڵ دەدرێت. هەڵەکە لە console دەمێنێتەوە، نەک بێ دەنگ ون بێت
-    for (let i = 0; i < 3; i++){
-      try { await addDoc(collection(db, "visits"), rec); window.__visLog = "ok"; return; }
-      catch (e){
-        window.__visLog = "failed: " + ((e && e.code) || (e && e.message));
-        console.warn("[visLog] تۆمارکردنی سەردان سەرنەکەوت:", e && e.code, e && e.message);
-        if (e && e.code === "permission-denied") return;
-        await sleep(1500 * (i + 1));
-      }
-    }
-  } catch (e){ console.warn("[visLog]", e); }
-}
-
-/* کاشی ناو وێبگەڕی ئەدمین: ئەو IPانەی پێشتر شارەکەیان دۆزراوەتەوە دووبارە ناپرسرێنەوە */
-const GEO_TTL_NEG = 24 * 3600 * 1000;
-function geoCacheGet(ip){
-  try {
-    const x = JSON.parse(localStorage.getItem("geo:" + ip) || "null");
-    if (!x) return null;
-    if (x.city) return x;
-    return Date.now() - (x.at || 0) < GEO_TTL_NEG ? x : null;   // ئەنجامی بێ شار تەنها ڕۆژێک دەمێنێتەوە
-  } catch (_) { return null; }
-}
-function geoCacheSet(ip, g){
-  try { localStorage.setItem("geo:" + ip, JSON.stringify({ city: g.city || "", region: g.region || "", country: g.country || "", at: Date.now() })); } catch (_) {}
-}
-const locOf = v => [v.city, v.region, v.country].filter((x, i, arr) => x && arr.indexOf(x) === i).join("، ");
-
-const visQuery = () => query(collection(db, "visits"), orderBy("t", "desc"), limit(200));
 const withTimeout = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error("کاتەکە تەواو بوو، ئینتەرنێتەکەت بپشکنە")), ms))]);
-
-/* گەڕان بۆ شاری IPەکان: یەک ڕیزی هاوبەش، بۆ ئەوەی لەگەڵ هەر نوێکردنەوەیەک دووبارە نەپرسرێنەوە */
-const geoWait = new Map();          // ip -> [{ id, b }]
-const geoQueue = [];
-let geoActive = 0, geoCanWrite = true;
-function geoPump(){
-  while (geoActive < 3 && geoQueue.length){
-    const ip = geoQueue.shift(); geoActive++;
-    geoLookup(ip, 14000).then(g => {
-      const items = geoWait.get(ip) || []; geoWait.delete(ip);
-      if (g && (g.city || g.country)){
-        geoCacheSet(ip, g);
-        items.forEach(it => {
-          it.b._set(locOf(g));
-          if (geoCanWrite && g.city){
-            updateDoc(doc(db, "visits", it.id), { city: g.city, region: g.region, country: g.country })
-              .catch(() => { geoCanWrite = false; });     // ئەگەر یاساکانی Firestore ڕێگە نەدەن، تەنها لە کاش دەمێنێتەوە
-          }
-        });
-      } else {
-        geoCacheSet(ip, {});
-        items.forEach(it => it.b._set(""));
-      }
-    }).catch(() => {
-      (geoWait.get(ip) || []).forEach(it => it.b._set("")); geoWait.delete(ip);
-    }).finally(() => { geoActive--; geoPump(); });
-  }
-}
-function geoRequest(ip, item){
-  if (geoWait.has(ip)){ geoWait.get(ip).push(item); return true; }
-  if (geoWait.size >= 60) return false;
-  geoWait.set(ip, [item]); geoQueue.push(ip); geoPump();
-  return true;
-}
-
-async function updateVisCount(shown){
-  const el = $("admVisCount");
-  el.textContent = kuNum(shown);
-  if (shown < 200) return;           // کەمتر لە سنوور = هەموو سەردانەکان لێرەن
-  try { el.textContent = kuNum((await getCountFromServer(collection(db, "visits"))).data().count); } catch (_) {}
-}
-const VIS_PREVIEW = 10;            // لە سەرەتادا تەنها نوێترین ١٠ سەردان پیشان دەدرێت
-let visExpanded = false, lastVisSnap = null;
-function renderVisitors(snap){
-  lastVisSnap = snap;
-  const list = $("admVisList");
-  const moreWrap = $("admVisMoreWrap"), moreBtn = $("admVisMore");
-  const total = snap.docs.length;
-  moreWrap.hidden = total <= VIS_PREVIEW;
-  moreBtn.setAttribute("aria-expanded", visExpanded ? "true" : "false");
-  moreBtn.textContent = visExpanded
-    ? "▲ کورتکردنەوە (نوێترین " + kuNum(VIS_PREVIEW) + ")"
-    : "▼ بینینی هەموو (" + kuNum(total) + ")";
-  admVisState.textContent = (liveOn ? "● زیندوو" : "↻ خۆکار") + " · " + new Date().toLocaleTimeString();
-  updateVisCount(snap.size);
-  list.innerHTML = "";
-  if (!snap.size){ list.textContent = "هێشتا هیچ سەردانێک نییە. ئەگەر چاوەڕێی سەردانێکت دەکرد، دوگمەی «🔍 پشکنینی تۆمارکردنی سەردان» بکە."; return; }
-  const frag = document.createDocumentFragment();
-  (visExpanded ? snap.docs : snap.docs.slice(0, VIS_PREVIEW)).forEach(d => {
-    const v = d.data({ serverTimestamps: "estimate" }), row = document.createElement("div");
-    row.className = "adm-row"; row.style.cssText = "padding:6px 0;border-top:1px solid var(--border);";
-    const a = document.createElement("span"); a.className = "adm-name"; a.dir = "ltr";
-    a.textContent = (v.device || "?") + " — " + (v.ip || "IP نەزانراو");
-    const b = document.createElement("span"); b.className = "adm-meta";
-    const when = v.t && v.t.toDate ? v.t.toDate().toLocaleString() : "";
-    const setMeta = loc => { b.textContent = (loc ? "📍 " + loc + " · " : "") + when; };
-    b._set = setMeta;
-    let loc = locOf(v), pending = false;
-    if (!v.city && v.ip && IP_RE.test(v.ip)){
-      const c = geoCacheGet(v.ip);
-      if (c){ if (c.city || c.country) loc = locOf(c); }
-      else pending = geoRequest(v.ip, { id: d.id, b: b });
-    }
-    setMeta(pending ? "…" : loc);
-    row.append(a, b); frag.appendChild(row);
-  });
-  list.appendChild(frag);
-}
-$("admVisMore").addEventListener("click", () => {
-  visExpanded = !visExpanded;
-  if (lastVisSnap) renderVisitors(lastVisSnap);
-});
-async function refreshVisits(){
-  if (!isAdminUser) return;
-  try { renderVisitors(await withTimeout(getDocs(visQuery()), 20000)); }
-  catch (e){ $("admVisList").textContent = "هەڵە: " + errText(e); }
-}
 
 const splitFile = f => { const m = /^\[([^\]]*)\]\s*([\s\S]*)$/.exec(f || ""); return m ? { tab: m[1], name: m[2] } : { tab: "", name: f || "" }; };
 const sizeOf = s => s.length < 1024 ? s.length + " B" : Math.round(s.length / 1024) + " KB";
@@ -8592,7 +8366,7 @@ function makeCell(rec, late){
   const { tab, name } = splitFile(rec.file);
   const cell = document.createElement("div");
   cell.className = "card adm-cell" + (late ? " late" : "");
-  cell.dataset.q = (rec.file + " " + tab + " " + (rec.device || "")).toLowerCase();
+  cell.dataset.q = (rec.file + " " + tab + " " + (rec.device || "") + " " + (rec.ip || "")).toLowerCase();
 
   const row = document.createElement("div"); row.className = "adm-row";
   const tag = document.createElement("span"); tag.className = "badge"; tag.textContent = tab || "فایل";
@@ -8603,6 +8377,11 @@ function makeCell(rec, late){
     const dv = document.createElement("span"); dv.className = "badge adm-dev"; dv.dir = "auto";
     dv.textContent = "📱 " + rec.device; dv.title = rec.device;
     row.append(dv);
+  }
+  if (rec.ip){
+    const ipb = document.createElement("span"); ipb.className = "badge adm-dev"; ipb.dir = "ltr";
+    ipb.textContent = "🌐 " + rec.ip; ipb.title = rec.ip;
+    row.append(ipb);
   }
 
   const nm = document.createElement("div");
@@ -8653,7 +8432,7 @@ function renderCells(late){
 function applyTranslations(snap){
   const items = snap.docs.map(d => {
     const v = d.data({ serverTimestamps: "estimate" });
-    return { id: d.id, text: String(v.text || ""), file: String(v.file || d.id), device: String(v.device || ""), n: v.n || 0, t: v.t && v.t.toDate ? v.t.toDate() : null };
+    return { id: d.id, text: String(v.text || ""), file: String(v.file || d.id), device: String(v.device || ""), ip: String(v.ip || ""), n: v.n || 0, t: v.t && v.t.toDate ? v.t.toDate() : null };
   });
   const sig = items.map(i => i.id + ":" + (i.t ? i.t.getTime() : 0)).join("|");
   gotFiles = true;
@@ -8666,12 +8445,9 @@ async function loadAdmin(){
   admLoading = true;
   if (!admItems.length) setAdmState("چاوەڕێبە…");
   try {
-    const [vr, tr] = await withTimeout(Promise.allSettled([
-      getDocs(visQuery()),
+    const [tr] = await withTimeout(Promise.allSettled([
       getDocs(query(collection(db, "translations"), orderBy("t", "desc"), limit(100)))
     ]), 40000);
-    if (vr.status === "fulfilled") renderVisitors(vr.value);
-    else $("admVisList").textContent = "هەڵە: " + errText(vr.reason);
     if (tr.status === "fulfilled") applyTranslations(tr.value);
     else setAdmState("هەڵە: " + errText(tr.reason), true);
   } catch (e){ setAdmState("هەڵە: " + e.message, true); }
@@ -8706,42 +8482,17 @@ function startLive(){
     };
     go(0);
   };
-  let visTimer = null;
-  listen(visQuery,
-    snap => { clearTimeout(visTimer); visTimer = setTimeout(() => renderVisitors(snap), 250); },
-    err => { $("admVisList").textContent = "هەڵە: " + errText(err); });
   listen(() => query(collection(db, "translations"), orderBy("t", "desc"), limit(100)),
     snap => applyTranslations(snap),
     err => setAdmState("هەڵە: " + errText(err), true));
   setTimeout(() => { if (liveOn && !gotFiles) loadAdmin(); }, 12000);   // پشتیوان ئەگەر لیسنەر درەنگ بوو
 }
-setInterval(() => { if (isAdminUser && !document.hidden && admPanel.classList.contains("active")) refreshVisits(); }, 45000);
-document.addEventListener("visibilitychange", () => { if (!document.hidden && isAdminUser && admPanel.classList.contains("active")) refreshVisits(); });
 // capture: خانەکانی پێشوو یەکسەر پیشان دەدرێن (پێش ئەنیمەیشنی تابەکە)، دواتر لە پشتەوە نوێ دەکرێنەوە
-admTab.addEventListener("click", () => { if (admItems.length && !admPanel.querySelector(".adm-cell")) renderCells(false); if (!liveOn) startLive(); else refreshVisits(); }, true);
+admTab.addEventListener("click", () => { if (admItems.length && !admPanel.querySelector(".adm-cell")) renderCells(false); if (!liveOn) startLive(); }, true);
 $("admRefresh").addEventListener("click", () => { admSig = ""; if (!liveOn) startLive(); loadAdmin(); });
 $("admClose").addEventListener("click", () => gotoTab("extract"));
 admSearch.addEventListener("input", applyFilter);
 
-/* پشکنین: بە ئەپێکی جیا (چوونەژوورەوە نییە) سەردانێک دەنووسێت، وەک سەردانکەرێکی ئاسایی، و ئەنجامەکە پیشان دەدات */
-let probeDb = null;
-async function probeVisitWrite(){
-  admProbe.disabled = true; setAdmState("پشکنین…");
-  try {
-    if (!probeDb){
-      let papp; try { papp = getApp("probe"); } catch (_) { papp = initializeApp(firebaseConfig, "probe"); }
-      probeDb = initializeFirestore(papp, { experimentalAutoDetectLongPolling: true });
-    }
-    const ref = await withTimeout(addDoc(collection(probeDb, "visits"), { ip: "", city: "", region: "", country: "", device: "🔍 پشکنین", mobile: false, t: serverTimestamp() }), 15000);
-    let removed = true;
-    try { await deleteDoc(doc(db, "visits", ref.id)); } catch (_) { removed = false; }
-    setAdmState("✓ تۆمارکردنی سەردان کار دەکات (سەردانکەری چوونەژوورەوە-نەکراو دەتوانێت بنووسێت)." + (removed ? "" : " ڕیزی «🔍 پشکنین» دەستی لێ بسڕەوە."));
-  } catch (e){
-    setAdmState("✗ تۆمارکردنی سەردان سەرنەکەوت: " + errText(e), true);
-  }
-  admProbe.disabled = false;
-}
-admProbe.addEventListener("click", probeVisitWrite);
 </script>
 
 
