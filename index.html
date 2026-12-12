@@ -6015,10 +6015,19 @@ function paint(blk){
 const fit=t=>{t.style.height='auto';t.style.height=t.scrollHeight+'px';};
 let lastFitW=-1;
 const fitAll=()=>{
-  if(FS)return;
+  if(FS||!list.clientHeight)return;
   lastFitW=list.clientWidth;
-  const tas=Array.from(list.querySelectorAll('textarea')).filter(t=>t.offsetParent!==null||!list.classList.contains('solo'));
-  /* write all, read all, write all: a single reflow */
+  /* Only measure blocks near the viewport. Measuring every textarea forces
+     the browser to lay out the entire subtitle list when the tab opens. */
+  const r=list.getBoundingClientRect(), pad=Math.max(450,list.clientHeight);
+  const tas=[];
+  for(const blk of list.children){
+    const br=blk.getBoundingClientRect();
+    if(br.bottom>=r.top-pad && br.top<=r.bottom+pad){
+      const ta=blk.querySelector('textarea');
+      if(ta)tas.push(ta);
+    }
+  }
   tas.forEach(t=>{t.style.height='auto';});
   const hs=tas.map(t=>t.scrollHeight);
   tas.forEach((t,k)=>{t.style.height=hs[k]+'px';});
@@ -6073,22 +6082,26 @@ let ancTok=0;
 function restoreAnc(){
   const a=S.anc,tok=++ancTok;
   restored=true;
-  if(!a||!list.children[a.i]){list.scrollTop=S.scroll||0;return;}
+  if(!a||!list.children[a.i]){list.scrollTop=S.scroll||0;fitAll();return;}
   const blk=list.children[a.i];
-  /* render every block for real while settling, so the offsets are exact */
-  list.classList.add('se-cvoff');
-  fitAll();
-  const align=()=>{if(tok!==ancTok||solo)return;list.scrollTop=Math.max(0,blk.offsetTop+a.off);};
-  align();
-  requestAnimationFrame(()=>{align();sbUpdate();});
-  [60,150,300,500].forEach(ms=>setTimeout(align,ms));
-  setTimeout(()=>{
+  /* Fit only the anchor and its immediate neighbours; never disable
+     content-visibility for the whole list or trigger a full-list reflow. */
+  const lo=Math.max(0,a.i-2),hi=Math.min(list.children.length-1,a.i+3),tas=[];
+  for(let i=lo;i<=hi;i++){
+    const ta=list.children[i].querySelector('textarea');
+    if(ta)tas.push(ta);
+  }
+  if(!FS){
+    tas.forEach(t=>{t.style.height='auto';});
+    const hs=tas.map(t=>t.scrollHeight);
+    tas.forEach((t,k)=>{t.style.height=hs[k]+'px';});
+  }
+  const align=()=>{
     if(tok!==ancTok||solo)return;
-    const r=blk.offsetTop-list.scrollTop;
-    list.classList.remove('se-cvoff');
-    list.scrollTop=Math.max(0,blk.offsetTop-r);
-    sbUpdate();
-  },650);
+    list.scrollTop=Math.max(0,blk.offsetTop+(Number(a.off)||0));
+  };
+  align();
+  requestAnimationFrame(()=>{align();fitAll();sbUpdate();});
 }
 function markCur(){
   list.querySelectorAll('.cur').forEach(e=>e.classList.remove('cur'));
