@@ -202,7 +202,7 @@
   #panel-player.custom .pl-actions{grid-template-columns:1fr;}
   #panel-player.custom .pl-actions .pl-tv-only{display:none;}
   .panel{display:none;}
-  .panel.active{display:block;animation:fade .2s ease;}
+  .panel.active{display:block;}
   @keyframes fade{from{opacity:0;transform:translateY(3px);}to{opacity:1;transform:translateY(0);}}
 
   /* ---------- Card ---------- */
@@ -1986,10 +1986,7 @@
 
   /* panel content bursts out from the tapped tab and spreads into place */
   .panel.active{animation:none;}
-  .panel.burst-in > *{
-    animation:lg-burst .32s cubic-bezier(.22,.8,.24,1) calc(var(--bd,0ms) * .2) both;
-    transform-origin:50% 50%;
-  }
+  .panel.burst-in > *{animation:none;}
   @keyframes lg-burst{
     0%  {opacity:0;transform:translate3d(calc(var(--ox,0px) * .3),calc(var(--oy,0px) * .3),0) scale(.9);}
     100%{opacity:1;transform:translate3d(0,0,0) scale(1);}
@@ -6011,13 +6008,29 @@ const AN_IC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 function paint(blk){
   const ta=blk.querySelector('textarea'),h=blk.querySelector('.se-hl'),r=splitColors(S.blocks[+blk.dataset.i].x),dr=dirOf(r.d);
   ta.dir=dr;h.dir=dr;h.innerHTML=hlt(r.d,r.c);blk.classList.toggle('an',r.c.an>=0);
+  blk.dataset.painted='1';ioObs.unobserve(blk);
 }
+/* lazily paint + size blocks only once they are actually on screen (or about to be),
+   instead of doing it for every block in the file up front */
+const ioObs=new IntersectionObserver(entries=>{
+  const due=entries.filter(e=>e.isIntersecting).map(e=>e.target);
+  if(!due.length)return;
+  due.forEach(blk=>{ if(!blk.dataset.painted) paint(blk); }); /* paint() also unobserves */
+  /* write all, read all, write all: avoid layout thrashing for this batch */
+  const tas=due.map(blk=>blk.querySelector('textarea'));
+  tas.forEach(t=>{t.style.height='auto';});
+  const hs=tas.map(t=>t.scrollHeight);
+  tas.forEach((t,k)=>{t.style.height=hs[k]+'px';});
+},{root:list,rootMargin:'600px 0px'});
+function ensurePainted(blk){ if(!blk.dataset.painted) paint(blk); }
 const fit=t=>{t.style.height='auto';t.style.height=t.scrollHeight+'px';};
 let lastFitW=-1;
-const fitAll=()=>{
+const fitAll=(all)=>{
   if(FS)return;
   lastFitW=list.clientWidth;
-  const tas=Array.from(list.querySelectorAll('textarea')).filter(t=>t.offsetParent!==null||!list.classList.contains('solo'));
+  const blks=Array.from(list.children).filter(b=>b.offsetParent!==null||!list.classList.contains('solo'));
+  if(all) blks.forEach(ensurePainted); /* exact offsets needed: every block must be real */
+  const tas=blks.filter(b=>b.dataset.painted).map(b=>b.querySelector('textarea')); /* unpainted blocks keep their estimated placeholder size */
   /* write all, read all, write all: a single reflow */
   tas.forEach(t=>{t.style.height='auto';});
   const hs=tas.map(t=>t.scrollHeight);
@@ -6032,9 +6045,10 @@ function mkBlk(b,i){
     {const sp=d.querySelector('span'),tp=b.t.replace(/,/g,'.').split(/\s*-->\s*/);
     for(const v of [tp[0],tp[1]]){if(v==null)continue;const e=document.createElement('i');e.textContent=v;sp.appendChild(e);}}
     d.querySelector('textarea').value=splitColors(b.x).d;
-    paint(d);return d;
+    ioObs.observe(d);return d;
 }
 function render(){
+  ioObs.disconnect(); /* previous file's off-screen, unpainted blocks: stop watching them */
   $('seEmpty').classList.add('se-hide');$('seApp').classList.remove('se-hide');
   $('seName').textContent=S.name;$('seName').title=S.name;
   solo=false;list.classList.remove('solo');lw.classList.remove('solo');
@@ -6077,7 +6091,7 @@ function restoreAnc(){
   const blk=list.children[a.i];
   /* render every block for real while settling, so the offsets are exact */
   list.classList.add('se-cvoff');
-  fitAll();
+  fitAll(true);
   const align=()=>{if(tok!==ancTok||solo)return;list.scrollTop=Math.max(0,blk.offsetTop+a.off);};
   align();
   requestAnimationFrame(()=>{align();sbUpdate();});
@@ -6627,7 +6641,7 @@ function exitSolo(){
   list.classList.add('se-cvoff');
   list.classList.remove('solo');lw.classList.remove('solo');
   list.querySelectorAll('.sv').forEach(e=>e.classList.remove('sv'));
-  fitAll();
+  fitAll(true);
   const blk=list.children[i],tok=++exitTok,rel=(i===soloStart)?soloRel:6;
   const align=()=>{if(tok!==exitTok||solo)return;list.scrollTop=Math.max(0,blk.offsetTop-rel);};
   align();
