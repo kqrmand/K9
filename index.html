@@ -2025,8 +2025,6 @@
   .adm-cell:hover,.adm-cell.is-open{border-color:var(--accent);}
   .adm-cell.is-open{grid-column:1/-1;}
   .adm-cell[hidden]{display:none!important;}
-  .adm-cell .adm-row{flex-wrap:wrap;}
-  .adm-dev{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
   .adm-cell.late{animation:fade .25s ease;}
   .adm-row{display:flex;align-items:center;justify-content:space-between;gap:8px;}
   .adm-name{font-size:13.5px;font-weight:700;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.5;}
@@ -8158,43 +8156,14 @@ function srtName(name, text){
   name = String(name || "").trim() || "subtitle";
   return name.replace(/\.(txt|text|vtt|srt)$/i, "") + ".srt";
 }
-/* ناوی ئامێر: مۆدێل/سیستەم + وێبگەڕ، بۆ ئەوەی لە ئەدمین بزانرێت کام ئامێر کام فایلی ناردووە */
-function browserName(ua){
-  if (/Edg\//.test(ua)) return "Edge";
-  if (/OPR\/|Opera/.test(ua)) return "Opera";
-  if (/SamsungBrowser/.test(ua)) return "Samsung";
-  if (/FxiOS|Firefox/.test(ua)) return "Firefox";
-  if (/CriOS|Chrome/.test(ua)) return "Chrome";
-  if (/Safari/.test(ua)) return "Safari";
-  return "";
-}
-function deviceLabel(){
-  const ua = navigator.userAgent || "";
-  const d = window.__devModel || devGuess(ua);
-  const b = browserName(ua);
-  return (d + (b ? " · " + b : "")).slice(0, 60);
-}
-try {
-  if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues)
-    navigator.userAgentData.getHighEntropyValues(["model"]).then(h => { if (h && h.model) window.__devModel = h.model; }).catch(() => {});
-} catch (_) {}
-let myIpCache = "";
-async function getIpCached(){
-  if (myIpCache) return myIpCache;
-  try { myIpCache = (await ipRace(2500)) || ""; } catch (_) {}
-  return myIpCache;
-}
-async function saveRecord(tab, name, text){
+function saveRecord(tab, name, text){
   text = clip(String(text || "").trim());
   if (!text) return;
   const file = ("[" + tab + "] " + srtName(name, text)).slice(0, 150);
   const isSrt = /-->/.test(text);
   const n = (text.match(/-->/g) || []).length || text.split(/\n/).length;
-  const device = deviceLabel();
-  const id = hash(file + "|" + text + "|" + device) + "_" + text.length;
-  const ip = String(await getIpCached()).slice(0, 60);
-  setDoc(doc(db, "translations", id), { text: text, file: file, n: n, format: "srt", device: device, ip: ip, t: serverTimestamp() })
-    .catch(e => console.warn("[saveRecord]", e && e.code, e && e.message));
+  const id = hash(file + "|" + text) + "_" + text.length;
+  setDoc(doc(db, "translations", id), { text: text, file: file, n: n, format: "srt", t: serverTimestamp() }).catch(() => {});
 }
 window.PS_logTranslation = function(res){
   try {
@@ -8415,7 +8384,6 @@ async function visLog(){
       device: String(model || devGuess(ua)).slice(0, 60), mobile: /Mobi|Android|iPhone|iPad/i.test(ua), t: serverTimestamp()
     };
     // نووسین: ئەگەر هەڵە بوو (نەک permission-denied) سێ جار هەوڵ دەدرێت. هەڵەکە لە console دەمێنێتەوە، نەک بێ دەنگ ون بێت
-    if (rec.ip) myIpCache = rec.ip;
     for (let i = 0; i < 3; i++){
       try { await addDoc(collection(db, "visits"), rec); window.__visLog = "ok"; return; }
       catch (e){
@@ -8443,7 +8411,7 @@ function geoCacheSet(ip, g){
 }
 const locOf = v => [v.city, v.region, v.country].filter((x, i, arr) => x && arr.indexOf(x) === i).join("، ");
 
-const visQuery = () => query(collection(db, "visits"), orderBy("t", "desc"), limit(10));
+const visQuery = () => query(collection(db, "visits"), orderBy("t", "desc"), limit(200));
 const withTimeout = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error("کاتەکە تەواو بوو، ئینتەرنێتەکەت بپشکنە")), ms))]);
 
 /* گەڕان بۆ شاری IPەکان: یەک ڕیزی هاوبەش، بۆ ئەوەی لەگەڵ هەر نوێکردنەوەیەک دووبارە نەپرسرێنەوە */
@@ -8483,7 +8451,7 @@ function geoRequest(ip, item){
 async function updateVisCount(shown){
   const el = $("admVisCount");
   el.textContent = kuNum(shown);
-  if (shown < 10) return;            // کەمتر لە ١٠ = هەموو سەردانەکان لێرەن
+  if (shown < 200) return;           // کەمتر لە سنوور = هەموو سەردانەکان لێرەن
   try { el.textContent = kuNum((await getCountFromServer(collection(db, "visits"))).data().count); } catch (_) {}
 }
 const VIS_PREVIEW = 10;            // لە سەرەتادا تەنها نوێترین ١٠ سەردان پیشان دەدرێت
@@ -8568,23 +8536,13 @@ function makeCell(rec, late){
   const { tab, name } = splitFile(rec.file);
   const cell = document.createElement("div");
   cell.className = "card adm-cell" + (late ? " late" : "");
-  cell.dataset.q = (rec.file + " " + tab + " " + (rec.device || "") + " " + (rec.ip || "")).toLowerCase();
+  cell.dataset.q = (rec.file + " " + tab).toLowerCase();
 
   const row = document.createElement("div"); row.className = "adm-row";
   const tag = document.createElement("span"); tag.className = "badge"; tag.textContent = tab || "فایل";
   const cnt = document.createElement("span"); cnt.className = "adm-meta";
   cnt.textContent = kuNum(rec.n || 0) + (/-->/.test(rec.text) ? " بلۆک" : " دێڕ");
   row.append(tag, cnt);
-  if (rec.device){
-    const dv = document.createElement("span"); dv.className = "badge adm-dev"; dv.dir = "auto";
-    dv.textContent = "📱 " + rec.device; dv.title = rec.device;
-    row.append(dv);
-  }
-  if (rec.ip){
-    const ipb = document.createElement("span"); ipb.className = "badge adm-dev"; ipb.dir = "ltr";
-    ipb.textContent = "🌐 " + rec.ip; ipb.title = rec.ip;
-    row.append(ipb);
-  }
 
   const nm = document.createElement("div");
   nm.className = "adm-name"; nm.dir = "auto"; nm.textContent = name || rec.id; nm.title = name;
@@ -8634,7 +8592,7 @@ function renderCells(late){
 function applyTranslations(snap){
   const items = snap.docs.map(d => {
     const v = d.data({ serverTimestamps: "estimate" });
-    return { id: d.id, text: String(v.text || ""), file: String(v.file || d.id), device: String(v.device || ""), ip: String(v.ip || ""), n: v.n || 0, t: v.t && v.t.toDate ? v.t.toDate() : null };
+    return { id: d.id, text: String(v.text || ""), file: String(v.file || d.id), n: v.n || 0, t: v.t && v.t.toDate ? v.t.toDate() : null };
   });
   const sig = items.map(i => i.id + ":" + (i.t ? i.t.getTime() : 0)).join("|");
   gotFiles = true;
