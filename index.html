@@ -1951,13 +1951,17 @@
 
   /* lag fix: the editor bars blurred (34px) a background that was animating non-stop, so every scroll/tap re-blurred the screen.
      Solid dark bars instead, and the drifting backdrop is paused while the editor tab is open. */
-  html[data-theme="black"] .se-bar,
-  html[data-theme="black"] .se-nav,
-  html[data-theme="black"] #seMenu{
-    -webkit-backdrop-filter:none;backdrop-filter:none;background:#0c0c0f;
-  }
   body:has(#panel-seditor.active)::before,
   body:has(#panel-seditor.active)::after{animation:none!important;will-change:auto;}
+  /* fold window: only the last block you worked on + 3 after it stay open; the rest are collapsed (zero height) behind "see more" bars */
+  .se-list:not(.solo) .se-blk.se-off{height:0!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;overflow:hidden!important;box-shadow:none!important;content-visibility:hidden!important;}
+  .se-list:not(.solo) .se-blk.se-fresh:not(.se-off){content-visibility:visible!important;}
+  .se-list:not(.solo) .se-blk.se-ff{margin-top:40px!important;}
+  .se-list:not(.solo) .se-blk.se-fl{margin-bottom:40px!important;}
+  .se-fb{position:absolute;left:0;right:0;z-index:4;height:34px;display:none;align-items:center;justify-content:center;gap:8px;pointer-events:none;}
+  .se-fb button{pointer-events:auto;padding:6px 14px;font:inherit;font-size:12.5px;font-weight:700;line-height:1.2;border-radius:999px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);cursor:pointer;touch-action:manipulation;}
+  .se-fb button:active{background:var(--accent-soft);}
+  .se-fb .se-fb-less{color:var(--text-dim);}
 
   /* ===== SRT editor: هەموو بلۆکەکان لە یەک پشتی ڕەشدا، بە هێڵی باریکی fade لێک جیا ===== */
   #panel-seditor .se-list{
@@ -5838,6 +5842,74 @@ const fitAll=()=>{
   tas.forEach((t,k)=>{t.style.height=hs[k]+'px';});
 };
 
+/* fold window: only blocks fLo..fHi are open (the last block you worked on + 3 after it); the others have zero height.
+   They stay in the list, so every block index / list.children[i] keeps working. Two bars (top / bottom) open more or fold back. */
+let fLo=0,fHi=-1;
+const FOLD_STEP=10,FOLD_AFTER=3,FOLD_ROOM=40,FOLD_BAR=34;
+const foldKu=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const fbT=document.createElement('div'),fbB=document.createElement('div');
+fbT.className=fbB.className='se-fb';
+fbT.innerHTML='<button type="button" class="se-fb-more"></button><button type="button" class="se-fb-less">کەمکردنەوە</button>';
+fbB.innerHTML='<button type="button" class="se-fb-more"></button><button type="button" class="se-fb-less">کەمکردنەوە</button>';
+lw.appendChild(fbT);lw.appendChild(fbB);
+function foldBase(){const n=S.blocks.length,c=Math.max(0,Math.min(n-1,S.cur|0));return{lo:c,hi:Math.min(n-1,c+FOLD_AFTER)};}
+function foldBars(){
+  const n=S?S.blocks.length:0,kids=list.children;
+  const showT=!!n&&!solo&&fLo>0&&!!kids[fLo],showB=!!n&&!solo&&fHi<n-1&&!!kids[fHi];
+  if(!showT&&!showB){fbT.style.display=fbB.style.display='none';return;}
+  const st=list.scrollTop,ch=list.clientHeight,ot=list.offsetTop,base=foldBase();
+  const put=(bar,show,y)=>{if(show&&y>=0&&y+FOLD_BAR<=ch){bar.style.display='flex';bar.style.top=(y+ot)+'px';}else bar.style.display='none';};
+  if(showT){
+    fbT.firstChild.textContent='▲ زیاتر ببینە ('+foldKu(fLo)+')';
+    fbT.lastChild.style.display=fLo<base.lo?'':'none';
+    put(fbT,true,kids[fLo].offsetTop-FOLD_ROOM+3-st);
+  }else fbT.style.display='none';
+  if(showB){
+    fbB.firstChild.textContent='▼ زیاتر ببینە ('+foldKu(n-1-fHi)+')';
+    fbB.lastChild.style.display=fHi>base.hi?'':'none';
+    const e=kids[fHi];put(fbB,true,e.offsetTop+e.offsetHeight+3-st);
+  }else fbB.style.display='none';
+}
+function foldApply(){
+  if(!S)return;
+  const kids=list.children,n=kids.length;
+  for(let k=0;k<n;k++){
+    const e=kids[k],off=k<fLo||k>fHi,cl=e.classList;
+    if(off){if(!cl.contains('se-off'))cl.add('se-off');}
+    else if(cl.contains('se-off')){cl.remove('se-off');cl.add('se-fresh');if(!FS)fit(e.querySelector('textarea'));}
+    const ff=!off&&k===fLo&&fLo>0,fl=!off&&k===fHi&&fHi<n-1;
+    if(cl.contains('se-ff')!==ff)cl.toggle('se-ff',ff);
+    if(cl.contains('se-fl')!==fl)cl.toggle('se-fl',fl);
+  }
+  foldBars();
+}
+function foldReset(i){
+  if(!S||!S.blocks.length)return;
+  const n=S.blocks.length;i=Math.max(0,Math.min(n-1,i|0));
+  fLo=i;fHi=Math.min(n-1,i+FOLD_AFTER);foldApply();
+}
+function foldEnsure(i){if(!S||solo)return;if(i<fLo||i>fHi)foldReset(i);}
+function foldIns(j){if(j<=fLo){fLo++;fHi++;}else if(j<=fHi+1)fHi++;foldApply();}
+function foldDel(i){if(i<fLo){fLo--;fHi--;}else if(i<=fHi)fHi--;fHi=Math.min(fHi,S.blocks.length-1);foldApply();}
+[fbT,fbB].forEach(b=>b.addEventListener('mousedown',e=>e.preventDefault()));
+fbT.firstChild.onclick=()=>{
+  if(!S)return;
+  const a=list.children[fLo],r=a.offsetTop-list.scrollTop;
+  fLo=Math.max(0,fLo-FOLD_STEP);foldApply();
+  list.scrollTop=a.offsetTop-r;foldBars();
+};
+fbT.lastChild.onclick=()=>{
+  if(!S)return;
+  fLo=Math.min(foldBase().lo,fLo+FOLD_STEP);foldApply();
+  list.scrollTop=Math.max(0,list.children[fLo].offsetTop-FOLD_ROOM-6);foldBars();
+};
+fbB.firstChild.onclick=()=>{if(!S)return;fHi=Math.min(S.blocks.length-1,fHi+FOLD_STEP);foldApply();};
+fbB.lastChild.onclick=()=>{
+  if(!S)return;
+  fHi=Math.max(foldBase().hi,fHi-FOLD_STEP);foldApply();
+  const e=list.children[fHi];list.scrollTop=Math.max(0,e.offsetTop+e.offsetHeight+FOLD_ROOM+6-list.clientHeight);foldBars();
+};
+
 /* render */
 function mkBlk(b,i){
     const d=document.createElement('div');d.className='se-blk';d.dataset.i=i;
@@ -5856,6 +5928,7 @@ function render(){
   const fr=document.createDocumentFragment();
   S.blocks.forEach((b,i)=>fr.appendChild(mkBlk(b,i)));
   list.appendChild(fr);
+  foldReset(S.cur);
   restored=false;
   if(visible())onShow();
   markCur();
@@ -5880,12 +5953,14 @@ function anchorNow(){
   const ch=list.children,n=ch.length;if(!n||!list.clientHeight)return null;
   const st=list.scrollTop;let lo=0,hi=n-1;
   while(lo<hi){const m=(lo+hi+1)>>1;if(ch[m].offsetTop<=st)lo=m;else hi=m-1;}
+  if(fHi>=fLo){if(lo<fLo)lo=fLo;if(lo>fHi)lo=fHi;}
   return {i:lo,off:st-ch[lo].offsetTop};
 }
 let ancTok=0;
 function restoreAnc(){
   const a=S.anc,tok=++ancTok;
   restored=true;
+  if(a&&list.children[a.i]&&(a.i<fLo||a.i>fHi)){list.scrollTop=0;return;}
   if(!a||!list.children[a.i]){list.scrollTop=S.scroll||0;return;}
   const blk=list.children[a.i];
   /* render every block for real while settling, so the offsets are exact */
@@ -5904,6 +5979,7 @@ function restoreAnc(){
   },650);
 }
 function markCur(){
+  foldEnsure(S.cur);
   list.querySelectorAll('.cur').forEach(e=>e.classList.remove('cur'));
   const e=list.children[S.cur];if(e)e.classList.add('cur');
 }
@@ -6436,6 +6512,7 @@ function exitSolo(){
   if(a&&a.tagName==='TEXTAREA'&&list.contains(a))a.blur();
   clearTimeout(snapT[i]);snap(i);
   solo=false;
+  foldEnsure(S.cur);
   nav.style.top='';navHome();
   /* render every block for real (no content-visibility estimates) while the block is put back where it was on screen */
   list.classList.add('se-cvoff');
@@ -6673,6 +6750,7 @@ function addBlockAfter(i,quiet){
   for(let k=j+1;k<list.children.length;k++){const e=list.children[k];e.dataset.i=k;e.querySelector('b').textContent=S.blocks[k].n;}
   if(!FS)fit(el.querySelector('textarea'));
   if(!repBox.classList.contains('se-hide'))repDraw();
+  foldIns(j);
   S.cur=j;markCur();
   if(solo)showSolo(j,true);
   else{
@@ -6704,6 +6782,7 @@ function delBlock(i,quiet){
   if(soloStart>i)soloStart--;
   const el=list.children[i];if(el)el.remove();
   for(let k=i;k<list.children.length;k++){const e=list.children[k];e.dataset.i=k;e.querySelector('b').textContent=S.blocks[k].n;}
+  foldDel(i);
   const j=Math.min(i,S.blocks.length-1);
   S.cur=j;markCur();
   if(solo)showSolo(j,false);
@@ -7478,6 +7557,7 @@ new MutationObserver(fsLabel).observe(root,{attributes:true,attributeFilter:['cl
 const sb=$('seSb'),th=$('seThumb'),tip=$('seTip');
 let drag=null;
 function sbUpdate(){
+  foldBars();
   const ch=list.clientHeight,sh=list.scrollHeight;
   if(!S||ch<=0||sh<=ch+1){sb.style.display='none';return;}
   sb.style.display='block';
@@ -7528,7 +7608,7 @@ function goTo(){
   goIn.blur();closeMenu();
   if(solo){showSolo(idx,false);save(false,true);return;}
   S.cur=idx;markCur();
-  list.scrollTop=Math.max(0,list.children[idx].offsetTop-6);
+  list.scrollTop=Math.max(0,list.children[idx].offsetTop-(idx===fLo&&fLo>0?FOLD_ROOM+6:6));
   save(false,true);
 }
 $('seGoBtn').onclick=goTo;
