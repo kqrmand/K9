@@ -5854,7 +5854,7 @@ const fitAll=()=>{
 
 /* fold window: only blocks fLo..fHi are open (the last block you worked on + 3 after it); the others have zero height.
    They stay in the list, so every block index / list.children[i] keeps working. Two bars (top / bottom) open more or fold back. */
-let fLo=0,fHi=-1;
+let fLo=0,fHi=-1,foldFresh=true;
 const FOLD_STEP=10,FOLD_AFTER=3,FOLD_ROOM=40,FOLD_BAR=34;
 const foldKu=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const fbT=document.createElement('div'),fbB=document.createElement('div');
@@ -5865,17 +5865,20 @@ lw.appendChild(fbT);lw.appendChild(fbB);
 function foldBase(){const n=S.blocks.length,c=Math.max(0,Math.min(n-1,S.cur|0));return{lo:c,hi:Math.min(n-1,c+FOLD_AFTER)};}
 function foldBars(){
   const n=S?S.blocks.length:0,kids=list.children;
-  const showT=!!n&&!solo&&fLo>0&&!!kids[fLo],showB=!!n&&!solo&&fHi<n-1&&!!kids[fHi];
+  const base=n?foldBase():{lo:0,hi:0};
+  const showT=!!n&&!solo&&!!kids[fLo]&&(fLo>0||fLo<base.lo),showB=!!n&&!solo&&!!kids[fHi]&&(fHi<n-1||fHi>base.hi);
   if(!showT&&!showB){fbT.style.display=fbB.style.display='none';return;}
-  const st=list.scrollTop,ch=list.clientHeight,ot=list.offsetTop,base=foldBase();
+  const st=list.scrollTop,ch=list.clientHeight,ot=list.offsetTop;
   const put=(bar,show,y)=>{if(show&&y>=0&&y+FOLD_BAR<=ch){bar.style.display='flex';bar.style.top=(y+ot)+'px';}else bar.style.display='none';};
   if(showT){
     fbT.firstChild.textContent='▲ زیاتر ببینە ('+foldKu(fLo)+')';
+    fbT.firstChild.style.display=fLo>0?'':'none';
     fbT.lastChild.style.display=fLo<base.lo?'':'none';
     put(fbT,true,kids[fLo].offsetTop-FOLD_ROOM+3-st);
   }else fbT.style.display='none';
   if(showB){
     fbB.firstChild.textContent='▼ زیاتر ببینە ('+foldKu(n-1-fHi)+')';
+    fbB.firstChild.style.display=fHi<n-1?'':'none';
     fbB.lastChild.style.display=fHi>base.hi?'':'none';
     const e=kids[fHi];put(fbB,true,e.offsetTop+e.offsetHeight+3-st);
   }else fbB.style.display='none';
@@ -5886,8 +5889,8 @@ function foldApply(){
   for(let k=0;k<n;k++){
     const e=kids[k],off=k<fLo||k>fHi,cl=e.classList;
     if(off){if(!cl.contains('se-off'))cl.add('se-off');}
-    else if(cl.contains('se-off')){cl.remove('se-off');cl.add('se-fresh');if(!FS)fit(e.querySelector('textarea'));}
-    const ff=!off&&k===fLo&&fLo>0,fl=!off&&k===fHi&&fHi<n-1;
+    else if(cl.contains('se-off')){cl.remove('se-off');if(foldFresh)cl.add('se-fresh');if(!FS)fit(e.querySelector('textarea'));}
+    const ff=!off&&k===fLo,fl=!off&&k===fHi;
     if(cl.contains('se-ff')!==ff)cl.toggle('se-ff',ff);
     if(cl.contains('se-fl')!==fl)cl.toggle('se-fl',fl);
   }
@@ -5898,22 +5901,24 @@ function foldReset(i){
   const n=S.blocks.length;i=Math.max(0,Math.min(n-1,i|0));
   fLo=i;fHi=Math.min(n-1,i+FOLD_AFTER);foldApply();
 }
-function foldEnsure(i){if(!S||solo)return;if(i<fLo||i>fHi)foldReset(i);}
+function foldEnsure(i){if(!S||solo)return;if(i<fLo||i>fHi)foldReset(i);else foldBars();}
 function foldIns(j){if(j<=fLo){fLo++;fHi++;}else if(j<=fHi+1)fHi++;foldApply();}
 function foldDel(i){if(i<fLo){fLo--;fHi--;}else if(i<=fHi)fHi--;fHi=Math.min(fHi,S.blocks.length-1);foldApply();}
 [fbT,fbB].forEach(b=>b.addEventListener('mousedown',e=>e.preventDefault()));
-fbT.firstChild.onclick=()=>{
+function foldOpenAll(){
   if(!S)return;
   const a=list.children[fLo],r=a.offsetTop-list.scrollTop;
-  fLo=Math.max(0,fLo-FOLD_STEP);foldApply();
+  foldFresh=(fLo+S.blocks.length-1-fHi)<=60; /* a few blocks: render them for real; the whole file: let content-visibility skip the off-screen ones */
+  fLo=0;fHi=S.blocks.length-1;foldApply();foldFresh=true;
   list.scrollTop=a.offsetTop-r;foldBars();
-};
+}
+fbT.firstChild.onclick=foldOpenAll;
 fbT.lastChild.onclick=()=>{
   if(!S)return;
   fLo=Math.min(foldBase().lo,fLo+FOLD_STEP);foldApply();
   list.scrollTop=Math.max(0,list.children[fLo].offsetTop-FOLD_ROOM-6);foldBars();
 };
-fbB.firstChild.onclick=()=>{if(!S)return;fHi=Math.min(S.blocks.length-1,fHi+FOLD_STEP);foldApply();};
+fbB.firstChild.onclick=foldOpenAll;
 fbB.lastChild.onclick=()=>{
   if(!S)return;
   fHi=Math.max(foldBase().hi,fHi-FOLD_STEP);foldApply();
