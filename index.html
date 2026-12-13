@@ -1949,6 +1949,16 @@
   .se-list:not(.solo) .se-blk{content-visibility:auto;contain-intrinsic-size:auto 96px;}
   .se-list.se-cvoff .se-blk{content-visibility:visible!important;}
 
+  /* lag fix: the editor bars blurred (34px) a background that was animating non-stop, so every scroll/tap re-blurred the screen.
+     Solid dark bars instead, and the drifting backdrop is paused while the editor tab is open. */
+  html[data-theme="black"] .se-bar,
+  html[data-theme="black"] .se-nav,
+  html[data-theme="black"] #seMenu{
+    -webkit-backdrop-filter:none;backdrop-filter:none;background:#0c0c0f;
+  }
+  body:has(#panel-seditor.active)::before,
+  body:has(#panel-seditor.active)::after{animation:none!important;will-change:auto;}
+
   /* ===== SRT editor: هەموو بلۆکەکان لە یەک پشتی ڕەشدا، بە هێڵی باریکی fade لێک جیا ===== */
   #panel-seditor .se-list{
     --se-edge:color-mix(in srgb,var(--se-fg) 24%,transparent);
@@ -6341,7 +6351,8 @@ list.addEventListener('focusout',e=>{
   setTimeout(()=>{const a=document.activeElement;
     if(!(a&&a.tagName==='TEXTAREA'&&list.contains(a)&&!a.readOnly))root.classList.remove('se-kb');},150);
 });
-list.addEventListener('scroll',()=>{closeMenu();if(S&&restored&&visible()&&!list.classList.contains('se-cvoff')){const a=anchorNow();if(a)S.anc=a;}if(S&&restored)save(false,true);},{passive:true});
+let ancLast=0;
+list.addEventListener('scroll',()=>{closeMenu();if(S&&restored&&visible()&&!list.classList.contains('se-cvoff')){const t=performance.now();if(t-ancLast>200){ancLast=t;const a=anchorNow();if(a)S.anc=a;}}if(S&&restored)save(false,true);},{passive:true});
 list.addEventListener('mousedown',e=>{if(e.target.closest('.se-dots'))e.preventDefault();});
 menu.addEventListener('mousedown',e=>e.preventDefault());
 addEventListener('resize',closeMenu);
@@ -6935,7 +6946,7 @@ function repToggle(show){
   const on=show==null?repBox.classList.contains('se-hide'):show;
   repBox.classList.toggle('se-hide',!on);rBtn.classList.toggle('on',on);
   if(on){repScan();rF.focus();}
-  else{doneRows=[];doneTotal=0;found=[];unchecked.clear();rL.innerHTML='';repUndoBtn();} /* closing the panel clears the replaced list */
+  else{doneRows=[];doneTotal=0;found=[];unchecked.clear();rL.innerHTML='';rF.value='';rW.value='';rI.textContent='';repUndoBtn();} /* closing the panel clears the replaced list AND the find / replace-with boxes */
 }
 rBtn.onclick=()=>repToggle();
 $('seRepX').onclick=()=>repToggle(false);
