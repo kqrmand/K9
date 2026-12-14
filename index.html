@@ -1119,9 +1119,9 @@
   .se-tools::-webkit-scrollbar{display:none;}
   .se-tools>*{flex:none;}
   #seToast{position:absolute;top:70px;left:50%;transform:translate(-50%,-6px);z-index:70;max-width:90%;background:var(--surface);color:var(--text);border:1px solid var(--accent);border-radius:var(--r-lg);box-shadow:var(--shadow-pop);padding:8px 14px;font-size:12.5px;font-weight:600;text-align:center;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;}
-  #seRleDel{position:absolute;z-index:75;white-space:nowrap;direction:rtl;background:var(--surface);color:var(--text);border:1px solid var(--accent);border-radius:var(--r-sm);padding:5px 9px;font:inherit;font-size:12px;line-height:1.4;box-shadow:0 8px 20px -8px rgba(0,0,0,.4);cursor:pointer;}
-  #seRleDel:active{background:var(--accent-soft);}
-  #seRleDel.se-hide{display:none;}
+  #seRleDel,#seAnOpt{position:absolute;z-index:75;white-space:nowrap;direction:rtl;background:var(--surface);color:var(--text);border:1px solid var(--accent);border-radius:var(--r-sm);padding:5px 9px;font:inherit;font-size:12px;line-height:1.4;box-shadow:0 8px 20px -8px rgba(0,0,0,.4);cursor:pointer;}
+  #seRleDel:active,#seAnOpt:active{background:var(--accent-soft);}
+  #seRleDel.se-hide,#seAnOpt.se-hide{display:none;}
   #seToast.show{opacity:1;transform:translate(-50%,0);}
   /* replaced rows stay listed until the panel is closed */
   #seRepList .se-rh{padding:6px 10px;font-size:11.5px;font-weight:700;color:var(--text-dim);background:var(--surface);border-bottom:1px solid var(--border);}
@@ -1855,13 +1855,11 @@
   /* panel content bursts out from the tapped tab and spreads into place */
   .panel.active{animation:none;}
   .panel.burst-in > *{
-    animation:lg-burst .66s cubic-bezier(.2,.85,.25,1) var(--bd,0ms) both;
+    animation:lg-burst .32s cubic-bezier(.22,.8,.24,1) calc(var(--bd,0ms) * .2) both;
     transform-origin:50% 50%;
   }
   @keyframes lg-burst{
-    0%  {opacity:0;transform:translate3d(var(--ox,0px),var(--oy,0px),0) scale(.05);}
-    30% {opacity:1;}
-    72% {transform:translate3d(0,0,0) scale(1.03);}
+    0%  {opacity:0;transform:translate3d(calc(var(--ox,0px) * .3),calc(var(--oy,0px) * .3),0) scale(.9);}
     100%{opacity:1;transform:translate3d(0,0,0) scale(1);}
   }
   .tab-burst{
@@ -1871,7 +1869,7 @@
     box-shadow:0 0 18px rgba(var(--accent-rgb),.55),inset 0 0 8px rgba(255,255,255,.5);
     animation:lg-ring .7s cubic-bezier(.15,.7,.3,1) both;
   }
-  .tab-burst.b2{animation-delay:.09s;animation-duration:.8s;border-width:1px;}
+  .tab-burst.b2{display:none;animation-delay:.09s;animation-duration:.8s;border-width:1px;}
   @keyframes lg-ring{
     0%{opacity:.95;transform:scale(.3);}
     100%{opacity:0;transform:scale(15);}
@@ -2035,6 +2033,38 @@
   html[data-theme="black"] .tab-ind{background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.04) 50%,rgba(255,255,255,.08)),rgba(40,40,46,.85);}
   html[data-theme="black"] .tabs-inverted-layer .tab-btn{color:#fff!important;}
   html[data-theme="black"] .diff-popup{background:#0d0d10;}
+
+  /* ===== icon-only tabs + line-drawing (assemble) animation ===== */
+  .tabs{justify-content:safe center;}
+  .tabs .tab-btn{
+    display:inline-flex;align-items:center;justify-content:center;
+    height:42px;padding:0 13px;gap:0;
+  }
+  .tabs .tab-btn .tab-lbl{display:none;}
+  .tabs .tab-btn .tab-lbl>span{display:block;white-space:nowrap;font-size:13.5px;font-weight:inherit;line-height:1.5;}
+  .tabs .tab-btn.active .tab-lbl,.tabs .tab-btn.lbl-on .tab-lbl{display:block;margin-inline-start:7px;animation:tab-lbl-in .24s ease-out both;}
+  @keyframes tab-lbl-in{from{opacity:0;transform:translateX(5px);}to{opacity:1;transform:none;}}
+  .tabs .tab-btn svg.ti{width:22px;height:22px;vertical-align:0;overflow:visible;flex:none;}
+  .tabs .tab-btn svg.ti path{stroke-dasharray:1 2;stroke-dashoffset:0;}
+  .tabs .tab-btn.ic-play svg.ti path{
+    animation:ic-assemble .85s cubic-bezier(.22,.8,.24,1) both;
+    animation-delay:calc(var(--bd,0ms) + var(--i,0) * 85ms);
+  }
+  @keyframes ic-assemble{
+    0%  {stroke-dashoffset:1;opacity:0;transform:translate(var(--sx,0px),var(--sy,0px));}
+    14% {opacity:1;}
+    100%{stroke-dashoffset:0;opacity:1;transform:translate(0,0);}
+  }
+  @media(max-width:560px){
+    .tabs .tab-btn{height:40px;padding:0 11px;}
+    .tabs .tab-btn .tab-lbl>span{font-size:13px;}
+    .tabs .tab-btn.active .tab-lbl,.tabs .tab-btn.lbl-on .tab-lbl{margin-inline-start:6px;}
+    .tabs .tab-btn svg.ti{width:21px;height:21px;}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .tabs .tab-btn .tab-lbl{transition:none!important;}
+    .tabs .tab-btn.ic-play svg.ti path{animation:none!important;}
+  }
 </style>
 <style>
   /* ---------- ناو و وێنەی سەرەکی: دوگمەی قەڵەم ---------- */
@@ -2178,19 +2208,19 @@
   </header>
 
   <div class="layout">
-  <nav class="tabs">
-    <button class="tab-btn adm-off" id="admTab" data-tab="admin" type="button">&nbsp; ئەدمین ⚷</button>
-    <button class="tab-btn active" data-tab="extract">✎&nbsp; دەق دەرهێنەر</button>
-    <button class="tab-btn" data-tab="seditor"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>&nbsp; ئیدیتەری SRT</button>
-    <button class="tab-btn" data-tab="clean">✦&nbsp; بژار</button>
-    <button class="tab-btn" data-tab="unify"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg>&nbsp;  ناو (فرە فایل)</button>
-    <button class="tab-btn" data-tab="rtlfix">⇋&nbsp; (U+202B)</button>
-    <button class="tab-btn" data-tab="player">▶&nbsp; پلەیەر</button>
-    <button class="tab-btn" data-tab="movie"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="1.5"/><path d="M8 5v14M16 5v14M4 9.5h4M4 14.5h4M16 9.5h4M16 14.5h4"/></svg>&nbsp; زانیاری فیلم</button>
-    <button class="tab-btn" data-tab="links"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>&nbsp; لینکەکان</button>
-    <button class="tab-btn" data-tab="proof">✓&nbsp; ڕاستنووس</button>
-    <button class="tab-btn" data-tab="chunk">✂&nbsp; هەڵەچن</button>
-    <button class="tab-btn" data-tab="compare">⇄&nbsp; بەراورد</button>
+  <nav class="tabs" aria-label="tabs">
+    <button class="tab-btn adm-off" id="admTab" data-tab="admin" type="button" aria-label="ئەدمین" title="ئەدمین"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path pathLength="1" d="M8 11a4 4 0 1 0 0 8 4 4 0 0 0 0-8z" style="--i:0;--sx:-5px;--sy:4px"/><path pathLength="1" d="M11 12.2 19.5 3.7" style="--i:1;--sx:5px;--sy:-4px"/><path pathLength="1" d="M16.5 6.7l2.6 2.6" style="--i:2;--sx:4px;--sy:4px"/></svg><span class="tab-lbl"><span>ئەدمین</span></span></button>
+    <button class="tab-btn active" data-tab="extract" type="button" aria-label="دەق دەرهێنەر" title="دەق دەرهێنەر"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path pathLength="1" d="M4.5 19.5 5.6 15.4 16.2 4.8a2.1 2.1 0 0 1 3 3L8.6 18.4z" style="--i:0;--sx:-4px;--sy:5px"/><path pathLength="1" d="M14.2 6.8l3 3" style="--i:1;--sx:4px;--sy:-4px"/><path pathLength="1" d="M12.5 20.5h7.5" style="--i:2;--sx:6px;--sy:0px"/></svg><span class="tab-lbl"><span>دەق دەرهێنەر</span></span></button>
+    <button class="tab-btn" data-tab="seditor" type="button" aria-label="ئیدیتەری SRT" title="ئیدیتەری SRT"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path pathLength="1" d="M14 3H7a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7z" style="--i:0;--sx:-3px;--sy:4px"/><path pathLength="1" d="M14 3v4h4" style="--i:1;--sx:4px;--sy:-4px"/><path pathLength="1" d="M9 12h6" style="--i:2;--sx:-5px;--sy:0px"/><path pathLength="1" d="M9 16h6" style="--i:3;--sx:5px;--sy:0px"/></svg><span class="tab-lbl"><span>ئیدیتەری SRT</span></span></button>
+    <button class="tab-btn" data-tab="clean" type="button" aria-label="بژار" title="بژار"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path pathLength="1" d="M10 6Q10.8 12.2 17 13Q10.8 13.8 10 20Q9.2 13.8 3 13Q9.2 12.2 10 6Z" style="--i:0;--sx:-4px;--sy:4px"/><path pathLength="1" d="M18 2.5v5M15.5 5h5" style="--i:1;--sx:4px;--sy:-5px"/><path pathLength="1" d="M19 16v4M17 18h4" style="--i:2;--sx:5px;--sy:5px"/></svg><span class="tab-lbl"><span>بژار</span></span></button>
+    <button class="tab-btn" data-tab="unify" type="button" aria-label="ناو (فرە فایل)" title="ناو (فرە فایل)"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path pathLength="1" d="M12 2.5l9 4.5-9 4.5-9-4.5z" style="--i:0;--sx:0px;--sy:-6px"/><path pathLength="1" d="M3 12l9 4.5 9-4.5" style="--i:1;--sx:-6px;--sy:0px"/><path pathLength="1" d="M3 16.5l9 4.5 9-4.5" style="--i:2;--sx:6px;--sy:6px"/></svg><span class="tab-lbl"><span>ناو (فرە فایل)</span></span></button>
+    <button class="tab-btn" data-tab="rtlfix" type="button" aria-label="(U+202B)" title="(U+202B)"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path pathLength="1" d="M21 7H6" style="--i:0;--sx:6px;--sy:0px"/><path pathLength="1" d="M10 3 6 7l4 4" style="--i:1;--sx:-4px;--sy:0px"/><path pathLength="1" d="M21 14H10" style="--i:2;--sx:6px;--sy:4px"/><path pathLength="1" d="M21 19H4" style="--i:3;--sx:-6px;--sy:5px"/></svg><span class="tab-lbl"><span>(U+202B)</span></span></button>
+    <button class="tab-btn" data-tab="player" type="button" aria-label="پلەیەر" title="پلەیەر"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path pathLength="1" d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z" style="--i:0;--sx:0px;--sy:-5px"/><path pathLength="1" d="M10 8.5v7l6-3.5z" style="--i:1;--sx:-5px;--sy:3px"/></svg><span class="tab-lbl"><span>پلەیەر</span></span></button>
+    <button class="tab-btn" data-tab="movie" type="button" aria-label="زانیاری فیلم" title="زانیاری فیلم"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path pathLength="1" d="M5.5 5h13A1.5 1.5 0 0 1 20 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5v-11A1.5 1.5 0 0 1 5.5 5z" style="--i:0;--sx:0px;--sy:-4px"/><path pathLength="1" d="M8 5v14" style="--i:1;--sx:-5px;--sy:0px"/><path pathLength="1" d="M16 5v14" style="--i:2;--sx:5px;--sy:0px"/><path pathLength="1" d="M4 9.5h4M4 14.5h4" style="--i:3;--sx:-5px;--sy:4px"/><path pathLength="1" d="M16 9.5h4M16 14.5h4" style="--i:4;--sx:5px;--sy:4px"/></svg><span class="tab-lbl"><span>زانیاری فیلم</span></span></button>
+    <button class="tab-btn" data-tab="links" type="button" aria-label="لینکەکان" title="لینکەکان"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path pathLength="1" d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1" style="--i:0;--sx:5px;--sy:-5px"/><path pathLength="1" d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" style="--i:1;--sx:-5px;--sy:5px"/></svg><span class="tab-lbl"><span>لینکەکان</span></span></button>
+    <button class="tab-btn" data-tab="proof" type="button" aria-label="ڕاستنووس" title="ڕاستنووس"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path pathLength="1" d="M4 6h16" style="--i:0;--sx:-6px;--sy:0px"/><path pathLength="1" d="M4 11h8" style="--i:1;--sx:-6px;--sy:3px"/><path pathLength="1" d="M4 16h5" style="--i:2;--sx:-6px;--sy:5px"/><path pathLength="1" d="M13 16.5l2.8 2.8L21 13.5" style="--i:3;--sx:5px;--sy:5px"/></svg><span class="tab-lbl"><span>ڕاستنووس</span></span></button>
+    <button class="tab-btn" data-tab="chunk" type="button" aria-label="هەڵەچن" title="هەڵەچن"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path pathLength="1" d="M6 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" style="--i:0;--sx:-4px;--sy:-4px"/><path pathLength="1" d="M6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" style="--i:1;--sx:-4px;--sy:4px"/><path pathLength="1" d="M20 4 8.1 15.9" style="--i:2;--sx:5px;--sy:-5px"/><path pathLength="1" d="M14.5 14.5 20 20" style="--i:3;--sx:5px;--sy:5px"/><path pathLength="1" d="M8.1 8.1 12 12" style="--i:4;--sx:0px;--sy:0px"/></svg><span class="tab-lbl"><span>هەڵەچن</span></span></button>
+    <button class="tab-btn" data-tab="compare" type="button" aria-label="بەراورد" title="بەراورد"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path pathLength="1" d="M4 8h15" style="--i:0;--sx:6px;--sy:0px"/><path pathLength="1" d="M15.5 4.5 19 8l-3.5 3.5" style="--i:1;--sx:4px;--sy:0px"/><path pathLength="1" d="M20 16H5" style="--i:2;--sx:-6px;--sy:0px"/><path pathLength="1" d="M8.5 12.5 5 16l3.5 3.5" style="--i:3;--sx:-4px;--sy:0px"/></svg><span class="tab-lbl"><span>بەراورد</span></span></button>
   </nav>
 
   <div class="content">
@@ -2416,6 +2446,7 @@
         <div id="seDlg" class="se-hide" dir="rtl" role="dialog" aria-modal="true"><div class="se-dlg-box"><div id="seDlgMsg"></div><input type="text" id="seDlgIn" class="se-hide" dir="auto" autocomplete="off" spellcheck="false"><div class="se-dlg-btns"><button class="btn btn-primary" id="seDlgOk" type="button">باشە</button><button class="btn btn-ghost" id="seDlgNo" type="button">پاشگەزبوونەوە</button></div></div></div>
         <div id="seToast" role="status" aria-live="polite"></div>
         <button id="seRleDel" class="se-hide" type="button" title="لابردنی U+202B" aria-label="لابردنی U+202B">✕ لابردنی 202B</button>
+        <button id="seAnOpt" class="se-hide" type="button" title="شوێنی {\an8}" aria-label="شوێنی {\an8}"></button>
       </div>
     </div>
   </section>
@@ -6016,6 +6047,8 @@ function setText(i,v,push){
   save();
 }
 /* line-aware editing: colour / music note act on the caret's line or the selected lines only */
+/* where {\an8} is written: on its own line above the text (default) or inside the text line */
+let AN_INL=false;try{AN_INL=localStorage.getItem('presub_se_aninline')==='1';}catch(_){}
 /*PURE-START*/
 /* the editor shows only the text: <font color> tags are hidden while editing and kept as a per-character colour map, then written back as tags (also on download).
    {...} override codes such as {\an8} are never put inside a colour. */
@@ -6103,7 +6136,7 @@ function joinColors(d,c){
   /* ONE colour over the whole text of the block: the <font> tag is left open, no closing </font> is added */
   const whole=tagged===1&&!loose;
   let out=parts.map(q=>q.close&&!whole?q.t+'</font>':q.t).join('');
-  if(c&&c.an>=0)out='{\\an8}\n'+out; /* {\an8} alone on the first line, the text below it */
+  if(c&&c.an>=0)out='{\\an8}'+(AN_INL?'':'\n')+out; /* {\an8} alone on the first line (or, if chosen, inside the text line) */
   return out;
 }
 /* the textarea (plain text nd) changed: keep the colours of the untouched characters, new characters take the colour next to them */
@@ -6187,7 +6220,7 @@ function noteText(x,s,e,addOnly){ /* addOnly: only ever ADD the ♪ where it is 
       L[k]=P[n].lead+c+P[n].trail;
     });
   }
-  return (sc.c.an>=0?'{\\an8}\n':'')+L.join('\n');
+  return (sc.c.an>=0?'{\\an8}'+(AN_INL?'':'\n'):'')+L.join('\n');
 }
 
 /* ---- line tools that keep the colour map: quotes at the start/end of every line, and splitting long lines ---- */
@@ -7152,7 +7185,32 @@ $('seAn').onclick=()=>{if(!S)return;
   const total=S.blocks.filter(b=>splitColors(b.x).c.an>=0).length;
   if(!total){say('هیچ بلۆکێکی {\\an8}دار نییە');return;}
   const n=bulk(fixAn);
-  say(n?('✓ {\\an8} ڕێکخرا لە '+n+' بلۆکدا'):'هەموو بلۆکەکانی {\\an8}دار پێشتر ڕێکخراون');};
+  say(n?('✓ {\\an8} ڕێکخرا لە '+n+' بلۆکدا'):'هەموو بلۆکەکانی {\\an8}دار پێشتر ڕێکخراون');
+  anOptShow();};
+/* tapping the {\an8} button also opens a small option under it: put {\an8} inside the text line (or back on its own line) */
+const anOpt=$('seAnOpt');let anOptT;
+const anFix=x=>{const {d,c}=splitColors(x);if(c.an<0)return x;const f=ensureRleAn(d,c);return joinColors(f.d,f.c);};
+function anOptHide(){clearTimeout(anOptT);anOpt.classList.add('se-hide');toast.style.removeProperty('top');}
+function anOptShow(){
+  rleDelHide();
+  anOpt.textContent=AN_INL?'↵ {\\an8} بکە دێڕی جیا':'⇥ {\\an8} بخە ناو ڕیزی نووسین';
+  anOpt.classList.remove('se-hide');
+  const box=anOpt.offsetParent;if(!box)return;
+  const r=$('seAn').getBoundingClientRect(),o=box.getBoundingClientRect(),w=anOpt.offsetWidth;
+  const x=Math.max(4,Math.min(r.left+r.width/2-o.left-box.clientLeft-w/2,box.clientWidth-w-4));
+  anOpt.style.left=x+'px';anOpt.style.top=(r.bottom-o.top-box.clientTop+6)+'px';
+  toast.style.setProperty('top',(parseFloat(anOpt.style.top)+anOpt.offsetHeight+8)+'px','important'); /* keep the message below the button */
+  clearTimeout(anOptT);anOptT=setTimeout(anOptHide,5000);
+}
+anOpt.onclick=()=>{anOptHide();if(!S)return;
+  AN_INL=!AN_INL;try{localStorage.setItem('presub_se_aninline',AN_INL?'1':'0');}catch(_){}
+  const n=bulk(anFix);
+  say(n?('✓ {\\an8} '+(AN_INL?'چووە ناو ڕیزی نووسین':'کرا بە دێڕی جیا')+' لە '+n+' بلۆکدا'):('{\\an8} '+(AN_INL?'لە ناو ڕیزی نووسین دەنووسرێت':'لە دێڕی جیا دەنووسرێت')));
+};
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('#seAn,#seAnOpt'))anOptHide();},true);
+$('seTools').addEventListener('scroll',anOptHide,{passive:true});
+window.addEventListener('resize',anOptHide);
+window.addEventListener('scroll',anOptHide,{passive:true});
 $('seSplit').onclick=async()=>{if(!S)return;
   let mx=42;try{mx=+localStorage.getItem('presub_se_splitmax')||42;}catch(_){}
   const v=await sePrompt('هەر دێڕێک لە '+mx+' پیت درێژتر بێت لەت دەکرێت. زۆرترین پیت لە هەر دێڕێک:',mx);
@@ -8417,6 +8475,8 @@ admSearch.addEventListener("input", applyFilter);
       const c = btn.cloneNode(true);
       c.removeAttribute("id");
       c.classList.remove("active");
+      if (btn.classList.contains("active")) c.classList.add("lbl-on");
+      c.classList.remove("ic-play");
       c.tabIndex = -1;
       c.style.left = btn.offsetLeft - minL + "px";
       c.style.top = btn.offsetTop - minT + "px";
@@ -8653,6 +8713,7 @@ admSearch.addEventListener("input", applyFilter);
     const now = getActiveTab();
     if (now !== lastActive) {
       lastActive = now;
+      layoutLayer();
       snapToActive(false);
       try { now.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" }); } catch (e) {}
     }
@@ -8667,6 +8728,42 @@ admSearch.addEventListener("input", applyFilter);
 </script>
 
 <script>
+/* tab icons: stroke line-drawing replay (load, tab switch, hover) */
+(function(){
+  "use strict";
+  var tabs=document.querySelector(".tabs");
+  if(!tabs)return;
+  var STEP=85, DUR=850;
+  var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function layer(){return tabs.querySelector(".tabs-inverted-layer");}
+  function real(){return Array.prototype.slice.call(tabs.querySelectorAll(":scope > .tab-btn"));}
+  function play(btn,bd){
+    if(reduce||!btn)return;
+    bd=bd||0;
+    var n=btn.querySelectorAll("svg.ti path").length;
+    var L=layer();
+    var twin=L&&L.querySelector('.tab-btn[data-tab="'+btn.dataset.tab+'"]');
+    var els=[btn,twin].filter(Boolean);
+    els.forEach(function(el){el.style.setProperty("--bd",bd+"ms");el.classList.remove("ic-play");});
+    requestAnimationFrame(function(){els.forEach(function(el){el.classList.add("ic-play");});});
+    btn._icEnd=performance.now()+bd+DUR+n*STEP;
+  }
+  // intro: icons assemble one after another
+  function intro(){
+    real().filter(function(b){return b.offsetWidth>0;}).forEach(function(b,i){play(b,i*70);});
+  }
+  if(document.readyState==="complete")setTimeout(intro,60);
+  else window.addEventListener("load",function(){setTimeout(intro,60);});
+  // replay when a tab becomes active
+  var lastActive=tabs.querySelector(":scope > .tab-btn.active");
+  new MutationObserver(function(){
+    var now=tabs.querySelector(":scope > .tab-btn.active");
+    if(now&&now!==lastActive){lastActive=now;play(now,0);}
+  }).observe(tabs,{attributes:true,attributeFilter:["class"],subtree:true});
+})();
+</script>
+
+<script>
 /* tab burst: the new panel's boxes shoot out from the tapped tab and settle */
 (function(){
   "use strict";
@@ -8674,6 +8771,7 @@ admSearch.addEventListener("input", applyFilter);
   var seen=null;
   panels.forEach(function(p){if(p.classList.contains('active'))seen=p;});
   function burst(panel){
+    if(panel.id==='panel-seditor')return; /* big list + glass cards: animating it janks the tab switch */
     var tab=document.querySelector('.tab-btn.active');
     if(!tab)return;
     var tr=tab.getBoundingClientRect(),ox=tr.left+tr.width/2,oy=tr.top+tr.height/2;
