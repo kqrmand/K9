@@ -9533,6 +9533,7 @@ admSearch.addEventListener("input", applyFilter);
     presetBtns.forEach(function(b){b.classList.toggle('active',b.dataset.preset===presetKey);});
     promptIn.classList.toggle('gm-hide',!!presetKey);presetNote.classList.toggle('gm-hide',!presetKey);
     if(presetKey)presetNote.textContent='پڕۆمپتی «'+presetNames[presetKey]+'» چالاکە. بۆ نووسینی پڕۆمپتی تایبەت، دووبارە کرتە لەسەر هەمان دوگمە بکە.';
+    if(typeof sumUpdate==='function')sumUpdate();
   }
   presetBtns.forEach(function(b){b.addEventListener('click',function(){presetKey=(presetKey===b.dataset.preset)?'':b.dataset.preset;LS.set('gemini_srt_preset',presetKey);flash();markPreset();});});
 
@@ -9549,6 +9550,7 @@ admSearch.addEventListener("input", applyFilter);
     sumEl.textContent='';
     var m=modelSel.value==='custom'?(modelCustom.value.trim()||'—'):modelSel.options[modelSel.selectedIndex].text.split(' (')[0];
     chip(m);
+    chip(presetKey?presetNames[presetKey]:(promptIn.value.trim()===DEFAULT_PROMPT.trim()?'پڕۆمپتی بنەڕەت':'پڕۆمپتی تایبەت'));
     chip((parseInt(batchIn.value)||80)+' دێڕ / بڕگە');
     chip((parseInt(concIn.value)||3)+' هاوکات');
     chip((parseFloat(delayIn.value)||0)+' چرکە وچان');
