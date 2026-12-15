@@ -2197,6 +2197,58 @@
   #panel-gemini .gm-orig{white-space:pre-line;font-size:13px;line-height:1.7;color:var(--text-faint);padding:6px 8px;border-radius:var(--r-sm);background:var(--surface);border:1px solid var(--border-soft);}
   #panel-gemini .gm-cue textarea{width:100%;min-height:58px;margin:0;padding:6px 8px;font-size:14px;line-height:1.7;resize:vertical;}
   @media (max-width:720px){#panel-gemini .gm-cue{grid-template-columns:minmax(0,1fr);}#panel-gemini .gm-meta{flex-direction:row;justify-content:space-between;}}
+
+  /* ===== Arabic subtitles tab ===== */
+  #panel-arsub .ar-bar{align-items:center;margin-top:0;}
+  #panel-arsub .ar-every{width:auto;min-width:130px;padding:9px 12px;}
+  #arLive[aria-pressed="true"]{border-color:var(--accent);color:var(--accent-ink);background:var(--accent-soft);}
+  #arLive[aria-pressed="false"]{color:var(--text-dim);}
+  .ar-wrap{margin-top:14px;overflow-x:auto;border:1px solid var(--border-soft);border-radius:var(--radius-sm);}
+  .ar-tbl{width:100%;border-collapse:collapse;font-size:13.5px;min-width:560px;}
+  .ar-tbl th{text-align:start;padding:10px 12px;color:var(--text-dim);font-weight:600;background:var(--surface-2);border-bottom:1px solid var(--border);white-space:nowrap;}
+  .ar-tbl td{padding:10px 12px;border-bottom:1px solid var(--border-soft);vertical-align:middle;}
+  .ar-tbl tr:last-child td{border-bottom:0;}
+  .ar-tbl .ar-name{direction:ltr;text-align:left;font-family:var(--font-mono);font-size:12.5px;word-break:break-word;}
+  .ar-tbl .ar-size,.ar-tbl .ar-time{white-space:nowrap;font-family:var(--font-mono);direction:ltr;text-align:start;}
+  .ar-tbl .ar-empty{text-align:center;color:var(--text-faint);padding:22px;}
+  .ar-tbl tr.ar-new td{background:rgba(var(--accent-rgb),.12);}
+  .ar-badge{display:inline-block;margin-inline-start:8px;padding:1px 8px;border-radius:99px;background:var(--accent);color:var(--on-accent);font-size:11px;font-family:var(--font-body);}
+  #panel-arsub .ar-srow{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:12px;}
+  #panel-arsub .ar-srow .field-gap{margin-bottom:6px;}
+  @media (max-width:520px){#panel-arsub .ar-srow{grid-template-columns:1fr 1fr;}#panel-arsub .ar-srow .field-gap:first-child{grid-column:1/-1;}}
+  /* ===== API settings fold (same look as Gemini tab) ===== */
+  #panel-arsub .gm-hide{display:none!important;}
+  #panel-arsub .card{margin-bottom:16px;}
+  #panel-arsub .gm-head{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;margin-bottom:6px;}
+  #panel-arsub .gm-head h2{margin:0;}
+  #panel-arsub .gm-head .btn{flex:0 0 auto;margin:0;padding:8px 16px;font-size:13px;min-height:0;}
+  #panel-arsub .gm-toggle{display:inline-flex;align-items:center;gap:6px;}
+  #panel-arsub .gm-toggle svg{transition:transform .25s ease;}
+  #panel-arsub .gm-fold.open .gm-toggle svg{transform:rotate(180deg);}
+  /* collapsed summary chips */
+  #panel-arsub .gm-sum{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
+  #panel-arsub .gm-fold.open .gm-sum{display:none;}
+  #panel-arsub .gm-chip{font-size:12px;line-height:1.5;padding:3px 11px;border-radius:999px;background:var(--surface-2);border:1px solid var(--border-soft);color:var(--text-faint);white-space:nowrap;}
+  #panel-arsub .gm-chip b{font-weight:600;color:var(--text);}
+  #panel-arsub .gm-chip.warn{color:var(--danger);border-color:color-mix(in srgb,var(--danger) 40%,transparent);}
+  /* smooth open / close */
+  #panel-arsub .gm-fold-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .28s ease;}
+  #panel-arsub .gm-fold.open .gm-fold-body{grid-template-rows:1fr;}
+  #panel-arsub .gm-fold-body > div{overflow:hidden;min-height:0;visibility:hidden;transition:visibility 0s .28s;}
+  #panel-arsub .gm-fold.open .gm-fold-body > div{visibility:visible;transition-delay:0s;}
+  @media (prefers-reduced-motion:reduce){#panel-arsub .gm-fold-body,#panel-arsub .gm-toggle svg{transition:none;}}
+  /* sections inside the settings card */
+  #panel-arsub .gm-sec{display:flex;align-items:center;gap:10px;margin:22px 0 2px;font-size:12.5px;font-weight:700;color:var(--accent-ink);}
+  #panel-arsub .gm-sec::after{content:"";flex:1;height:1px;background:var(--border-soft);}
+  #panel-arsub .gm-fold-body .sub{margin-top:6px;}
+  #panel-arsub .gm-grid2{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:0 14px;}
+  #panel-arsub .gm-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 14px;}
+  @media (max-width:640px){#panel-arsub .gm-grid2{grid-template-columns:minmax(0,1fr);}}
+  @media (max-width:520px){#panel-arsub .gm-grid3{grid-template-columns:minmax(0,1fr);}}
+  #panel-arsub .gm-keyrow{display:flex;gap:8px;align-items:stretch;}
+  #panel-arsub .gm-keyrow .text-input{flex:1 1 auto;min-width:0;}
+  #panel-arsub .gm-keyrow .btn{flex:0 0 auto;margin:0;}
+  .ar-dl{padding:6px 12px!important;font-size:12.5px!important;}
 </style>
 <style>
   /* ---------- ناو و وێنەی سەرەکی: دوگمەی قەڵەم ---------- */
@@ -2355,6 +2407,7 @@
     <button class="tab-btn" data-tab="proof" type="button" aria-label="ڕاستنووس" title="ڕاستنووس"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path pathLength="1" d="M4 6h16" style="--i:0;--sx:-6px;--sy:0px"/><path pathLength="1" d="M4 11h8" style="--i:1;--sx:-6px;--sy:3px"/><path pathLength="1" d="M4 16h5" style="--i:2;--sx:-6px;--sy:5px"/><path pathLength="1" d="M13 16.5l2.8 2.8L21 13.5" style="--i:3;--sx:5px;--sy:5px"/></svg><span class="tab-lbl"><span>ڕاستنووس</span></span></button>
     <button class="tab-btn" data-tab="chunk" type="button" aria-label="هەڵەچن" title="هەڵەچن"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path pathLength="1" d="M6 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" style="--i:0;--sx:-4px;--sy:-4px"/><path pathLength="1" d="M6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" style="--i:1;--sx:-4px;--sy:4px"/><path pathLength="1" d="M20 4 8.1 15.9" style="--i:2;--sx:5px;--sy:-5px"/><path pathLength="1" d="M14.5 14.5 20 20" style="--i:3;--sx:5px;--sy:5px"/><path pathLength="1" d="M8.1 8.1 12 12" style="--i:4;--sx:0px;--sy:0px"/></svg><span class="tab-lbl"><span>هەڵەچن</span></span></button>
     <button class="tab-btn" data-tab="compare" type="button" aria-label="بەراورد" title="بەراورد"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path pathLength="1" d="M4 8h15" style="--i:0;--sx:6px;--sy:0px"/><path pathLength="1" d="M15.5 4.5 19 8l-3.5 3.5" style="--i:1;--sx:4px;--sy:0px"/><path pathLength="1" d="M20 16H5" style="--i:2;--sx:-6px;--sy:0px"/><path pathLength="1" d="M8.5 12.5 5 16l3.5 3.5" style="--i:3;--sx:-4px;--sy:0px"/></svg><span class="tab-lbl"><span>بەراورد</span></span></button>
+    <button class="tab-btn" data-tab="arsub" type="button" aria-label="ژێرنووسی عەرەبی" title="ژێرنووسی عەرەبی"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path pathLength="1" d="M12 3v11" style="--i:0;--sx:0px;--sy:-6px"/><path pathLength="1" d="M7.5 10.5 12 15l4.5-4.5" style="--i:1;--sx:0px;--sy:-4px"/><path pathLength="1" d="M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15" style="--i:2;--sx:0px;--sy:5px"/></svg><span class="tab-lbl"><span>ژێرنووسی عەرەبی</span></span></button>
   </nav>
 
   <div class="content">
@@ -3268,6 +3321,111 @@
       <p class="pl-help">تەنها ڤیدیۆی ماڵپەڕێکی دەرەکی پیشان دەدات؛ بۆ بەکارهێنانی کەسی بەکاری بهێنە.</p>
     </div>
   </section>
+
+  <!-- ===================== TAB: ARABIC SUBTITLES (SubSource) ===================== -->
+  <section class="panel" id="panel-arsub">
+
+    <!-- 1: API settings, collapsible like the Gemini tab -->
+    <div class="card gm-fold" id="arCfg">
+      <div class="gm-head">
+        <h2><span class="step-badge">1</span>ڕێکخستنی API <span class="badge">SubSource</span></h2>
+        <button class="btn btn-ghost gm-toggle" id="arCfgBtn" type="button" aria-expanded="false" aria-controls="arCfgBody">
+          <span id="arCfgTxt">زیاتر ببینە</span>
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+      </div>
+      <div class="gm-sum" id="arSum"></div>
+
+      <div class="gm-fold-body" id="arCfgBody"><div>
+        <p class="sub">زانیارییەکانی API تەنها لە وێبگەڕەکەی خۆتدا پاشەکەوت دەبن، لە کۆدی سایتەکەدا نانووسرێن.</p>
+
+        <div class="field-label"><span>ئادرەسی API (Base URL)</span></div>
+        <input class="text-input ltr" id="arBase" type="text" placeholder="https://api.subsource.net/api/v1" autocomplete="off" spellcheck="false">
+
+        <div class="field-label"><span>کلیلی API</span></div>
+        <div class="gm-keyrow">
+          <input class="text-input ltr" id="arKey" type="password" placeholder="your_api_key_here" autocomplete="off" spellcheck="false">
+          <button class="btn btn-ghost" id="arKeyVis" type="button">پیشاندان</button>
+        </div>
+
+        <div class="gm-grid2">
+          <div>
+            <div class="field-label"><span>endpoint ی ژێرنووسەکان (subtitles)</span></div>
+            <input class="text-input ltr" id="arPath" type="text" placeholder="/subtitles" autocomplete="off" spellcheck="false">
+          </div>
+          <div>
+            <div class="field-label"><span>endpoint ی گەڕانی فیلم (movies/search)</span></div>
+            <input class="text-input ltr" id="arSPath" type="text" placeholder="/search" autocomplete="off" spellcheck="false">
+          </div>
+        </div>
+
+        <div class="field-label"><span>ناوی header ی کلیل</span></div>
+        <input class="text-input ltr" id="arKeyHdr" type="text" placeholder="X-API-Key" autocomplete="off" spellcheck="false">
+      </div></div>
+    </div>
+
+    <div class="card">
+      <h2><span class="step-badge">2</span>گەڕان بە دوای فیلم یان زنجیرە</h2>
+      <p class="sub">ناوی فیلم یان زنجیرەکە بنووسە، ژێرنووسە عەرەبییەکانی لەگەڵ قەبارەی فایلەکە پیشان دەدرێن.</p>
+
+      <div class="field-gap">
+        <label class="label-sm">ناو (بە ئینگلیزی باشترە)</label>
+        <input type="text" id="arQ" class="text-input ltr" placeholder="بۆ نموونە: Interstellar یان Breaking Bad" autocomplete="off">
+      </div>
+
+      <div class="ar-srow">
+        <div class="field-gap">
+          <label class="label-sm">جۆر</label>
+          <select id="arType" class="text-input">
+            <option value="movie" selected>فیلم</option>
+            <option value="series">زنجیرە</option>
+          </select>
+        </div>
+        <div class="field-gap ar-ser" style="display:none;">
+          <label class="label-sm">وەرز</label>
+          <input type="number" min="1" id="arSeason" class="text-input ltr" placeholder="1">
+        </div>
+        <div class="field-gap ar-ser" style="display:none;">
+          <label class="label-sm">ئەپیزۆد</label>
+          <input type="number" min="1" id="arEp" class="text-input ltr" placeholder="1">
+        </div>
+      </div>
+
+      <div class="btn-row"><button class="btn btn-primary" id="arSearch" type="button" style="width:100%;justify-content:center;">گەڕان</button></div>
+      <div class="hint" id="arSStatus" style="margin-top:10px;"></div>
+
+      <div class="ar-wrap" id="arSWrap" style="display:none;">
+        <table class="ar-tbl">
+          <thead><tr><th>فیلم / ڕێلیز</th><th>زمان</th><th>قەبارە</th><th>کاتی دانان</th><th></th></tr></thead>
+          <tbody id="arSBody"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <h2><span class="step-badge">3</span>ژێرنووسی عەرەبیی نوێ</h2>
+      <p class="sub">هەرکاتێک ژێرنووسێکی عەرەبیی نوێ دابنرێت، لێرە دەردەکەوێت لەگەڵ قەبارەی فایلەکە.</p>
+
+      <div class="btn-row ar-bar">
+        <button class="btn btn-primary" id="arRefresh" type="button">↻ نوێکردنەوە</button>
+        <button class="btn btn-ghost" id="arLive" type="button" aria-pressed="true">● زیندوو: کراوە</button>
+        <select id="arEvery" class="text-input ar-every" aria-label="هەر چەند چرکە">
+          <option value="30">هەر ٣٠ چرکە</option>
+          <option value="60" selected>هەر ٦٠ چرکە</option>
+          <option value="120">هەر ١٢٠ چرکە</option>
+        </select>
+      </div>
+
+      <div class="hint" id="arStatus" style="margin-top:10px;"></div>
+
+      <div class="ar-wrap">
+        <table class="ar-tbl">
+          <thead><tr><th>فیلم / ڕێلیز</th><th>زمان</th><th>قەبارە</th><th>کاتی دانان</th><th></th></tr></thead>
+          <tbody id="arBody"><tr><td colspan="5" class="ar-empty">هیچ ژێرنووسێک نییە.</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
 
   </div>
   </div>
@@ -10105,6 +10263,232 @@ admSearch.addEventListener("input", applyFilter);
       if(mine===history){busy=false;sendBtn.disabled=false;input.focus();}
     }
   });
+})();
+</script>
+
+<script>
+/* ===== تابی ژێرنووسی عەرەبی (SubSource) =====
+   زانیاری API لە بەشی «ڕێکخستنی API» ی ناو تابەکە دەنووسرێت و لە localStorage ی وێبگەڕەکەی خۆت پاشەکەوت دەبێت.
+   نرخە بنەڕەتییەکانی خوارەوە تەنها بۆ کاتێکن کە هیچ شتێک پاشەکەوت نەکرابێت — کلیلی ڕاستەقینە لێرە مەنووسە (کۆدەکە بۆ هەمووان دیارە). */
+(function(){
+  "use strict";
+  var CFG={
+    BASE:'https://api.subsource.net/api/v1',
+    PATH:'/subtitles',          // endpoint ی ژێرنووسەکان (بە movieId)
+    KEY:'',                     // کلیل لە بەشی ڕێکخستنی ناو تابەکە دەنووسرێت
+    KEY_HEADER:'X-API-Key',
+    PARAMS:{language:'arabic'}, // پارامیتەری endpoint ی ژێرنووسەکان
+
+    /* --- گەڕان: هەنگاوی ١ = گەڕان بۆ فیلم، هەنگاوی ٢ = ژێرنووسەکانی ئەو فیلمە --- */
+    SEARCH_PATH:'/movies/search',
+    SEARCH_PARAMS:{searchType:'text'},
+    Q_NAME:'query',             // ناوی پارامیتەری ناوی فیلم
+    MOVIE_ID_NAME:'movieId'     // ناوی پارامیتەر بۆ ناردنی movieId لە هەنگاوی ٢
+  };
+
+  var body=document.getElementById('arBody'),status=document.getElementById('arStatus');
+  var btnR=document.getElementById('arRefresh'),btnL=document.getElementById('arLive'),selE=document.getElementById('arEvery');
+  if(!body)return;
+  var seen=null,timer=null,busy=false,loadedOnce=false;
+
+  /* ---- ڕێکخستنی API: خانەکان <-> CFG <-> localStorage ---- */
+  function lsGet(k){try{return localStorage.getItem('arsub_'+k);}catch(_){return null;}}
+  function lsSet(k,v){try{localStorage.setItem('arsub_'+k,v);}catch(_){}}
+  var cfgEl=document.getElementById('arCfg'),cfgBtn=document.getElementById('arCfgBtn'),
+      cfgTxt=document.getElementById('arCfgTxt'),sumEl=document.getElementById('arSum');
+  function setOpen(o){
+    cfgEl.classList.toggle('open',o);
+    cfgBtn.setAttribute('aria-expanded',o?'true':'false');
+    cfgTxt.textContent=o?'کەمتر':'زیاتر ببینە';
+  }
+  function chip(txt,warn){var c=document.createElement('span');c.className='gm-chip'+(warn?' warn':'');c.textContent=txt;sumEl.appendChild(c);}
+  function sum(){
+    sumEl.textContent='';
+    var host=CFG.BASE;try{host=new URL(CFG.BASE).host;}catch(_){}
+    chip(CFG.BASE?'API: '+host:'API: دانەنراوە',!CFG.BASE);
+    chip('کلیل: '+(CFG.KEY?'دانراوە':'نییە'),false);
+    if(CFG.PATH)chip('ژێرنووس: '+CFG.PATH,false);
+    if(CFG.SEARCH_PATH)chip('فیلم: '+CFG.SEARCH_PATH,false);
+  }
+  var FIELDS={BASE:'arBase',KEY:'arKey',KEY_HEADER:'arKeyHdr',PATH:'arPath',SEARCH_PATH:'arSPath'};
+  Object.keys(FIELDS).forEach(function(k){
+    var el=document.getElementById(FIELDS[k]);
+    var v=lsGet(k);if(v!==null)CFG[k]=v;
+    el.value=CFG[k]||'';
+    el.addEventListener('input',function(){CFG[k]=el.value.trim();lsSet(k,CFG[k]);sum();});
+  });
+  var keyVis=document.getElementById('arKeyVis'),keyIn=document.getElementById('arKey');
+  keyVis.addEventListener('click',function(){
+    var show=keyIn.type==='password';keyIn.type=show?'text':'password';keyVis.textContent=show?'شاردنەوە':'پیشاندان';
+  });
+  cfgBtn.addEventListener('click',function(){setOpen(!cfgEl.classList.contains('open'));});
+  sum();setOpen(!CFG.BASE);
+
+  function pick(o,keys){for(var i=0;i<keys.length;i++){var v=o&&o[keys[i]];if(v!==undefined&&v!==null&&v!=='')return v;}return '';}
+  function findList(d){
+    if(Array.isArray(d))return d;
+    if(!d||typeof d!=='object')return [];
+    var ks=['data','subtitles','results','items'];
+    for(var i=0;i<ks.length;i++){var v=d[ks[i]];if(Array.isArray(v))return v;if(v&&typeof v==='object'){var r=findList(v);if(r.length)return r;}}
+    return [];
+  }
+  function fmtSize(v){
+    if(v===''||v==null)return '—';
+    var n=Number(v);
+    if(!isFinite(n))return String(v);
+    if(n<1024)return n+' B';
+    if(n<1048576)return (n/1024).toFixed(1)+' KB';
+    return (n/1048576).toFixed(2)+' MB';
+  }
+  function fmtAgo(v){
+    if(!v)return '—';
+    var t=typeof v==='number'?(v<1e12?v*1000:v):Date.parse(v);
+    if(!isFinite(t))return String(v);
+    var s=Math.max(0,(Date.now()-t)/1000);
+    if(s<60)return 'ئێستا';
+    if(s<3600)return Math.floor(s/60)+' خولەک لەمەوبەر';
+    if(s<86400)return Math.floor(s/3600)+' کاتژمێر لەمەوبەر';
+    return Math.floor(s/86400)+' ڕۆژ لەمەوبەر';
+  }
+  function norm(it){
+    var title=pick(it,['movieTitle','movie_title','title','name']);
+    var rel=pick(it,['releaseInfo','release_info','release','releaseName','fileName','file_name']);
+    if(!title&&it.movie&&typeof it.movie==='object')title=pick(it.movie,['title','name']);
+    var date=pick(it,['createdAt','created_at','uploadedAt','uploaded_at','addedAt','date','added']);
+    var url=String(pick(it,['downloadUrl','download_url','link','url'])||'');
+    var o={
+      title:String(title||rel||'—'),rel:String(rel&&rel!==title?rel:''),
+      lang:String(pick(it,['language','lang'])||''),
+      size:pick(it,['size','fileSize','file_size','bytes']),
+      season:pick(it,['season','seasonNumber','season_number']),episode:pick(it,['episode','episodeNumber','episode_number']),
+      date:date,url:/^https?:\/\//i.test(url)?url:''
+    };
+    o.id=String(pick(it,['id','subtitleId','subtitle_id'])||(o.title+'|'+o.rel+'|'+o.size+'|'+date));
+    o.ts=date?(typeof date==='number'?(date<1e12?date*1000:date):Date.parse(date)):0;
+    return o;
+  }
+  function isArabic(o){return !o.lang||/arab|^ar(\b|[-_])/i.test(o.lang)||/عرب/.test(o.lang);}
+
+  function render(rows,newIds,tb,emptyMsg){
+    tb=tb||body;tb.textContent='';
+    if(!rows.length){
+      var tr=document.createElement('tr'),td=document.createElement('td');
+      td.colSpan=5;td.className='ar-empty';td.textContent=emptyMsg||'هیچ ژێرنووسێکی عەرەبی نەدۆزرایەوە.';
+      tr.appendChild(td);tb.appendChild(tr);return;
+    }
+    rows.forEach(function(o){
+      var tr=document.createElement('tr');if(newIds&&newIds[o.id])tr.className='ar-new';
+      var c1=document.createElement('td');c1.className='ar-name';
+      c1.appendChild(document.createTextNode(o.title));
+      if(newIds&&newIds[o.id]){var b=document.createElement('span');b.className='ar-badge';b.textContent='نوێ';c1.appendChild(b);}
+      if(o.rel){c1.appendChild(document.createElement('br'));var s=document.createElement('small');s.style.color='var(--text-faint)';s.textContent=o.rel;c1.appendChild(s);}
+      var c2=document.createElement('td');c2.textContent=o.lang||'عەرەبی';
+      var c3=document.createElement('td');c3.className='ar-size';c3.textContent=fmtSize(o.size);
+      var c4=document.createElement('td');c4.className='ar-time';c4.textContent=fmtAgo(o.date);
+      var c5=document.createElement('td');
+      if(o.url){var a=document.createElement('a');a.className='btn btn-ghost ar-dl';a.href=o.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='دابەزاندن';c5.appendChild(a);}
+      [c1,c2,c3,c4,c5].forEach(function(c){tr.appendChild(c);});tb.appendChild(tr);
+    });
+  }
+
+  async function load(){
+    if(busy)return;
+    if(!CFG.BASE||!CFG.PATH){status.textContent='تکایە ئادرەسی API و endpoint ی دوایین ژێرنووسەکان لە «ڕێکخستنی API» دابنێ.';setOpen(true);return;}
+    busy=true;btnR.disabled=true;status.textContent='دەگەڕێت…';
+    try{
+      var u=new URL(CFG.BASE.replace(/\/+$/,'')+'/'+CFG.PATH.replace(/^\/+/,''));
+      Object.keys(CFG.PARAMS||{}).forEach(function(k){u.searchParams.set(k,CFG.PARAMS[k]);});
+      var h={};if(CFG.KEY)h[CFG.KEY_HEADER||'X-API-Key']=CFG.KEY;
+      var r=await fetch(u.toString(),{headers:h});
+      if(!r.ok)throw new Error('هەڵەی سێرڤەر: '+r.status);
+      var rows=findList(await r.json()).map(norm).filter(isArabic);
+      rows.sort(function(a,b){return (b.ts||0)-(a.ts||0);});
+      var fresh={};
+      if(seen){rows.forEach(function(o){if(!seen[o.id])fresh[o.id]=true;});}
+      seen=seen||{};rows.forEach(function(o){seen[o.id]=true;});
+      render(rows,fresh);
+      var nf=Object.keys(fresh).length;
+      status.textContent=(nf?nf+' ژێرنووسی نوێ · ':'')+rows.length+' ژێرنووس · نوێکرایەوە '+new Date().toLocaleTimeString();
+    }catch(e){status.textContent='هەڵە: '+(e&&e.message?e.message:e);}
+    finally{busy=false;btnR.disabled=false;}
+  }
+
+  function schedule(){
+    clearInterval(timer);timer=null;
+    if(btnL.getAttribute('aria-pressed')!=='true')return;
+    timer=setInterval(function(){if(!document.hidden&&document.getElementById('panel-arsub').classList.contains('active'))load();},Number(selE.value)*1000);
+  }
+  /* ---- گەڕان ---- */
+  var qIn=document.getElementById('arQ'),typeSel=document.getElementById('arType'),
+      seaIn=document.getElementById('arSeason'),epIn=document.getElementById('arEp'),
+      btnS=document.getElementById('arSearch'),sStatus=document.getElementById('arSStatus'),
+      sWrap=document.getElementById('arSWrap'),sBody=document.getElementById('arSBody'),sBusy=false;
+  function isSeries(){return typeSel.value==='series';}
+  function toggleSer(){document.querySelectorAll('#panel-arsub .ar-ser').forEach(function(e){e.style.display=isSeries()?'':'none';});}
+  typeSel.addEventListener('change',toggleSer);toggleSer();
+
+  async function doSearch(){
+    if(sBusy)return;
+    var q=qIn.value.trim();
+    if(!q){sStatus.textContent='تکایە ناوی فیلم یان زنجیرەکە بنووسە.';qIn.focus();return;}
+    if(!CFG.BASE||!CFG.SEARCH_PATH||!CFG.PATH){sStatus.textContent='تکایە ئادرەسی API و endpoint ی گەڕان لە «ڕێکخستنی API» دابنێ.';setOpen(true);return;}
+    var S=isSeries()?parseInt(seaIn.value,10):NaN,E=isSeries()?parseInt(epIn.value,10):NaN;
+    sBusy=true;btnS.disabled=true;sStatus.textContent='دەگەڕێت…';
+    try{
+      var h={};if(CFG.KEY)h[CFG.KEY_HEADER||'X-API-Key']=CFG.KEY;
+      function mk(path,params){
+        var u=new URL(CFG.BASE.replace(/\/+$/,'')+'/'+path.replace(/^\/+/,''));
+        Object.keys(params).forEach(function(k){if(params[k]!==''&&params[k]!=null)u.searchParams.set(k,params[k]);});
+        return u.toString();
+      }
+      async function get(url){
+        var r=await fetch(url,{headers:h});
+        if(!r.ok)throw new Error('هەڵەی سێرڤەر: '+r.status);
+        return r.json();
+      }
+      /* هەنگاوی ١: گەڕان بۆ فیلم/زنجیرە و وەرگرتنی movieId */
+      var sp={};Object.keys(CFG.SEARCH_PARAMS||{}).forEach(function(k){sp[k]=CFG.SEARCH_PARAMS[k];});
+      sp[CFG.Q_NAME]=q;
+      var movies=findList(await get(mk(CFG.SEARCH_PATH,sp))).map(function(it){
+        return {id:pick(it,['movieId','id','subsourceId']),
+                title:String(pick(it,['title','name'])||''),
+                season:pick(it,['season','seasonNumber','season_number'])};
+      }).filter(function(m){return m.id!=='';});
+      if(!movies.length){sWrap.style.display='none';sStatus.textContent='هیچ فیلم یان زنجیرەیەک بەم ناوە نەدۆزرایەوە.';return;}
+      var pickM=movies[0];
+      if(isFinite(S)){var bySeason=movies.filter(function(m){return m.season!==''&&Number(m.season)===S;});if(bySeason.length)pickM=bySeason[0];}
+      /* هەنگاوی ٢: ژێرنووسە عەرەبییەکانی ئەو فیلمە */
+      var pp={};Object.keys(CFG.PARAMS||{}).forEach(function(k){pp[k]=CFG.PARAMS[k];});
+      pp[CFG.MOVIE_ID_NAME]=pickM.id;
+      var rows=findList(await get(mk(CFG.PATH,pp))).map(norm).filter(isArabic);
+      /* ئەگەر API وەرز/ئەپیزۆدی تێدابوو، لێرەش فلتەر دەکرێت */
+      rows=rows.filter(function(o){
+        if(isFinite(S)&&o.season!==''&&Number(o.season)!==S)return false;
+        if(isFinite(E)&&o.episode!==''&&Number(o.episode)!==E)return false;
+        return true;
+      });
+      rows.sort(function(a,b){return (b.ts||0)-(a.ts||0);});
+      sWrap.style.display='';
+      render(rows,null,sBody,'هیچ ژێرنووسێکی عەرەبی بۆ ئەم گەڕانە نەدۆزرایەوە.');
+      sStatus.textContent=(pickM.title?pickM.title+' · ':'')+rows.length+' ئەنجام';
+    }catch(e){sStatus.textContent='هەڵە: '+(e&&e.message?e.message:e);}
+    finally{sBusy=false;btnS.disabled=false;}
+  }
+  btnS.addEventListener('click',doSearch);
+  [qIn,seaIn,epIn].forEach(function(el){el.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();doSearch();}});});
+
+  btnR.addEventListener('click',load);
+  btnL.addEventListener('click',function(){
+    var on=btnL.getAttribute('aria-pressed')!=='true';
+    btnL.setAttribute('aria-pressed',on?'true':'false');
+    btnL.textContent=on?'● زیندوو: کراوە':'○ زیندوو: داخراوە';
+    schedule();
+  });
+  selE.addEventListener('change',schedule);
+  document.querySelector('.tab-btn[data-tab="arsub"]').addEventListener('click',function(){
+    if(!loadedOnce){loadedOnce=true;load();}
+  });
+  schedule();
 })();
 </script>
 </body>
