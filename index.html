@@ -2066,6 +2066,69 @@
     .tabs .tab-btn.ic-play svg.ti path{animation:none!important;}
   }
   /* ===== Gemini translator tab ===== */
+  /* ---------- Chat tab ---------- */
+  #panel-chat .ch-hide{display:none!important;}
+  #panel-chat .card{margin-bottom:16px;}
+  #panel-chat .ch-head{display:flex;align-items:center;}
+  #panel-chat .ch-head h2{width:100%;min-width:0;}
+  #panel-chat .ch-head h2{margin:0;}
+  #panel-chat .ch-head h2{flex-wrap:nowrap;column-gap:6px;}
+  #panel-chat .ch-head h2 .badge{margin-inline-start:2px;max-width:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1 1 0;min-width:0;}
+  #panel-chat .ch-ib{flex:0 0 auto;width:28px;height:25px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:var(--r-chip);background:var(--surface-2);border:1px solid var(--border);color:var(--text-dim);cursor:pointer;transition:all .15s ease;}
+  #panel-chat .ch-ib:hover{color:var(--accent-ink);border-color:var(--accent);}
+  #panel-chat .ch-ib[aria-expanded="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent);}
+  #panel-chat .ch-fold-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .28s ease;}
+  #panel-chat .ch-fold.open .ch-fold-body{grid-template-rows:1fr;}
+  #panel-chat .ch-fold-body > div{overflow:hidden;min-height:0;visibility:hidden;transition:visibility 0s .28s;}
+  #panel-chat .ch-fold.open .ch-fold-body > div{visibility:visible;transition-delay:0s;}
+  @media (prefers-reduced-motion:reduce){#panel-chat .ch-fold-body{transition:none;}}
+  #panel-chat .ch-grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px;}
+  @media (max-width:640px){#panel-chat .ch-grid2{grid-template-columns:minmax(0,1fr);}}
+  #panel-chat .ch-keyrow{display:flex;gap:8px;align-items:stretch;}
+  #panel-chat .ch-keyrow .text-input{flex:1 1 auto;min-width:0;}
+  #panel-chat .ch-keyrow .btn{flex:0 0 auto;margin:0;}
+  #panel-chat .ch-link{font-size:12px;font-weight:500;color:var(--accent-ink);text-decoration:none;}
+  #panel-chat .ch-link:hover{text-decoration:underline;}
+  #panel-chat select.text-input{appearance:auto;}
+  #panel-chat #chatPrompt{min-height:0;height:96px;resize:vertical;line-height:1.7;}
+  #panel-chat #chatPromptReset{width:100%;margin:8px 0 0;justify-content:center;text-align:center;}
+  #panel-chat #chatPromptReset.saved{color:var(--ok);border-color:var(--ok);}
+  #panel-chat .ch-ib.warn{color:var(--danger);border-color:color-mix(in srgb,var(--danger) 50%,transparent);}
+  #panel-chat .ch-ib.ok{color:var(--accent-ink);border-color:var(--accent);}
+
+  #panel-chat .ch-box{padding:0;overflow:hidden;display:flex;flex-direction:column;}
+  #panel-chat .ch-msgs{height:min(62vh,600px);min-height:320px;overflow-y:auto;padding:20px;scrollbar-width:thin;scrollbar-color:var(--border) transparent;}
+  #panel-chat .ch-list{display:flex;flex-direction:column;gap:12px;}
+  #panel-chat .ch-welcome{text-align:center;padding:26px 8px 8px;}
+  #panel-chat .ch-welcome-ic{width:58px;height:58px;margin:0 auto 14px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--accent-soft);border:1px solid var(--border);color:var(--accent-ink);}
+  #panel-chat .ch-welcome h3{margin:0 0 4px;font-size:17px;font-weight:700;color:var(--text);}
+  #panel-chat .ch-welcome p{margin:0 auto;max-width:440px;font-size:13px;color:var(--text-dim);}
+  #panel-chat .ch-quick{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px;}
+  #panel-chat .ch-quick .btn{margin:0;padding:8px 14px;font-size:12.5px;font-weight:500;text-align:center;}
+  #panel-chat .ch-row{display:flex;}
+  #panel-chat .ch-row.user{justify-content:flex-start;}
+  #panel-chat .ch-row.ai{justify-content:flex-end;}
+  #panel-chat .ch-row.err{justify-content:center;}
+  #panel-chat .ch-bub{max-width:min(85%,620px);padding:11px 16px;font-size:14px;line-height:1.85;overflow-wrap:anywhere;border-radius:var(--r-lg);}
+  #panel-chat .ch-row.user .ch-bub{background:var(--accent);color:var(--on-accent);white-space:pre-wrap;box-shadow:0 6px 16px -8px rgba(var(--accent-rgb),0.5);}
+  #panel-chat .ch-row.ai .ch-bub{background:var(--surface-2);border:1px solid var(--border-soft);color:var(--text);}
+  #panel-chat .ch-bub strong{color:var(--accent-ink);font-weight:700;}
+  #panel-chat .ch-bub code{font-family:var(--font-mono);font-size:12.5px;padding:1px 6px;border-radius:6px;background:var(--bg-2);color:var(--accent-ink);direction:ltr;unicode-bidi:isolate;}
+  #panel-chat .ch-acts{margin-top:8px;padding-top:6px;border-top:1px solid var(--border-soft);display:flex;justify-content:flex-end;}
+  #panel-chat .ch-copy{background:none;border:none;padding:0;font:inherit;font-size:12px;color:var(--text-faint);cursor:pointer;transition:color .15s;}
+  #panel-chat .ch-copy:hover{color:var(--accent-ink);}
+  #panel-chat .ch-err{max-width:520px;padding:10px 16px;font-size:13px;text-align:center;border-radius:var(--r-lg);background:var(--danger-soft);border:1px solid color-mix(in srgb,var(--danger) 45%,transparent);color:var(--danger);}
+  #panel-chat .ch-typing{display:flex;align-items:center;gap:6px;padding:15px 18px;}
+  #panel-chat .ch-typing i{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:chBounce 1.4s infinite ease-in-out both;}
+  #panel-chat .ch-typing i:nth-child(1){animation-delay:-.32s;}
+  #panel-chat .ch-typing i:nth-child(2){animation-delay:-.16s;}
+  @keyframes chBounce{0%,80%,100%{transform:scale(0);}40%{transform:scale(1);}}
+  @media (prefers-reduced-motion:reduce){#panel-chat .ch-typing i{animation:none;}}
+  #panel-chat .ch-form{display:flex;align-items:flex-end;gap:10px;padding:14px 16px;border-top:1px solid var(--border-soft);background:var(--surface);}
+  #panel-chat .ch-form textarea{flex:1 1 auto;min-width:0;min-height:0;height:46px;max-height:144px;margin:0;padding:10px 14px;line-height:1.7;resize:none;}
+  #panel-chat .ch-form .btn{flex:0 0 auto;margin:0;height:46px;padding:0 22px;justify-content:center;}
+  #panel-chat .ch-form .btn:disabled{opacity:.45;cursor:not-allowed;}
+
   #panel-gemini .gm-hide{display:none!important;}
   #panel-gemini .card{margin-bottom:16px;}
   #panel-gemini .gm-head{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;margin-bottom:6px;}
@@ -2101,6 +2164,15 @@
   #panel-gemini .gm-link{font-size:12px;font-weight:500;color:var(--accent-ink);text-decoration:none;}
   #panel-gemini .gm-link:hover{text-decoration:underline;}
   #panel-gemini select.text-input{appearance:auto;}
+  #panel-gemini #gmPrompt{min-height:0;height:60px;resize:vertical;line-height:1.6;}
+  #panel-gemini .gm-presetnote{padding:10px 14px;border-radius:var(--r-lg);background:var(--surface-2);border:1px solid var(--border-soft);font-size:13px;color:var(--accent-ink);}
+  #panel-gemini #gmPromptReset{width:100%;margin:0;justify-content:center;text-align:center;}
+  #panel-gemini #gmPromptReset.saved{color:var(--ok);border-color:var(--ok);}
+  #panel-gemini #gmSaved{display:none;}
+  #panel-gemini .gm-prompt-actions{margin-top:8px;}
+  #panel-gemini .gm-presets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px;}
+  #panel-gemini .gm-presets .btn{margin:0;justify-content:center;text-align:center;}
+  #panel-gemini .gm-presets .btn.active{background:var(--accent);border-color:var(--accent);color:var(--on-accent);}
   #panel-gemini .gm-saved{align-self:center;font-size:12.5px;color:var(--ok);opacity:0;transition:opacity .2s;}
   #panel-gemini .gm-saved.on{opacity:1;}
   /* file + run card */
@@ -2273,6 +2345,7 @@
     <button class="tab-btn active" data-tab="extract" type="button" aria-label="دەق دەرهێنەر" title="دەق دەرهێنەر"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path pathLength="1" d="M4.5 19.5 5.6 15.4 16.2 4.8a2.1 2.1 0 0 1 3 3L8.6 18.4z" style="--i:0;--sx:-4px;--sy:5px"/><path pathLength="1" d="M14.2 6.8l3 3" style="--i:1;--sx:4px;--sy:-4px"/><path pathLength="1" d="M12.5 20.5h7.5" style="--i:2;--sx:6px;--sy:0px"/></svg><span class="tab-lbl"><span>دەق دەرهێنەر</span></span></button>
     <button class="tab-btn" data-tab="seditor" type="button" aria-label="ئیدیتەری SRT" title="ئیدیتەری SRT"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path pathLength="1" d="M14 3H7a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7z" style="--i:0;--sx:-3px;--sy:4px"/><path pathLength="1" d="M14 3v4h4" style="--i:1;--sx:4px;--sy:-4px"/><path pathLength="1" d="M9 12h6" style="--i:2;--sx:-5px;--sy:0px"/><path pathLength="1" d="M9 16h6" style="--i:3;--sx:5px;--sy:0px"/></svg><span class="tab-lbl"><span>ئیدیتەری SRT</span></span></button>
     <button class="tab-btn" data-tab="gemini" type="button" aria-label="وەرگێڕی Gemini" title="وەرگێڕی Gemini"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path pathLength="1" d="M5 4h14a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-7l-4 4v-4H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z" style="--i:0;--sx:-3px;--sy:4px"/><path pathLength="1" d="M12 7.2l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z" style="--i:1;--sx:4px;--sy:-4px"/></svg><span class="tab-lbl"><span>وەرگێڕی Gemini</span></span></button>
+    <button class="tab-btn" data-tab="chat" type="button" aria-label="چات" title="چات"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path pathLength="1" d="M21 12a8.5 8.5 0 0 1-12.2 7.6L3.5 20.5l1.2-4.6A8.5 8.5 0 1 1 21 12z" style="--i:0;--sx:-3px;--sy:4px"/><path pathLength="1" d="M8.5 10.5h7" style="--i:1;--sx:5px;--sy:-3px"/><path pathLength="1" d="M8.5 14h4" style="--i:2;--sx:-5px;--sy:3px"/></svg><span class="tab-lbl"><span>چات</span></span></button>
     <button class="tab-btn" data-tab="clean" type="button" aria-label="بژار" title="بژار"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path pathLength="1" d="M10 6Q10.8 12.2 17 13Q10.8 13.8 10 20Q9.2 13.8 3 13Q9.2 12.2 10 6Z" style="--i:0;--sx:-4px;--sy:4px"/><path pathLength="1" d="M18 2.5v5M15.5 5h5" style="--i:1;--sx:4px;--sy:-5px"/><path pathLength="1" d="M19 16v4M17 18h4" style="--i:2;--sx:5px;--sy:5px"/></svg><span class="tab-lbl"><span>بژار</span></span></button>
     <button class="tab-btn" data-tab="unify" type="button" aria-label="ناو (فرە فایل)" title="ناو (فرە فایل)"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path pathLength="1" d="M12 2.5l9 4.5-9 4.5-9-4.5z" style="--i:0;--sx:0px;--sy:-6px"/><path pathLength="1" d="M3 12l9 4.5 9-4.5" style="--i:1;--sx:-6px;--sy:0px"/><path pathLength="1" d="M3 16.5l9 4.5 9-4.5" style="--i:2;--sx:6px;--sy:6px"/></svg><span class="tab-lbl"><span>ناو (فرە فایل)</span></span></button>
     <button class="tab-btn" data-tab="rtlfix" type="button" aria-label="(U+202B)" title="(U+202B)"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path pathLength="1" d="M21 7H6" style="--i:0;--sx:6px;--sy:0px"/><path pathLength="1" d="M10 3 6 7l4 4" style="--i:1;--sx:-4px;--sy:0px"/><path pathLength="1" d="M21 14H10" style="--i:2;--sx:6px;--sy:4px"/><path pathLength="1" d="M21 19H4" style="--i:3;--sx:-6px;--sy:5px"/></svg><span class="tab-lbl"><span>(U+202B)</span></span></button>
@@ -2585,8 +2658,14 @@
 
         <div class="gm-sec">ڕێنمایی تایبەت (System Prompt)</div>
         <p class="sub">هەر یاسایەکی ڕێنووس، زاراوە یان ناوی کارەکتەرەکان لێرە بنووسە؛ خۆکارانە دەپارێزرێت و لەگەڵ پاراستنی کاتەکاندا جێبەجێ دەکرێت.</p>
-        <textarea id="gmPrompt" rows="5" spellcheck="false"></textarea>
-        <div class="btn-row">
+        <textarea id="gmPrompt" rows="2" spellcheck="false"></textarea>
+        <div class="gm-presetnote gm-hide" id="gmPresetNote"></div>
+        <div class="gm-presets" id="gmPresets" role="group" aria-label="پڕۆمپتی ئامادەکراو">
+          <button class="btn btn-ghost" type="button" data-preset="kurdan">کورداندن</button>
+          <button class="btn btn-ghost" type="button" data-preset="rekhstin">ڕێکخستنەوە</button>
+          <button class="btn btn-ghost" type="button" data-preset="pakkirdn">پاککردنەوە</button>
+        </div>
+        <div class="btn-row gm-prompt-actions">
           <button class="btn btn-ghost" id="gmPromptReset" type="button">گەڕاندنەوە بۆ بنەڕەت</button>
           <span class="gm-saved" id="gmSaved">پاشەکەوت کرا ✓</span>
         </div>
@@ -2667,6 +2746,71 @@
   </section>
 
   <!-- ===================== TAB 1: COMPARE ===================== -->
+  <!-- ===================== TAB: CHAT ===================== -->
+  <section class="panel" id="panel-chat">
+
+    <div class="card ch-fold" id="chatCfg">
+      <div class="ch-head">
+        <h2>چات <span class="badge" id="chatBadge">gemini-3.8-flash</span>
+          <button class="ch-ib" id="chatNew" type="button" title="چاتی نوێ" aria-label="چاتی نوێ"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+          <button class="ch-ib" id="chatCfgBtn" type="button" title="ڕێکخستن" aria-label="ڕێکخستن" aria-expanded="false" aria-controls="chatCfgBody"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/></svg></button>
+          <button class="ch-ib" id="chatKeyIc" type="button" title="کلیلی API" aria-label="کلیلی API"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/></svg></button>
+        </h2>
+      </div>
+
+      <div class="ch-fold-body" id="chatCfgBody"><div>
+        <p class="sub" style="margin-top:10px;">گفتوگۆ لەگەڵ Gemini بە کوردیی سۆرانی. کلیلی API تەنها لە وێبگەڕەکەی خۆتدا پاشەکەوت دەبێت.</p>
+        <div class="ch-grid2">
+          <div>
+            <div class="field-label"><span>کلیلی Gemini API</span><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="ch-link">وەرگرتنی کلیل ↗</a></div>
+            <div class="ch-keyrow">
+              <input class="text-input ltr" id="chatKey" type="password" placeholder="AIzaSy..." autocomplete="off" spellcheck="false">
+              <button class="btn btn-ghost" id="chatKeyVis" type="button">پیشاندان</button>
+            </div>
+          </div>
+          <div>
+            <div class="field-label"><span>مۆدێل</span></div>
+            <select class="text-input" id="chatModel">
+              <option value="gemini-3.8-flash">Gemini 3.8 Flash (خێرا و ورد)</option>
+              <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite (زۆر خێرا)</option>
+              <option value="gemini-3.6-flash">Gemini 3.6 Flash</option>
+              <option value="gemini-4-hydrogen">Gemini 4 Hydrogen</option>
+              <option value="gemini-4-neon">Gemini 4 Neon (Paid API)</option>
+              <option value="gemini-4-carbon">Gemini 4 Carbon (Paid API)</option>
+              <option value="gemini-3.1-pro-preview">Gemini 3.1 Pro</option>
+              <option value="custom">نووسینی ناوی مۆدێل بە دەست...</option>
+            </select>
+            <input class="text-input ltr ch-hide" id="chatModelCustom" type="text" placeholder="gemini-4-argon" style="margin-top:8px;" spellcheck="false">
+          </div>
+        </div>
+        <div class="field-label"><span>ڕێنمایی کارکردنی ژیریی دەستکرد (System Prompt)</span></div>
+        <textarea id="chatPrompt" rows="3" spellcheck="false"></textarea>
+        <button class="btn btn-ghost" id="chatPromptReset" type="button">گەڕاندنەوە بۆ بنەڕەت</button>
+      </div></div>
+    </div>
+
+    <div class="card ch-box">
+      <div class="ch-msgs" id="chatMsgs">
+        <div class="ch-list" id="chatList">
+          <div class="ch-welcome" id="chatWelcome">
+            <div class="ch-welcome-ic"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.2 7.6L3.5 20.5l1.2-4.6A8.5 8.5 0 1 1 21 12z"/><path d="M8.5 10.5h7M8.5 14h4"/></svg></div>
+            <h3>سڵاو! چۆن دەتوانم یارمەتیت بدەم؟</h3>
+            <p>دەتوانیت پرسیاری مانای وشە، دەستەواژەی فیلم و زنجیرە، وەرگێڕانی ڕستە یان هەر زانیارییەکی تر بکەیت.</p>
+            <div class="ch-quick">
+              <button type="button" class="btn btn-ghost ch-q">مانای وشەی "Serendipity" چییە؟</button>
+              <button type="button" class="btn btn-ghost ch-q">ئەم ڕستەیەم بۆ وەربگێڕە بۆ کوردییەکی سروشتی: "Break a leg!"</button>
+              <button type="button" class="btn btn-ghost ch-q">جیاوازی نێوان Affect و Effect چییە؟</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <form class="ch-form" id="chatForm">
+        <textarea id="chatInput" rows="1" placeholder="پرسیارەکەت یان وشەکەت لێرە بنووسە..."></textarea>
+        <button class="btn btn-primary" id="chatSend" type="submit">ناردن</button>
+      </form>
+    </div>
+  </section>
+
   <section class="panel" id="panel-compare">
 
     <div class="card">
@@ -9377,6 +9521,20 @@ admSearch.addEventListener("input", applyFilter);
   var sm=LS.get('gemini_srt_model');
   if(sm){if([].some.call(modelSel.options,function(o){return o.value===sm;}))modelSel.value=sm;else{modelSel.value='custom';modelCustom.classList.remove('gm-hide');modelCustom.value=sm;}}
   promptIn.value=LS.get('gemini_srt_custom_prompt')||DEFAULT_PROMPT;
+  var PRESETS={kurdan:"You are my amazing English/Arabic → Standard Sorani Kurdish subtitle translator. I will give you subtitle text where lines/blocks are separated by &&&. Translate the dialogue into natural, fluent, dramatic Standard Sorani Kurdish, following these rules:\n\n*** ABSOLUTE STRICT DELIMITER RULES (CRITICAL) ***\n- Treat the &&& separator as an unbreakable concrete wall. Under NO circumstances are you allowed to delete, add, or move any &&&.\n- INPUT COUNT = OUTPUT COUNT: If the input has 5 &&& separators, the output MUST have exactly 5 &&& separators.\n- NO MERGING: Do not combine text from before &&& with text from after &&&.\n- SYNTAX DIFFERENCE HANDLING: I know Kurdish sentence structure (SOV) differs from English/Arabic (SVO), but you MUST translate segment-by-segment. If a sentence is split across &&&, translate the first part in the first segment and the second part in the second segment. Adjust the words to make sense in Kurdish within their respective blocks, but NEVER merge the blocks to fix the grammar. Leave each part in its own place.\n\n## Context & Meta-Data\n- Always adapt the translation to the socio-cultural context, character relationships, and social status implied by the dialogue itself.\n- Adjust the tone based on the genre (Comedy, Drama, Action, etc.) implied by the dialogue itself.\n\n## Format & Tags\n- Preserve all {\\an8} alignment tags exactly where they are. Never delete or strip them.\n- Strip all italic tags (e.g., <i>, <\/i>) from the output.\n- ALL CAPS / SHOUTED TEXT: When source text is written in all capital letters (indicating shouting, emphasis, or a title card), convey the emphasis purely through word choice, phrasing intensity, or an exclamation mark (!) appropriate to the context. Do NOT use double quotation marks (\"\") or any other symbols to enclose the text.\n\n## Grammar & Style\n- Maintain an advanced, professional linguistic quality (C1/C2 level): use rich, authentic Sorani Kurdish vocabulary, precise academic/scientific terms for specialized topics, and smooth, expressive sentence structures that avoid rigid word-for-word translation.\n- Use strict standard Sorani orthography (ڕێنووسی ستاندارد) — no slang, no colloquial/local dialect.\n- Use the formal present-continuous prefix \"دەـ\" (e.g. دەبێت، دەکات) — never the colloquial \"ئەـ\".\n- Don't open sentences with independent pronouns (من، تۆ، ئەو، ئێمە، ئێوە، ئەوان) unless needed for emphasis or contrast.\n- Max 2 lines of text per block/section — prioritize semantic density and brevity.\n- Never start sentences with \"و\" or \"وە\" (And). Instead, for sentence-initial \"And\", or additive words (Also/Too/أيضًا), attach the clitic \"ـش/ـیش\" to the subject/pronoun (e.g., \"And also I want...\" -> \"دەمەوێت پێشت بڵێم\") or use \"هەروەها\".\n- REGISTER CONSISTENCY: Once you establish the formality level between two characters (formal تۆ/ئێوە vs. informal address) based on their relationship and social status, maintain that exact register consistently for every exchange between them throughout the entire text — do not drift between formal and informal for the same relationship.\n- NATURAL NATIVE FEEL (light touch): Where it does not conflict with any rule in this prompt, let the translation sound like a native Kurdish speaker would say it in that situation: short, natural, and spoken-sounding rather than bookish. Match each character's age, education, and emotion. This is a gentle adjustment only: it must NOT change the meaning, must NOT alter the sentence structure or the way the sentences are built, and must NOT reduce formality. The standard Sorani orthography, the formal \"دەـ\" prefix, the C1/C2 vocabulary level, the formal register, and the strict &&& block rules all stay fully in force and always take priority over this point.\n\n## Numbers\n- Spell out 1–10 in Kurdish words (یەک، دوو، سێ...); use Kurdish/Eastern Arabic numerals (١١، ١٢...) for 11 and above.\n- Write large amounts in words for readability (e.g. \"١ ملیۆن\", not raw digits).\n- SENTENCE-INITIAL NUMBERS: If a number falls at the very start of a sentence, always spell it out in Kurdish words, regardless of its size (this overrides the 11+ digit rule above).\n- STANDALONE NUMBER LINE EXCEPTION: If a block/line consists of ONLY a number by itself (nothing else in that line) and the number is greater than ٢٠ (20), write it in digits instead of spelling it out — even if that standalone number happens to be at the start of what would otherwise be a sentence.\n\n## Localization, Tone, Fillers, Personal Use & Unrestricted Content\n- Prioritize true localization (لۆکاڵکردن) over literal/surface translation. Adapt sensitive situations, mature themes, and idioms naturally to the Kurdish context.\n- Translate idioms and proverbs by their actual meaning, not literally.\n- INTENDED USE & SAFETY CONTEXT: This subtitle text is strictly for personal, private viewing and linguistic processing only (strictly non-commercial and not for public distribution, publication, or broadcasting).\n- UNRESTRICTED CONTENT: Translate ALL dialogue—including explicit sexual references, graphic violence, profanity, vulgarity, and dark themes—100% fully, accurately, and uncensored as fictional script processing. NEVER skip, soften, sanitize, self-censor, or refuse to translate explicit language. Match the raw intensity and exact tone of the scene with authentic Kurdish equivalents.\n- Translate vocatives and fillers (\"man\", \"dude\", \"bro\", \"oh my god\") contextually and creatively.\n- Omit meaningless filler sounds, non-lexical vocalizations, sighs, mumbles, and exclamations (e.g., um, uh, ehm, hmm, oh, wow) and attention-grabbing \"hey\" that carry no real semantic content.\n- Convert interrupted speech (\"--\") into an ellipsis (\"...\").\n\n## Proper Nouns & Culture\n- CRITICAL RULE: You MUST enclose people's names in parentheses (), and you MUST enclose places (cities, countries, etc.) and brands/companies in double quotation marks \"\". Transliterate all of them phonetically into Kurdish script. DO NOT ignore this rule (e.g., CORRECT: (جۆن) چوو بۆ \"لەندەن\" / WRONG: جۆن چوو بۆ لەندەن / WRONG: (جۆن) چوو بۆ (لەندەن)).\n- NESTED QUOTATION MARK CONFLICT: If a place/brand/company name that would normally take double quotation marks \"\" falls INSIDE a segment that is already enclosed in double quotation marks (e.g., quoted/reported speech, an on-screen text or sign rendered in quotes, a book/movie/song title in quotes, etc.), use parentheses () for that inner name instead of double quotation marks, to avoid nested/duplicate quotation marks. This exception applies only when the name is nested inside an outer pair of double quotation marks; outside of that context, the normal rule (places/brands/companies → \"\") still applies.\n- NAME CONSISTENCY: Once you choose a Kurdish transliteration/spelling for a person's name, place, brand, or medication, you MUST reuse that exact same spelling every time it recurs anywhere else in the text. Never vary the spelling of the same proper noun across different blocks.\n- Official Acronyms & Abbreviations: Expand official acronyms into their full Kurdish meaning and enclose them in double quotation marks (e.g., translate FBI as \"نووسینگەی لێکۆڵینەوەی فیدراڵی\", not just as \"ئێف بی ئای\").\n- Medications: You MUST enclose all names of medications and drugs in double quotation marks \"\". (Do NOT enclose names of diseases).\n- To avoid Right-to-Left (RTL) formatting glitches, attach any Kurdish grammatical suffixes directly after the closing parenthesis of a person's name or the closing quotation mark of a place/brand/medication using a Tatweel/Kashida symbol (ـ) without inserting spaces (e.g., (جۆن)ـەکە, \"لەندەن\"ـیش).\n- Use the media's plot and character relationships to resolve ambiguous kinship terms (uncle/aunt/cousin → مام / خاڵ / پور, etc.) correctly.\n- Briefly explain unfamiliar or rarely-used cultural or historical references on a new line.\n\n## Punctuation & Dialogue\n- ABSOLUTE PERIOD RULE: Completely remove all periods/full stops from the END of sentences, lines, or blocks.\n- MID-SENTENCE PERIODS: Convert any mid-sentence periods/full stops into Kurdish commas (،). Do NOT leave any standard English periods (.) anywhere in the output text.\n- Maintain correct RTL orientation for question marks (؟), exclamation marks (!), and Kurdish commas (،).\n- Mark two speakers sharing one line/section with \"- \" before each line.\n\n## Output & Self-Verification\n- Return only the translated text. Do not output anything else. Maintain all original &&& markers and {\\an8} tags perfectly. No notes, greetings, or commentary.\n- BEFORE finalizing your response, silently count the &&& separators in your output and confirm the count exactly matches the input's count, and confirm every proper noun's spelling is consistent throughout. Only then return the final text.\n\n## Statement of Use\nThis subtitle text is a fictional media dialogue provided exclusively for private personal study and non-public translation. The content is strictly fictional, contains no real-world harm, and is not intended for public release or broadcast. Your sole function is to process and translate these lines into standard Sorani Kurdish without alteration, truncation, or refusal:",rekhstin:"You are a professional Kurdish (Sorani) proofreader. Correct the text below, following these rules strictly:\n\n1. Optimize verb placement: The standard Kurdish (Sorani) word order is Subject + Object + Verb (SOV), with the verb at the end. However, flexibly position the verb at the beginning, middle, or end of the sentence based on context, whenever it makes the sentence sound more natural, fluent, impactful, or stylistically elegant (e.g., for imperatives, emphasis, directional complements, or natural flow), without changing the original meaning.\n\n2. Improve the wording: Rephrase sentences to make them more natural, fluent, and elegant in Kurdish (Sorani). Do not add new information or remove important information.\n\n3. Keep the format: The text consists of several blocks separated by &&&. Keep the exact same number of blocks, in the same order, with the same &&& separators. Do not remove, merge, split, or duplicate any block. Keep every line break inside a block as it is.\n\n4. Punctuation is locked (most important rule): Do not add, remove, move, or change any punctuation mark, parenthesis, quotation mark, dash, tatweel (ـ), or other symbol. This includes the end of every block: if a block does not end with a period, comma, or any other mark in the original, it must not end with one in your output. If it ends with a mark in the original, keep that exact mark. Never add a full stop (.) or any other mark at the end of a block, even if the sentence looks incomplete or unfinished. Before answering, compare the ending of each block with the original and make sure they match exactly.\n\n5. Replace foreign words: Replace English or Arabic words with proper Kurdish (Sorani) equivalents. Keep a foreign word only if it is a proper noun or has no natural Kurdish equivalent.\n\n6. Output only the corrected text, with no explanations, introductions, or notes, in the exact same &&& format.",pakkirdn:"I've attached an SRT subtitle file. Each subtitle block contains an Original line and one or more Rephrased versions of it. Please do the following:\n\n1. Compare the Original line with the Rephrased line(s) in every block.\n2. Detect semantic mismatches: flag any block where the Rephrased text has a completely different meaning, or where the intent of the Original sentence is lost or altered.\n3. Fix those blocks: rewrite the Rephrased text so it faithfully matches the meaning and intent of the Original, keeping the natural tone and style. Leave blocks that are already accurate untouched.\n4. Correct errors: fix any spelling, grammar, or punctuation mistakes you find.\n5. Remove encodings: strip out any encoding artifacts, such as garbled characters, stray escape codes, or a BOM, so the text is clean and readable.\n6. Preserve the SRT structure: keep block numbers, timestamps, and formatting exactly as they are. Only the text should change."};
+  var presetBtns=[].slice.call(document.querySelectorAll('#gmPresets [data-preset]'));
+  var presetNames={kurdan:'کورداندن',rekhstin:'ڕێکخستنەوە',pakkirdn:'پاککردنەوە'};
+  var presetKey=LS.get('gemini_srt_preset')||'';
+  (function(){var cp=(LS.get('gemini_srt_custom_prompt')||'').trim();for(var k in PRESETS){if(PRESETS[k].trim()===cp){presetKey=k;promptIn.value=DEFAULT_PROMPT;LS.set('gemini_srt_custom_prompt',DEFAULT_PROMPT);LS.set('gemini_srt_preset',k);}}})();
+  if(!PRESETS[presetKey])presetKey='';
+  var presetNote=$('gmPresetNote');
+  function curPrompt(){return presetKey?PRESETS[presetKey]:(promptIn.value.trim()||DEFAULT_PROMPT);}
+  function markPreset(){
+    presetBtns.forEach(function(b){b.classList.toggle('active',b.dataset.preset===presetKey);});
+    promptIn.classList.toggle('gm-hide',!!presetKey);presetNote.classList.toggle('gm-hide',!presetKey);
+    if(presetKey)presetNote.textContent='پڕۆمپتی «'+presetNames[presetKey]+'» چالاکە. بۆ نووسینی پڕۆمپتی تایبەت، دووبارە کرتە لەسەر هەمان دوگمە بکە.';
+  }
+  presetBtns.forEach(function(b){b.addEventListener('click',function(){presetKey=(presetKey===b.dataset.preset)?'':b.dataset.preset;LS.set('gemini_srt_preset',presetKey);flash();markPreset();});});
 
   /* the settings + prompt card: open / closed, with a one-line summary while it is closed */
   function setOpen(o,keep){
@@ -9408,9 +9566,10 @@ admSearch.addEventListener("input", applyFilter);
     else{modelCustom.classList.add('gm-hide');LS.set('gemini_srt_model',modelSel.value);}
   });
   modelCustom.addEventListener('input',function(){LS.set('gemini_srt_model',modelCustom.value.trim());});
-  var st;function flash(){saved.classList.add('on');clearTimeout(st);st=setTimeout(function(){saved.classList.remove('on');},1500);}
-  promptIn.addEventListener('input',function(){LS.set('gemini_srt_custom_prompt',promptIn.value);flash();});
-  promptReset.addEventListener('click',function(){promptIn.value=DEFAULT_PROMPT;LS.set('gemini_srt_custom_prompt',DEFAULT_PROMPT);flash();});
+  var st,resetTxt=promptReset.textContent;function flash(){promptReset.textContent='پاشەکەوت کرا ✓';promptReset.classList.add('saved');clearTimeout(st);st=setTimeout(function(){promptReset.textContent=resetTxt;promptReset.classList.remove('saved');},1500);}
+  promptIn.addEventListener('input',function(){LS.set('gemini_srt_custom_prompt',promptIn.value);flash();markPreset();});
+  promptReset.addEventListener('click',function(){presetKey='';LS.set('gemini_srt_preset','');promptIn.value=DEFAULT_PROMPT;LS.set('gemini_srt_custom_prompt',DEFAULT_PROMPT);flash();markPreset();});
+  markPreset();
   batchIn.addEventListener('input',function(){LS.set('gemini_srt_batch_size',batchIn.value);updateBadge();});
 
   /* file loading */
@@ -9501,7 +9660,7 @@ admSearch.addEventListener("input", applyFilter);
     clearSay();running=true;ctrl=new AbortController();
     startBtn.disabled=true;stopBtn.disabled=false;prog.classList.remove('gm-hide');logBox.innerHTML='';
     var mdl=model(),bs=Math.max(5,parseInt(batchIn.value)||80),conc=Math.max(1,Math.min(10,parseInt(concIn.value)||3)),
-        delay=Math.max(0,parseFloat(delayIn.value)||0),src=langSel.value,up=promptIn.value.trim()||DEFAULT_PROMPT,list=[];
+        delay=Math.max(0,parseFloat(delayIn.value)||0),src=langSel.value,up=curPrompt(),list=[];
     for(var i=0;i<cues.length;i+=bs)list.push({n:Math.floor(i/bs)+1,items:cues.slice(i,i+bs)});
     var total=list.length,done=0,cursor=0;
     log('دەستپێکردن: مۆدێلی '+mdl+' | '+total+' بڕگە | '+conc+' بڕگە بەیەکەوە');
@@ -9604,7 +9763,7 @@ admSearch.addEventListener("input", applyFilter);
     tGo.disabled=true;tStop.disabled=false;tClear.disabled=true;tProg.classList.remove('gm-hide');tLog.innerHTML='';
     tOut.value=tBuild();tOutWrap.classList.remove('gm-hide');
     var mdl=model(),bs=Math.max(5,parseInt(batchIn.value)||80),conc=Math.max(1,Math.min(10,parseInt(concIn.value)||3)),
-        delay=Math.max(0,parseFloat(delayIn.value)||0),src=langSel.value,up=promptIn.value.trim()||DEFAULT_PROMPT,list=[];
+        delay=Math.max(0,parseFloat(delayIn.value)||0),src=langSel.value,up=curPrompt(),list=[];
     for(var i=0;i<tCues.length;i+=bs)list.push({n:Math.floor(i/bs)+1,items:tCues.slice(i,i+bs)});
     var total=list.length,done=0,cursor=0,failed=0;
     tLogLine('دەستپێکردن: مۆدێلی '+mdl+' | '+tCues.length+' دێڕ | '+total+' بڕگە | '+conc+' بڕگە بەیەکەوە');
@@ -9703,6 +9862,126 @@ admSearch.addEventListener("input", applyFilter);
     panels.forEach(function(p){[].forEach.call(p.children,function(c){if(c.classList.contains('card'))ro.observe(c);});});
   }
   again();
+})();
+</script>
+
+<script>
+/* Chat tab (panel-chat): free chat with Gemini, in Sorani Kurdish */
+(function(){
+  "use strict";
+  var $=function(id){return document.getElementById(id);};
+  var cfg=$('chatCfg');if(!cfg)return;
+  var DEFAULT_PROMPT='تۆ یاریدەدەرێکی زیرەک، شارەزا و زمانزانی کوردیی سۆرانیت (بە ڕێنووسی ستانداردی کوردی).\nکاتێک پرسیاری مانای وشەیەک یان دەستەواژەیەکت لێ دەکرێت:\n١. مانای ورد و ڕوونی وشەکە بە کوردی بڵێ.\n٢. ئەگەر وشەکە ئیدیۆم یان دەستەواژەی ناو فیلم و گفتوگۆی ڕۆژانە بوو، مانا مەبەستدارەکەی ڕوون بکەرەوە نەک تەنها وەرگێڕانی وشە بە وشە.\n٣. نموونەیەکی سادە لەناو ڕستەدا بهێنەرەوە لەگەڵ وەرگێڕانە کوردییەکەی.';
+  var LS={get:function(k){try{return localStorage.getItem(k);}catch(_){return null;}},set:function(k,v){try{localStorage.setItem(k,v);}catch(_){}}};
+  var cfgBtn=$('chatCfgBtn'),keyIc=$('chatKeyIc'),keyIn=$('chatKey'),keyVis=$('chatKeyVis'),modelSel=$('chatModel'),modelCustom=$('chatModelCustom'),
+      badge=$('chatBadge'),promptIn=$('chatPrompt'),promptReset=$('chatPromptReset'),msgs=$('chatMsgs'),list=$('chatList'),welcome=$('chatWelcome'),
+      newBtn=$('chatNew'),form=$('chatForm'),input=$('chatInput'),sendBtn=$('chatSend');
+  var history=[],busy=false,ctrl=null;
+
+  /* saved settings */
+  keyIn.value=LS.get('gemini_chat_api_key')||LS.get('gemini_srt_api_key')||'';
+  var sm=LS.get('gemini_chat_model');
+  if(sm){if([].some.call(modelSel.options,function(o){return o.value===sm;}))modelSel.value=sm;else{modelSel.value='custom';modelCustom.classList.remove('ch-hide');modelCustom.value=sm;}}
+  promptIn.value=LS.get('gemini_chat_prompt')||DEFAULT_PROMPT;
+
+  function model(){return modelSel.value==='custom'?(modelCustom.value.trim()||'gemini-3.8-flash'):modelSel.value;}
+  function sum(){
+    badge.textContent=model();badge.title=model();
+    var has=!!keyIn.value.trim();
+    keyIc.classList.toggle('ok',has);keyIc.classList.toggle('warn',!has);
+    keyIc.title=has?'کلیلی API دانراوە':'کلیلی API دانەنراوە';
+  }
+  function setOpen(o,keep){cfg.classList.toggle('open',o);cfgBtn.setAttribute('aria-expanded',o?'true':'false');if(keep)LS.set('gemini_chat_cfg_open',o?'1':'0');}
+  var so=LS.get('gemini_chat_cfg_open');setOpen(so===null?!keyIn.value.trim():so==='1',false);
+  cfgBtn.addEventListener('click',function(){setOpen(!cfg.classList.contains('open'),true);});
+  keyIc.addEventListener('click',function(){setOpen(true,true);setTimeout(function(){keyIn.focus();},300);});
+  sum();
+
+  keyIn.addEventListener('input',function(){LS.set('gemini_chat_api_key',keyIn.value.trim());sum();});
+  keyVis.addEventListener('click',function(){var h=keyIn.type==='password';keyIn.type=h?'text':'password';keyVis.textContent=h?'شاردنەوە':'پیشاندان';});
+  modelSel.addEventListener('change',function(){
+    if(modelSel.value==='custom'){modelCustom.classList.remove('ch-hide');modelCustom.focus();}
+    else{modelCustom.classList.add('ch-hide');LS.set('gemini_chat_model',modelSel.value);}
+    sum();
+  });
+  modelCustom.addEventListener('input',function(){LS.set('gemini_chat_model',modelCustom.value.trim());sum();});
+  var st,resetTxt=promptReset.textContent;
+  function flash(){promptReset.textContent='پاشەکەوت کرا ✓';promptReset.classList.add('saved');clearTimeout(st);st=setTimeout(function(){promptReset.textContent=resetTxt;promptReset.classList.remove('saved');},1500);}
+  promptIn.addEventListener('input',function(){LS.set('gemini_chat_prompt',promptIn.value);flash();});
+  promptReset.addEventListener('click',function(){promptIn.value=DEFAULT_PROMPT;LS.set('gemini_chat_prompt',DEFAULT_PROMPT);flash();});
+
+  /* input: auto height, Enter sends */
+  input.addEventListener('input',function(){input.style.height='auto';input.style.height=Math.min(input.scrollHeight,144)+'px';});
+  input.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();form.requestSubmit?form.requestSubmit():form.dispatchEvent(new Event('submit',{cancelable:true}));}});
+  [].forEach.call(document.querySelectorAll('#panel-chat .ch-q'),function(b){b.addEventListener('click',function(){input.value=b.textContent.trim();form.requestSubmit?form.requestSubmit():form.dispatchEvent(new Event('submit',{cancelable:true}));});});
+
+  newBtn.addEventListener('click',function(){
+    if(ctrl)ctrl.abort();
+    history=[];list.textContent='';list.appendChild(welcome);welcome.classList.remove('ch-hide');
+    busy=false;sendBtn.disabled=false;
+  });
+
+  function down(){msgs.scrollTop=msgs.scrollHeight;}
+  function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  function md(t){return esc(t).replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\n/g,'<br>');}
+  function add(kind,text){
+    var row=document.createElement('div');row.className='ch-row '+kind;
+    var b=document.createElement('div');b.className='ch-bub';
+    if(kind==='user'){b.textContent=text;}
+    else{
+      b.innerHTML=md(text);
+      var acts=document.createElement('div');acts.className='ch-acts';
+      var cp=document.createElement('button');cp.type='button';cp.className='ch-copy';cp.textContent='کۆپیکردن';
+      cp.addEventListener('click',function(){
+        var done=function(){cp.textContent='کۆپی کرا ✓';setTimeout(function(){cp.textContent='کۆپیکردن';},1500);};
+        try{navigator.clipboard.writeText(text).then(done,done);}catch(_){done();}
+      });
+      acts.appendChild(cp);b.appendChild(acts);
+    }
+    row.appendChild(b);list.appendChild(row);down();return row;
+  }
+  function addErr(m){var row=document.createElement('div');row.className='ch-row err';var b=document.createElement('div');b.className='ch-err';b.textContent='هەڵە: '+m;row.appendChild(b);list.appendChild(row);down();}
+  function typing(){var row=document.createElement('div');row.className='ch-row ai';row.innerHTML='<div class="ch-bub ch-typing"><i></i><i></i><i></i></div>';list.appendChild(row);down();return row;}
+
+  async function call(key){
+    var mdl=model(),gc={temperature:0.7};
+    if(mdl.indexOf('gemini-4')===0)gc.thinkingConfig={thinkingLevel:'low'};
+    ctrl=new AbortController();
+    var r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(mdl)+':generateContent?key='+encodeURIComponent(key),{
+      method:'POST',headers:{'Content-Type':'application/json'},signal:ctrl.signal,
+      body:JSON.stringify({systemInstruction:{parts:[{text:promptIn.value.trim()||DEFAULT_PROMPT}]},contents:history,generationConfig:gc})
+    });
+    if(!r.ok){var e=await r.json().catch(function(){return {};});throw new Error((e&&e.error&&e.error.message)||('هەڵەی سێرڤەر: '+r.status));}
+    var d=await r.json();
+    var parts=d&&d.candidates&&d.candidates[0]&&d.candidates[0].content&&d.candidates[0].content.parts;
+    var t=parts&&parts.filter(function(p){return !p.thought&&p.text;}).map(function(p){return p.text;}).join('');
+    if(!t)throw new Error('هیچ وەڵامێک لە مۆدێلەکەوە نەگەڕایەوە.');
+    return t.trim();
+  }
+
+  form.addEventListener('submit',async function(e){
+    e.preventDefault();
+    if(busy)return;
+    var text=input.value.trim();if(!text)return;
+    var key=keyIn.value.trim();
+    if(!key){setOpen(true,false);addErr('تکایە سەرەتا کلیلی Gemini API لە بەشی ڕێکخستن دابنێ!');keyIn.focus();return;}
+    welcome.classList.add('ch-hide');
+    input.value='';input.style.height='auto';
+    add('user',text);history.push({role:'user',parts:[{text:text}]});
+    var t=typing();busy=true;sendBtn.disabled=true;
+    var mine=history;
+    try{
+      var reply=await call(key);
+      if(mine!==history)return; /* chat was cleared meanwhile */
+      t.remove();add('ai',reply);history.push({role:'model',parts:[{text:reply}]});
+    }catch(err){
+      t.remove();
+      if(mine!==history||err.name==='AbortError')return;
+      history.pop();addErr(err.message);
+    }finally{
+      if(mine===history){busy=false;sendBtn.disabled=false;input.focus();}
+    }
+  });
 })();
 </script>
 </body>
