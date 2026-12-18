@@ -3009,40 +3009,75 @@
 
     <div class="card">
       <h2><span class="step-badge">1</span>زانیاری فیلم و دراما</h2>
-      <p class="sub">ناوی فیلم یان دراما بنووسە، زانیاری بە کوردی دێت.</p>
+      <p class="sub">ناوی فیلم یان دراماکە بنووسە و یەکێک لە ئەنجامەکان هەڵبژێرە — زانیارییەکان خۆکارانە بە کوردی پوخت دەکرێن.</p>
 
+      <style>
+        #mfSearchWrap{max-width:420px;margin-top:6px;}
+        #mfSearchHead{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:var(--text-faint);margin-top:6px;}
+        #mfSearchClear{border:1px solid var(--border-soft);background:var(--surface-2);color:var(--text-dim);border-radius:999px;width:24px;height:24px;line-height:1;font-size:14px;cursor:pointer;padding:0;flex:0 0 auto;}
+        #mfSearchClear:hover{color:var(--danger);border-color:var(--danger);}
+        #mfSearchResults{max-height:190px;overflow-y:auto;margin-top:4px;}
+        .mf-sr{display:flex;align-items:center;gap:8px;padding:5px 10px;margin-top:4px;background:var(--surface-2);border:1px solid var(--border-soft);border-radius:var(--r-sm);cursor:pointer;text-align:start;width:100%;font:inherit;color:var(--text);}
+        .mf-sr:hover,.mf-sr:focus{border-color:var(--accent);outline:none;}
+        .mf-sr .mf-t{flex:1 1 auto;min-width:0;font-size:12.5px;font-weight:600;direction:ltr;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+        .mf-sr .mf-m{flex:0 0 auto;font-size:11px;color:var(--text-faint);}
+        .mf-sr .mf-id{flex:0 0 auto;font-family:var(--font-mono);font-size:11px;direction:ltr;color:var(--accent-ink);}
+      </style>
       <div class="field-gap">
-        <label class="label-sm">TMDB API Key (کلیلی خۆت)</label>
-        <input type="text" id="mfApiKey" class="text-input ltr" placeholder="کلیلەکەت لێرە بنووسە — لە themoviedb.org/settings/api وەریبگرە">
-        <div class="hint" id="mfApiKeyStatus" style="margin-top:4px;color:var(--ok);"></div>
-      </div>
-
-      <div class="field-gap">
-        <label class="label-sm">Gemini API Key (بۆ وەرگێڕان)</label>
-        <input type="text" id="geminiApiKey" class="text-input ltr" placeholder="کلیلەکەت لێرە بنووسە — لە aistudio.google.com وەریبگرە">
-        <div class="hint" id="geminiApiKeyStatus" style="margin-top:4px;color:var(--ok);"></div>
-      </div>
-
-      <div class="field-gap">
-        <label class="label-sm">ناوی فیلم/دراما (بە ئینگلیزی)</label>
-        <input type="text" id="mfTitle" class="text-input ltr" placeholder="بۆ نموونە: Interstellar">
-      </div>
-
-      <div class="field-gap">
-        <label class="label-sm">ساڵ (هەڵبژاردەیی)</label>
-        <input type="text" id="mfYear" class="text-input ltr" placeholder="بۆ نموونە: 2014">
-      </div>
-
-      <div class="field-gap">
-        <label class="label-sm">ناوی کوردی (ئەگەر دەتەوێت دەستی بنووسە)</label>
-        <input type="text" id="mfKuName" class="text-input" placeholder="بۆ نموونە: نێوان ئەستێرەکان">
-      </div>
-
-      <div class="btn-row">
-        <button class="btn btn-primary" id="btnMovieGo" style="width:100%;justify-content:center;">داواکردنی زانیاری</button>
+        <label class="label-sm">گەڕان بە ناوی فیلم/دراما</label>
+        <div style="display:flex;gap:8px;">
+          <input type="text" id="mfSearch" class="text-input ltr" style="flex:1 1 auto;min-width:0;" placeholder="بۆ نموونە: Victorian Psycho">
+          <button class="btn btn-primary" id="btnMfSearch" type="button" style="flex:0 0 auto;margin:0;">گەڕان</button>
+        </div>
+        <div id="mfSearchWrap">
+          <div id="mfSearchHead">
+            <span class="hint" id="mfSearchStatus" style="margin:0;"></span>
+            <button type="button" id="mfSearchClear" title="لابردن" aria-label="لابردنی ئەنجامەکان" style="display:none;">×</button>
+          </div>
+          <div id="mfSearchResults"></div>
+        </div>
       </div>
 
       <div class="status" id="statusMovie"></div>
+
+      <button type="button" id="mfCfgToggle" aria-expanded="false" aria-controls="mfCfgBody"
+        style="display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:6px 12px;font:inherit;font-size:12.5px;color:var(--text-dim);background:var(--surface-2);border:1px solid var(--border-soft);border-radius:999px;cursor:pointer;">
+        <span>⚙ ڕێکخستنەکان (API)</span><span id="mfCfgWarn" style="color:var(--danger);display:none;">⚠</span><span id="mfCfgArrow">▾</span>
+      </button>
+
+      <div id="mfCfgBody" style="display:none;margin-top:12px;">
+        <div class="field-gap">
+          <label class="label-sm">OMDb API Key (زانیاری IMDb — خۆڕایی)</label>
+          <input type="text" id="omdbApiKey" class="text-input ltr" placeholder="لە omdbapi.com/apikey.aspx وەریبگرە (ئیمەیڵ دەنێرێت)">
+          <div class="hint" id="omdbApiKeyStatus" style="margin-top:4px;color:var(--ok);"></div>
+        </div>
+
+        <div class="field-gap">
+          <label class="label-sm">Gemini API Key (بۆ وەرگێڕان)</label>
+          <input type="text" id="geminiApiKey" class="text-input ltr" placeholder="کلیلەکەت لێرە بنووسە — لە aistudio.google.com وەریبگرە">
+          <div class="hint" id="geminiApiKeyStatus" style="margin-top:4px;color:var(--ok);"></div>
+        </div>
+
+        <div class="field-gap">
+          <label class="label-sm">TMDB API Key (هەڵبژاردەیی — جێگرەوە ئەگەر OMDb نەبوو + گەڕانی تابی پەخشکەر)</label>
+          <input type="text" id="mfApiKey" class="text-input ltr" placeholder="لە themoviedb.org/settings/api وەریبگرە">
+          <div class="hint" id="mfApiKeyStatus" style="margin-top:4px;color:var(--ok);"></div>
+        </div>
+
+        <div class="field-gap">
+          <label class="label-sm">ناوی کوردی (هەڵبژاردەیی — ئەگەر دەتەوێت خۆت بینووسیت)</label>
+          <input type="text" id="mfKuName" class="text-input" placeholder="بۆ نموونە: سایکۆی ڤیکتۆری">
+        </div>
+
+        <div class="field-gap">
+          <label class="label-sm">یان ڕاستەوخۆ لینک / کۆدی IMDb</label>
+          <input type="text" id="mfImdbLink" class="text-input ltr" placeholder="https://www.imdb.com/title/tt34374553/">
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" id="btnMovieGo" style="width:100%;justify-content:center;">داواکردنی زانیاری بە لینک</button>
+        </div>
+      </div>
     </div>
 
     <div class="card" id="movieResultCard" style="display:none;">
@@ -5130,8 +5165,7 @@
     return geminiApiKeyEl.value.trim();
   }
 
-  const mfTitleEl = document.getElementById('mfTitle');
-  const mfYearEl = document.getElementById('mfYear');
+  const mfImdbLinkEl = document.getElementById('mfImdbLink');
   const mfKuNameEl = document.getElementById('mfKuName');
   const btnMovieGo = document.getElementById('btnMovieGo');
   const statusMovie = document.getElementById('statusMovie');
@@ -5139,29 +5173,21 @@
   const movieOutput = document.getElementById('movieOutput');
   const btnMovieCopy = document.getElementById('btnMovieCopy');
 
-  const genreMap = {
-    'action': 'ئاکشن', 'adventure': 'سەرکێشی', 'animation': 'ئەنیمەیشن',
-    'biography': 'ژیاننامە', 'comedy': 'کۆمیدی', 'crime': 'تاوان',
-    'documentary': 'بەڵگەفیلم', 'drama': 'دراما', 'family': 'خێزانی',
-    'fantasy': 'خەیاڵی', 'history': 'مێژوویی', 'horror': 'ترسناک',
-    'music': 'مۆسیقا', 'musical': 'مۆسیقایی', 'mystery': 'نهێنیئامێز',
-    'romance': 'ڕۆمانسی', 'sci-fi': 'زانستی خەیاڵی', 'science fiction': 'زانستی خەیاڵی',
-    'short': 'کورتە فیلم', 'sport': 'وەرزشی', 'thriller': 'تریلەر', 'war': 'جەنگی',
-    'western': 'وێستەرن', 'superhero': 'پاڵەوانانە', 'tv movie': 'فیلمی تەلەفزیۆنی'
-  };
-
   function keepEnglishNumbers(text){
     if(!text) return '-';
-    return text.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+    return String(text).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
                .replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
   }
+
+  const GEMINI_MODEL = 'gemini-3.8-flash';
+  const GEMINI_URL = 'https://generativelanguage.googleapis.com/v1beta/models/' + GEMINI_MODEL + ':generateContent';
 
   async function translateWithGemini(info, key){
     const prompt = 'Translate the values of this movie/series JSON into natural, fluent Sorani Kurdish (Arabic script). '
       + 'title: the common Kurdish title. director, cast: transliterate the names by pronunciation, separated by "، ". '
-      + 'genre, language: translate, genres separated by "، ". plot: fluent, engaging, not word for word, at most 100 words. '
+      + 'genre, language: translate, genres separated by "، ". plot: a short, fluent, engaging summary, not word for word, at most 80 words. '
       + 'Keep digits as 0-9. Keep "-" as is. Return only JSON with the same keys.\n' + JSON.stringify(info);
-    const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent', {
+    const res = await fetch(GEMINI_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
       body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: 'application/json' } })
@@ -5173,32 +5199,11 @@
     return JSON.parse(parts.filter(p => !p.thought).map(p => p.text || '').join(''));
   }
 
-  function getCertification(details){
-    try{
-      if(details.media_type === 'tv'){
-        const results = details.content_ratings && details.content_ratings.results;
-        if(!results || !results.length) return '-';
-        const entry = results.find(r => r.iso_3166_1 === 'US') || results[0];
-        return entry.rating || '-';
-      }
-      const results = details.release_dates && details.release_dates.results;
-      if(!results || !results.length) return '-';
-      let entry = results.find(r => r.iso_3166_1 === 'US') || results[0];
-      const withCert = entry.release_dates.find(rd => rd.certification);
-      return (withCert && withCert.certification) ? withCert.certification : '-';
-    } catch(e){
-      return '-';
-    }
-  }
-
   function certificationToAgeNumber(cert){
     if(!cert || cert === '-') return '-';
-    const clean = cert.trim().toUpperCase();
-
-    // Already a plain number (e.g. "16", "18")
+    const clean = String(cert).trim().toUpperCase();
     const plainNum = clean.match(/^\d+/);
     if(plainNum) return plainNum[0];
-
     const ageMap = {
       'G':'0', 'TV-G':'0', 'TV-Y':'0', 'APPROVED':'0', 'PASSED':'0',
       'PG':'7', 'TV-PG':'7', 'TV-Y7':'7', 'TV-Y7-FV':'7',
@@ -5206,137 +5211,263 @@
       'R':'17', 'NC-17':'17', 'TV-MA':'17'
     };
     if(ageMap[clean]) return ageMap[clean];
-
-    // Fallback: pull any digits found anywhere in the code (e.g. "16+", "M18")
     const anyNum = clean.match(/\d+/);
     if(anyNum) return anyNum[0];
-
-    // Unrated / Not Rated / unknown codes
     return '-';
   }
 
-  async function fetchMovieDataAPI(title, year, apiKey){
-    try{
-      let searchUrl = 'https://api.themoviedb.org/3/search/multi?api_key=' + apiKey
-        + '&query=' + encodeURIComponent(title) + '&language=en-US';
-
-      const sres = await fetch(searchUrl);
-      const sdata = await sres.json();
-      if(sdata && sdata.status_code){
-        throw new Error(sdata.status_message || 'TMDB error');
-      }
-      if(!sdata || !sdata.results || sdata.results.length === 0) return null;
-
-      let candidates = sdata.results.filter(r => r.media_type === 'movie' || r.media_type === 'tv');
-      if(!candidates.length) return null;
-
-      if(year){
-        const withYear = candidates.filter(r => {
-          const d = r.release_date || r.first_air_date || '';
-          return d.slice(0, 4) === String(year);
-        });
-        if(withYear.length) candidates = withYear;
-      }
-
-      const picked = candidates[0];
-      const mediaType = picked.media_type;
-
-      const detailsUrl = mediaType === 'tv'
-        ? 'https://api.themoviedb.org/3/tv/' + picked.id + '?api_key=' + apiKey
-          + '&language=en-US&append_to_response=credits,content_ratings'
-        : 'https://api.themoviedb.org/3/movie/' + picked.id + '?api_key=' + apiKey
-          + '&language=en-US&append_to_response=credits,release_dates';
-
-      const dres = await fetch(detailsUrl);
-      const ddata = await dres.json();
-      if(!ddata || ddata.success === false) return null;
-
-      ddata.media_type = mediaType;
-      return ddata;
-    } catch(e){
-      throw e;
-    }
+  function formatAge(cert){
+    if(!cert || cert === '-') return '-';
+    const c = String(cert).trim();
+    const age = certificationToAgeNumber(c);
+    if(age === '-') return c;
+    if(/^\d+\+?$/.test(c)) return age + '+';
+    return c + ' (' + age + '+)';
   }
 
-  function buildMovieOutput(d, kuName, enTitle, kuDirector, kuActors, kuGenre, kuLang, kuPlot){
-    const rating = (typeof d.vote_average === 'number' && d.vote_average > 0)
-      ? d.vote_average.toFixed(1) + '/10 (TMDB)' : '-';
-    let runtimeMinutes = null;
-    if(d.media_type === 'tv'){
-      if(Array.isArray(d.episode_run_time) && d.episode_run_time.length) runtimeMinutes = d.episode_run_time[0];
-    } else {
-      runtimeMinutes = d.runtime;
-    }
-    const runtime = runtimeMinutes ? keepEnglishNumbers(String(runtimeMinutes)) + ' خولەک' : '-';
-    const directorLabel = d.media_type === 'tv' ? 'دروستکەر: ' : 'دەرهێنەر: ';
-    return 'ناو: ' + kuName + ' / ' + enTitle + '\n'
+  /* ---------- OMDb key storage ---------- */
+  const omdbKeyEl = document.getElementById('omdbApiKey');
+  const omdbKeyStatus = document.getElementById('omdbApiKeyStatus');
+  const savedOmdb = safeStore.get('omdb_api_key');
+  if(savedOmdb){ omdbKeyEl.value = savedOmdb; if(omdbKeyStatus) omdbKeyStatus.textContent = 'کلیلی OMDb هەڵگیراوە ✓'; }
+  function saveOmdbKey(){
+    const v = omdbKeyEl.value.trim();
+    if(v){ safeStore.set('omdb_api_key', v); if(omdbKeyStatus) omdbKeyStatus.textContent = 'کلیلی OMDb هەڵگیراوە ✓'; }
+    else { safeStore.remove('omdb_api_key'); if(omdbKeyStatus) omdbKeyStatus.textContent = ''; }
+  }
+  omdbKeyEl.addEventListener('input', saveOmdbKey);
+  omdbKeyEl.addEventListener('change', saveOmdbKey);
+
+  function extractImdbId(text){
+    const m = String(text || '').match(/tt\d{6,10}/i);
+    return m ? m[0].toLowerCase() : null;
+  }
+
+  const na = v => (v && v !== 'N/A') ? String(v) : '';
+
+  /* Primary: OMDb = IMDb data (rating, age rating, runtime, cast...) */
+  async function fetchFromOmdb(id, key){
+    const res = await fetch('https://www.omdbapi.com/?i=' + id + '&plot=full&apikey=' + encodeURIComponent(key));
+    const d = await res.json();
+    if(d.Response === 'False') throw new Error('OMDb: ' + (d.Error || 'هەڵە'));
+    const isTv = /series|episode/i.test(d.Type || '');
+    const rt = na(d.Runtime).match(/(\d+)/);
+    return {
+      title: na(d.Title), year: na(d.Year).slice(0, 4), isTv,
+      directors: na(d.Director) || (isTv ? na(d.Writer).replace(/\s*\([^)]*\)/g, '') : ''),
+      cast: na(d.Actors), genres: na(d.Genre),
+      language: na(d.Language).split(',')[0].trim(),
+      rating: na(d.imdbRating), runtime: rt ? parseInt(rt[1], 10) : null,
+      cert: na(d.Rated), plot: na(d.Plot)
+    };
+  }
+
+  /* Fallback: TMDB "find by IMDb id" (rating will be TMDB's, not IMDb's) */
+  async function fetchFromTmdb(id, key){
+    const fr = await fetch('https://api.themoviedb.org/3/find/' + id + '?api_key=' + encodeURIComponent(key) + '&external_source=imdb_id&language=en-US');
+    const fd = await fr.json();
+    if(fd && fd.status_code) throw new Error('TMDB: ' + (fd.status_message || fd.status_code));
+    const mv = fd.movie_results && fd.movie_results[0];
+    const tv = fd.tv_results && fd.tv_results[0];
+    const pick = mv || tv;
+    if(!pick) throw new Error('بەم لینکە هیچ فیلم یان دراماییەک نەدۆزرایەوە');
+    const isTv = !mv && !!tv;
+    const url = isTv
+      ? 'https://api.themoviedb.org/3/tv/' + pick.id + '?api_key=' + encodeURIComponent(key) + '&language=en-US&append_to_response=credits,content_ratings'
+      : 'https://api.themoviedb.org/3/movie/' + pick.id + '?api_key=' + encodeURIComponent(key) + '&language=en-US&append_to_response=credits,release_dates';
+    const d = await (await fetch(url)).json();
+    let cert = '';
+    try{
+      if(isTv){
+        const r = (d.content_ratings && d.content_ratings.results) || [];
+        const e = r.find(x => x.iso_3166_1 === 'US') || r[0]; cert = e ? e.rating : '';
+      } else {
+        const r = (d.release_dates && d.release_dates.results) || [];
+        const e = r.find(x => x.iso_3166_1 === 'US') || r[0];
+        const w = e && e.release_dates.find(x => x.certification); cert = w ? w.certification : '';
+      }
+    }catch(e){}
+    let directors = (d.credits && d.credits.crew || []).filter(c => c.job === 'Director').map(c => c.name).join(', ');
+    if(!directors && isTv) directors = (d.created_by || []).map(c => c.name).join(', ');
+    const date = isTv ? d.first_air_date : d.release_date;
+    const runtime = isTv ? (d.episode_run_time && d.episode_run_time[0]) : d.runtime;
+    const lang = d.spoken_languages && d.spoken_languages[0];
+    return {
+      title: isTv ? d.name : d.title, year: date ? date.slice(0, 4) : '', isTv,
+      directors, cast: (d.credits && d.credits.cast || []).slice(0, 5).map(c => c.name).join(', '),
+      genres: (d.genres || []).map(g => g.name).join(', '),
+      language: lang ? (lang.english_name || lang.name) : '',
+      rating: d.vote_average ? d.vote_average.toFixed(1) : '', runtime: runtime || null,
+      cert, plot: d.overview || ''
+    };
+  }
+
+  async function getImdbInfo(id){
+    const omdbKey = omdbKeyEl.value.trim();
+    const tmdbKey = getApiKey();
+    if(omdbKey) return await fetchFromOmdb(id, omdbKey);
+    if(tmdbKey) return await fetchFromTmdb(id, tmdbKey);
+    throw new Error('کلیلی OMDb بنووسە (لە omdbapi.com/apikey.aspx خۆڕایییە).');
+  }
+
+  function buildMovieOutput(info, ku, kuNameInput){
+    const enTitle = info.title + (info.year ? ' (' + info.year + ')' : '');
+    const runtime = info.runtime ? keepEnglishNumbers(info.runtime) + ' خولەک' : '-';
+    const rating = info.rating ? info.rating + '/10' : '-';
+    const directorLabel = info.isTv ? 'دروستکەر: ' : 'دەرهێنەر: ';
+    return 'ناو: ' + (kuNameInput || ku.title || info.title) + ' / ' + enTitle + '\n'
       + 'وەرگێڕان: كارمەند.\n'
       + 'تەکنیک: ڕێژین عزالدین\n'
-      + directorLabel + kuDirector + '\n'
-      + 'کاست: ' + kuActors + '\n'
-      + 'ژانەر: ' + kuGenre + '\n'
-      + 'زمان: ' + kuLang + '\n'
+      + directorLabel + (ku.director || '-') + '\n'
+      + 'کاست: ' + (ku.cast || '-') + '\n'
+      + 'ژانەر: ' + (ku.genre || '-') + '\n'
+      + 'زمان: ' + (ku.language || '-') + '\n'
       + 'ڕەیت: ' + rating + '\n'
       + 'کات: ' + runtime + '\n'
-      + 'تەمەن: ' + certificationToAgeNumber(getCertification(d)) + '\n'
-      + 'کورتە: ' + kuPlot;
+      + 'تەمەن: ' + formatAge(info.cert) + '\n'
+      + 'کورتە: ' + (ku.plot || '-');
   }
 
+  /* ---------- API settings fold ---------- */
+  const mfCfgToggle = document.getElementById('mfCfgToggle');
+  const mfCfgBody = document.getElementById('mfCfgBody');
+  const mfCfgArrow = document.getElementById('mfCfgArrow');
+  const mfCfgWarn = document.getElementById('mfCfgWarn');
+  function setMfFold(open){
+    mfCfgBody.style.display = open ? '' : 'none';
+    mfCfgToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    mfCfgArrow.textContent = open ? '▴' : '▾';
+  }
+  function openMfFold(){ setMfFold(true); }
+  mfCfgToggle.addEventListener('click', () => setMfFold(mfCfgBody.style.display === 'none'));
+  function updateMfWarn(){
+    const needData = !omdbKeyEl.value.trim() && !getApiKey();
+    const needGem = !getGeminiKey();
+    mfCfgWarn.style.display = (needData || needGem) ? '' : 'none';
+  }
+  [omdbKeyEl, geminiApiKeyEl, mfApiKeyEl].forEach(el => { el.addEventListener('input', updateMfWarn); el.addEventListener('change', updateMfWarn); });
+  updateMfWarn();
+
+  /* ---------- Search by title -> pick IMDb code ---------- */
+  const mfSearchEl = document.getElementById('mfSearch');
+  const btnMfSearch = document.getElementById('btnMfSearch');
+  const mfSearchStatus = document.getElementById('mfSearchStatus');
+  const mfSearchResults = document.getElementById('mfSearchResults');
+  const mfSearchClear = document.getElementById('mfSearchClear');
+
+  function clearSearchResults(msg){
+    mfSearchResults.textContent = '';
+    mfSearchClear.style.display = 'none';
+    mfSearchStatus.textContent = msg || '';
+  }
+  mfSearchClear.addEventListener('click', () => clearSearchResults());
+
+  async function searchOmdb(q, key){
+    const res = await fetch('https://www.omdbapi.com/?s=' + encodeURIComponent(q) + '&apikey=' + encodeURIComponent(key));
+    const d = await res.json();
+    if(d.Response === 'False'){
+      if(/not found/i.test(d.Error || '')) return [];
+      throw new Error('OMDb: ' + (d.Error || 'هەڵە'));
+    }
+    return (d.Search || []).filter(x => /movie|series/i.test(x.Type)).slice(0, 8).map(x => ({
+      id: x.imdbID, title: x.Title, year: x.Year, type: x.Type
+    }));
+  }
+
+  async function searchTmdb(q, key){
+    const res = await fetch('https://api.themoviedb.org/3/search/multi?api_key=' + encodeURIComponent(key)
+      + '&query=' + encodeURIComponent(q) + '&language=en-US&include_adult=false');
+    const d = await res.json();
+    if(d && d.status_code) throw new Error('TMDB: ' + (d.status_message || d.status_code));
+    const list = (d.results || []).filter(x => x.media_type === 'movie' || x.media_type === 'tv').slice(0, 6);
+    const out = await Promise.all(list.map(async x => {
+      try{
+        const e = await (await fetch('https://api.themoviedb.org/3/' + x.media_type + '/' + x.id + '/external_ids?api_key=' + encodeURIComponent(key))).json();
+        if(!e.imdb_id) return null;
+        const dt = x.release_date || x.first_air_date || '';
+        return { id: e.imdb_id, title: x.title || x.name, year: dt.slice(0, 4), type: x.media_type === 'tv' ? 'series' : 'movie' };
+      }catch(err){ return null; }
+    }));
+    return out.filter(Boolean);
+  }
+
+  function renderSearchResults(list){
+    mfSearchResults.textContent = '';
+    list.forEach(r => {
+      const row = document.createElement('div');
+      row.className = 'mf-sr';
+      row.tabIndex = 0;
+      row.title = 'کلیک بکە بۆ دانانی کۆدەکە';
+      const t = document.createElement('span'); t.className = 'mf-t'; t.textContent = r.title + (r.year ? ' (' + r.year + ')' : '');
+      const m = document.createElement('span'); m.className = 'mf-m'; m.textContent = r.type === 'series' ? 'دراما' : 'فیلم';
+      const id = document.createElement('span'); id.className = 'mf-id'; id.textContent = r.id;
+      const pick = () => {
+        mfImdbLinkEl.value = r.id;
+        clearSearchResults('✓ ' + r.title + (r.year ? ' (' + r.year + ')' : ''));
+        fetchMovie();
+      };
+      row.addEventListener('click', pick);
+      row.addEventListener('keydown', ev => { if(ev.key === 'Enter'){ ev.preventDefault(); pick(); } });
+      row.append(t, m, id);
+      mfSearchResults.appendChild(row);
+    });
+    mfSearchClear.style.display = '';
+  }
+
+  async function doMovieSearch(){
+    const q = mfSearchEl.value.trim();
+    clearSearchResults();
+    if(!q){ mfSearchStatus.textContent = 'ناوی فیلم یان دراماکە بنووسە.'; return; }
+    const omdbKey = omdbKeyEl.value.trim();
+    const tmdbKey = getApiKey();
+    if(!omdbKey && !tmdbKey){ mfSearchStatus.textContent = 'سەرەتا کلیلی OMDb (یان TMDB) دابنێ.'; openMfFold(); return; }
+    btnMfSearch.disabled = true;
+    mfSearchStatus.textContent = 'لە گەڕاندایە...';
+    try{
+      const list = omdbKey ? await searchOmdb(q, omdbKey) : await searchTmdb(q, tmdbKey);
+      if(!list.length){ mfSearchStatus.textContent = 'هیچ ئەنجامێک نەدۆزرایەوە. ناوەکە بە ئینگلیزی بنووسە.'; return; }
+      mfSearchStatus.textContent = 'یەکێک هەڵبژێرە:';
+      renderSearchResults(list);
+    }catch(err){
+      mfSearchStatus.textContent = 'هەڵە: ' + (err && err.message ? err.message : 'دووبارە هەوڵبدەرەوە.');
+    }finally{
+      btnMfSearch.disabled = false;
+    }
+  }
+
+  btnMfSearch.addEventListener('click', doMovieSearch);
+  mfSearchEl.addEventListener('keydown', ev => { if(ev.key === 'Enter'){ ev.preventDefault(); doMovieSearch(); } });
+
   async function fetchMovie(){
-    const title = mfTitleEl.value.trim();
-    const year = mfYearEl.value.trim();
+    const link = mfImdbLinkEl.value.trim();
     const kuNameInput = mfKuNameEl.value.trim();
-    const apiKey = getApiKey();
+    const id = extractImdbId(link);
 
-    if(!title){ setStatus(statusMovie, 'error', 'تکایە ناوی فیلم یان درامایەک بنووسە.'); return; }
-    if(!apiKey){ setStatus(statusMovie, 'error', 'تکایە کلیلی TMDB API بنووسە (بۆشایی مەهێڵەرەوە).'); return; }
-
-    if(!getGeminiKey()){ setStatus(statusMovie, 'error', 'تکایە کلیلی Gemini API بنووسە.'); return; }
+    if(!link){ setStatus(statusMovie, 'error', 'تکایە لینکی IMDb بنووسە.'); return; }
+    if(!id){ setStatus(statusMovie, 'error', 'لینکەکە دروست نییە. نموونە: https://www.imdb.com/title/tt34374553/'); return; }
+    const gKey = getGeminiKey();
+    if(!gKey){ setStatus(statusMovie, 'error', 'تکایە کلیلی Gemini API بنووسە.'); openMfFold(); return; }
 
     btnMovieGo.disabled = true;
-    setStatus(statusMovie, 'info', 'کۆکردنەوەی داتاکان لە TMDB...');
+    setStatus(statusMovie, 'info', 'کۆکردنەوەی زانیاری لە IMDb...');
     movieResultCard.style.display = 'none';
 
     try{
-      const data = await fetchMovieDataAPI(title, year, apiKey);
+      const info = await getImdbInfo(id);
 
-      if(!data){
-        setStatus(statusMovie, 'error', 'فیلم یان درامایەکە نەدۆزرایەوە! تکایە ناوەکەی ڕاست بکەرەوە.');
-        btnMovieGo.disabled = false;
-        return;
-      }
-
-      setStatus(statusMovie, 'info', 'خەریکی وەرگێڕان و ئامادەکردنی زانیارییەکانم بە AI...');
-
-      const isTv = data.media_type === 'tv';
-      const rawTitle = isTv ? data.name : data.title;
-      const releaseDate = isTv ? data.first_air_date : data.release_date;
-      const releaseYear = releaseDate ? releaseDate.slice(0, 4) : '';
-      const enTitle = rawTitle && releaseYear ? (rawTitle + ' (' + releaseYear + ')') : (rawTitle || '-');
-
-      let directors = '';
-      if(data.credits && data.credits.crew){
-        directors = data.credits.crew.filter(c => c.job === 'Director').map(c => c.name).join(', ');
-      }
-      if(!directors && isTv && Array.isArray(data.created_by) && data.created_by.length){
-        directors = data.created_by.map(c => c.name).join(', ');
-      }
-      const actors = (data.credits && data.credits.cast)
-        ? data.credits.cast.slice(0, 5).map(c => c.name).join(', ') : '';
-      const genreStr = data.genres ? data.genres.map(g => g.name).join(', ') : '';
-      const langStr = data.spoken_languages && data.spoken_languages[0]
-        ? (data.spoken_languages[0].english_name || data.spoken_languages[0].name) : '';
-
+      setStatus(statusMovie, 'info', 'خەریکی وەرگێڕان و پوختکردنی زانیارییەکانم...');
       const ku = await translateWithGemini({
-        title: rawTitle || '-', director: directors || '-', cast: actors || '-',
-        genre: genreStr || '-', language: langStr || '-', plot: data.overview || '-'
-      }, getGeminiKey());
+        title: info.title || '-', director: info.directors || '-', cast: info.cast || '-',
+        genre: info.genres || '-', language: info.language || '-', plot: info.plot || '-'
+      }, gKey);
 
-      movieOutput.textContent = buildMovieOutput(data, kuNameInput || ku.title, enTitle, ku.director, ku.cast, ku.genre, ku.language, ku.plot);
+      movieOutput.textContent = buildMovieOutput(info, ku, kuNameInput);
       movieResultCard.style.display = 'block';
       setStatus(statusMovie, 'success', 'زانیارییەکان بە سەرکەوتوویی ئامادەکران ✓');
+      try{ movieResultCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }catch(e){}
     } catch(err){
-      setStatus(statusMovie, 'error', 'هەڵەیەک لە هێنانی داتا ڕوویدا: ' + (err && err.message ? err.message : 'دووبارە هەوڵبدەرەوە.'));
+      if(err && err.message && err.message.indexOf('کلیلی OMDb') === 0) openMfFold();
+      setStatus(statusMovie, 'error', 'هەڵەیەک ڕوویدا: ' + (err && err.message ? err.message : 'دووبارە هەوڵبدەرەوە.'));
     } finally {
       btnMovieGo.disabled = false;
     }
