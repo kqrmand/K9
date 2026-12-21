@@ -1016,6 +1016,7 @@
   #panel-seditor .se-go input{width:56px;padding:7px 4px 7px 8px;border:0;border-radius:0;background:transparent;box-shadow:none;font-family:var(--font-body);font-size:13px;color:var(--text);direction:ltr;text-align:center;-moz-appearance:textfield;appearance:textfield;}
   #panel-seditor .se-go input:focus{outline:none;border:0;box-shadow:none;}
   .se-go input::-webkit-inner-spin-button,.se-go input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0;}
+  #panel-seditor .se-go input::placeholder{color:var(--text-faint);opacity:.6;font-weight:400;}
   .se-gob{border:0;background:var(--accent);color:var(--on-accent);width:32px;font-size:14px;cursor:pointer;padding:0;}
   .se-gob:active{background:var(--accent-dim);}
   .se-blk{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:6px 8px;display:flex;gap:8px;align-items:stretch;margin-bottom:7px;box-shadow:var(--shadow-card);contain:layout style;transition:border-color .2s,box-shadow .2s;}
@@ -2386,7 +2387,7 @@
   <nav class="tabs" aria-label="tabs">
     <button class="tab-btn adm-off" id="admTab" data-tab="admin" type="button" aria-label="ئەدمین" title="ئەدمین"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path pathLength="1" d="M8 11a4 4 0 1 0 0 8 4 4 0 0 0 0-8z" style="--i:0;--sx:-5px;--sy:4px"/><path pathLength="1" d="M11 12.2 19.5 3.7" style="--i:1;--sx:5px;--sy:-4px"/><path pathLength="1" d="M16.5 6.7l2.6 2.6" style="--i:2;--sx:4px;--sy:4px"/></svg><span class="tab-lbl"><span>ئەدمین</span></span></button>
     <button class="tab-btn active" data-tab="extract" type="button" aria-label="دەق دەرهێنەر" title="دەق دەرهێنەر"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path pathLength="1" d="M4.5 19.5 5.6 15.4 16.2 4.8a2.1 2.1 0 0 1 3 3L8.6 18.4z" style="--i:0;--sx:-4px;--sy:5px"/><path pathLength="1" d="M14.2 6.8l3 3" style="--i:1;--sx:4px;--sy:-4px"/><path pathLength="1" d="M12.5 20.5h7.5" style="--i:2;--sx:6px;--sy:0px"/></svg><span class="tab-lbl"><span>دەق دەرهێنەر</span></span></button>
-    <button class="tab-btn" data-tab="seditor" type="button" aria-label="ئیدیتەری SRT" title="ئیدیتەری SRT"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path pathLength="1" d="M14 3H7a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7z" style="--i:0;--sx:-3px;--sy:4px"/><path pathLength="1" d="M14 3v4h4" style="--i:1;--sx:4px;--sy:-4px"/><path pathLength="1" d="M9 12h6" style="--i:2;--sx:-5px;--sy:0px"/><path pathLength="1" d="M9 16h6" style="--i:3;--sx:5px;--sy:0px"/></svg><span class="tab-lbl"><span>ئیدیتەری SRT</span></span></button>
+    <button class="tab-btn" data-tab="seditor" type="button" aria-label="ئیدیتەر" title="ئیدیتەر"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path pathLength="1" d="M14 3H7a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7z" style="--i:0;--sx:-3px;--sy:4px"/><path pathLength="1" d="M14 3v4h4" style="--i:1;--sx:4px;--sy:-4px"/><path pathLength="1" d="M9 12h6" style="--i:2;--sx:-5px;--sy:0px"/><path pathLength="1" d="M9 16h6" style="--i:3;--sx:5px;--sy:0px"/></svg><span class="tab-lbl"><span>ئیدیتەر</span></span></button>
     <button class="tab-btn" data-tab="gemini" type="button" aria-label="وەرگێڕی Gemini" title="وەرگێڕی Gemini"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path pathLength="1" d="M5 4h14a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-7l-4 4v-4H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z" style="--i:0;--sx:-3px;--sy:4px"/><path pathLength="1" d="M12 7.2l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z" style="--i:1;--sx:4px;--sy:-4px"/></svg><span class="tab-lbl"><span>وەرگێڕی Gemini</span></span></button>
     <button class="tab-btn" data-tab="chat" type="button" aria-label="چات" title="چات"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path pathLength="1" d="M21 12a8.5 8.5 0 0 1-12.2 7.6L3.5 20.5l1.2-4.6A8.5 8.5 0 1 1 21 12z" style="--i:0;--sx:-3px;--sy:4px"/><path pathLength="1" d="M8.5 10.5h7" style="--i:1;--sx:5px;--sy:-3px"/><path pathLength="1" d="M8.5 14h4" style="--i:2;--sx:-5px;--sy:3px"/></svg><span class="tab-lbl"><span>چات</span></span></button>
     <button class="tab-btn" data-tab="clean" type="button" aria-label="بژار" title="بژار"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path pathLength="1" d="M10 6Q10.8 12.2 17 13Q10.8 13.8 10 20Q9.2 13.8 3 13Q9.2 12.2 10 6Z" style="--i:0;--sx:-4px;--sy:4px"/><path pathLength="1" d="M18 2.5v5M15.5 5h5" style="--i:1;--sx:4px;--sy:-5px"/><path pathLength="1" d="M19 16v4M17 18h4" style="--i:2;--sx:5px;--sy:5px"/></svg><span class="tab-lbl"><span>بژار</span></span></button>
@@ -2543,7 +2544,7 @@
     <div class="card">
       <div id="seRoot">
         <div id="seEmpty">
-          <h1>ئیدیتەر SRT</h1>
+          <h1>ئیدیتەر</h1>
           <p>تەنها دەقی ژێرنووس ئیدیت بکە، کاتەکان تەنها بە ئامرازەکانی لەتکردن، یەکخستن و گۆڕینی کات دەگۆڕدرێن. هەموو گۆڕانکارییەک خۆکار پاشەکەوت دەبێت و دوای داخستن و کردنەوە لە هەمان شوێن بەردەوام دەبیت.</p>
           <div class="drop" id="seDrop">
             <div class="se-drop-ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></div>
@@ -2557,7 +2558,7 @@
           <div class="se-bar">
             <div class="se-tools" id="seTools">
             <div class="se-name" id="seName"></div>
-            <span class="se-go"><input type="number" id="seGoIn" inputmode="numeric" enterkeyhint="go" min="1" placeholder="بلۆک" aria-label="ژمارەی بلۆک"><button class="se-gob" id="seGoBtn" type="button" aria-label="بڕۆ">↵</button></span>
+            <span class="se-go"><input type="number" id="seGoIn" inputmode="numeric" enterkeyhint="go" min="1" placeholder="0" aria-label="ژمارەی بلۆک"><button class="se-gob" id="seGoBtn" type="button" aria-label="بڕۆ">↵</button></span>
             <button class="btn btn-ghost se-ic" id="seRp" type="button" title="گۆڕینی وشە (Replace)" aria-label="گۆڕینی وشە"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3m3 3-3 3"/><path d="M20 16H7l3-3m-3 3 3 3"/></svg></button>
             <button class="btn btn-ghost se-ic" id="seSp" type="button" title="لابردنی سپەیسی زیادە" aria-label="لابردنی سپەیسی زیادە"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h6M6.5 9l3 3-3 3"/><path d="M21 12h-6M17.5 9l-3 3 3 3"/></svg></button>
             <button class="btn btn-ghost se-ic" id="seRle" type="button" title="زیادکردنی U+202B (ڕێگری لە تێکچوونی خاڵبەندی)" aria-label="زیادکردنی U+202B"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3v10M11 3v10M15 3H9.5a3.5 3.5 0 0 0 0 7H11"/><path d="M20 18H5M8 15l-3 3 3 3"/></svg></button>
@@ -6599,6 +6600,9 @@ function markCur(){
   foldEnsure(S.cur);
   list.querySelectorAll('.cur').forEach(e=>e.classList.remove('cur'));
   const e=list.children[S.cur];if(e)e.classList.add('cur');
+  /* دوگمەی بلۆک: ژمارەی ئەو بلۆکانەی دوای بلۆکی ئێستا ماون */
+  const left=Math.max(0,S.blocks.length-1-S.cur),gi=$('seGoIn');
+  gi.placeholder=left;gi.title=left+' بلۆک ماوە';
 }
 
 /* per-block history */
@@ -8358,7 +8362,7 @@ function goTo(){
   if(!v||v<1){goIn.focus();return;}
   let idx=S.blocks.findIndex(b=>String(b.n)===String(v));
   if(idx<0)idx=Math.min(v,S.blocks.length)-1;
-  goIn.blur();closeMenu();
+  goIn.value='';goIn.blur();closeMenu();
   if(solo){showSolo(idx,false);save(false,true);return;}
   S.cur=idx;markCur();
   list.scrollTop=Math.max(0,list.children[idx].offsetTop-(idx===fLo&&fLo>0?FOLD_ROOM+6:6));
