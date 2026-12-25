@@ -3012,31 +3012,39 @@ html[data-theme="white"] #pentaNet{opacity:.1;}
     <style>
       #panel-release .rl-bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;}
       #panel-release .rl-bar .text-input{width:auto;flex:1 1 110px;min-width:0;}
-      #panel-release .rl-grid{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:6px;}
-      #panel-release .rl-grid>a{flex:0 0 100px;scroll-snap-align:start;}
+      #panel-release .rl-grid{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;}
+      #panel-release .rl-grid button{flex:0 0 92px;height:138px;overflow:hidden;font:inherit;font-size:11px;line-height:1.4;color:var(--text);background:var(--surface-2);border:2px solid transparent;border-radius:10px;padding:0;cursor:pointer;}
+      #panel-release .rl-grid button{position:relative;}
+      #panel-release .rl-ep{position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.75);color:#fff;font-size:10px;font-weight:700;text-align:center;padding:1px 0;}
+      #panel-release .rl-grid button img{width:100%;height:100%;object-fit:cover;display:block;}
+      #panel-release .rl-grid button[aria-expanded="true"]{border-color:var(--accent);}
+      #panel-release .rl-info{display:flex;gap:10px;margin-top:8px;font-size:12px;line-height:1.6;}
+      #panel-release .rl-info[hidden]{display:none;}
+      #panel-release .rl-info img{width:80px;height:120px;object-fit:cover;border-radius:8px;flex:none;}
+      #panel-release .rl-info p{margin:4px 0;}
+      #panel-release a{color:var(--accent-ink);}
       #panel-release .card{padding:12px;margin-bottom:10px;}
       #panel-release h2{font-size:15px;margin:0 0 8px;}
       #panel-release .sub{font-size:12px;margin:0;}
       #panel-release .btn,#panel-release .rl-bar .text-input{font-size:12px;padding:6px 10px;min-height:0;}
-      #panel-release .rl-grid a{color:var(--text);text-decoration:none;background:var(--surface-2);border:1px solid var(--border-soft);border-radius:var(--radius-sm);padding:4px;}
-      #panel-release .rl-grid a:hover,#panel-release .rl-grid a:focus-visible{border-color:var(--accent);}
-      #panel-release .rl-grid img,#panel-release .no{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:10px;display:block;}
-      #panel-release .rl-grid b{display:block;font-size:11.5px;line-height:1.4;margin-top:3px;}
-      #panel-release .rl-grid small{display:block;font-size:10px;}
       #panel-release small,#panel-release .msg{color:var(--text-dim);}
     </style>
     <div class="card">
       <h2><span class="step-badge">◷</span>ئەمڕۆ چی بڵاودەبێتەوە؟</h2>
-      <p class="sub">فیلم و ئەڵقە نوێیەکانی سەر پلاتفۆرمەکان.</p>
+      <p class="sub">بەرهەمی ئینگلیزی و کۆری. دەست لە پۆستەرێک بدە بۆ زانیاری.</p>
+      <div class="rl-bar">
+        <input class="text-input" type="search" id="rlQ" placeholder="ناوی فیلم یان دراما…" aria-label="گەڕان" dir="auto">
+        <button class="btn btn-ghost" id="rlFind" type="button">گەڕان</button>
+      </div>
       <div class="rl-bar">
         <button class="btn btn-ghost" id="rlPrev" type="button">ڕۆژی پێشوو</button>
         <input class="text-input" type="date" id="rlDate" aria-label="بەروار">
         <button class="btn btn-ghost" id="rlNext" type="button">ڕۆژی دواتر</button>
-        <select class="text-input" id="rlRegion" aria-label="وڵات"><option value="US">ئەمریکا</option><option value="KR">کۆریا</option></select>
       </div>
     </div>
-    <div class="card"><h2>فیلمەکان</h2><div id="rl-movie" class="rl-grid"></div></div>
-    <div class="card"><h2>دراماکان</h2><div id="rl-tv" class="rl-grid"></div></div>
+    <div class="card" id="rlSearchCard" hidden><h2>ئەنجامی گەڕان</h2><div id="rl-search" class="rl-grid"></div><div id="rl-search-info" class="rl-info" hidden></div></div>
+    <div class="card"><h2>فیلمەکان</h2><div id="rl-movie" class="rl-grid"></div><div id="rl-movie-info" class="rl-info" hidden></div></div>
+    <div class="card"><h2>دراماکان</h2><div id="rl-tv" class="rl-grid"></div><div id="rl-tv-info" class="rl-info" hidden></div></div>
     <p><small>زانیاری: TMDB و JustWatch. This product uses the TMDB API but is not endorsed or certified by TMDB.</small></p>
   </section>
 
@@ -8483,56 +8491,146 @@ async function providers(type,region){
   return cache[k];
 }
 
-function card(type,x,names){
-  const a=document.createElement('a');
-  a.href=`https://www.themoviedb.org/${type}/${x.id}`;a.target='_blank';a.rel='noopener';
-  const img=document.createElement(x.poster_path?'img':'div');
-  if(x.poster_path){img.src='https://image.tmdb.org/t/p/w342'+x.poster_path;img.alt='';img.loading='lazy'}else img.className='no';
-  const t=document.createElement('b');t.dir='auto';t.textContent=x.title||x.name;
-  const s=document.createElement('small');s.dir='auto';s.textContent=names;
-  a.append(img,t,s);return a;
+function el(tag,text){const e=document.createElement(tag);if(text){e.textContent=text;e.dir='auto';}return e;}
+
+/* IMDb rating from OMDb, with the key saved in the movie info tab */
+async function imdbRating(type,id){
+  const k=(store.get('omdb_api_key')||'').trim();
+  if(!k) return '';
+  try{
+    const imdb=(await api(`/${type}/${id}/external_ids`)).imdb_id;
+    if(!imdb) return '';
+    const d=await (await fetch('https://www.omdbapi.com/?i='+encodeURIComponent(imdb)+'&apikey='+encodeURIComponent(k))).json();
+    return d.imdbRating&&d.imdbRating!=='N/A'?d.imdbRating:'';
+  }catch(e){return '';}
 }
 
-async function section(type,day,region,id){
-  const box=$('rl-'+type);
+/* when a searched title comes out on streaming */
+async function when(type,x,region){
+  const nice=d=>d.slice(0,10);
+  if(type==='tv'){
+    const d=await api('/tv/'+x.id),n=d.next_episode_to_air,l=d.last_episode_to_air;
+    const ep=e=>'S'+e.season_number+' E'+e.episode_number;
+    if(n&&n.air_date) return 'ئەڵقەی داهاتوو '+ep(n)+': '+nice(n.air_date);
+    if(l&&l.air_date) return 'دوایین ئەڵقە '+ep(l)+': '+nice(l.air_date)+' (هێشتا بەرواری نوێ نییە)';
+    return d.first_air_date?'یەکەم ئەڵقە: '+d.first_air_date:'بەروار ڕانەگەیەنراوە';
+  }
+  const all=(await api(`/movie/${x.id}/release_dates`)).results;
+  const list=(all.find(r=>r.iso_3166_1===region)||{}).release_dates||[];
+  const dig=list.find(r=>r.type===4);
+  if(dig) return 'بڵاوبوونەوە لە پلاتفۆرم: '+nice(dig.release_date);
+  return x.release_date?'بەرواری پلاتفۆرم ڕانەگەیەنراوە. یەکەم نمایش: '+x.release_date:'بەروار ڕانەگەیەنراوە';
+}
+
+async function details(type,x,region,btn,slot){
+  slot=slot||type;
+  const info=$('rl-'+slot+'-info'),open=btn.getAttribute('aria-expanded')==='true';
+  $('rl-'+slot).querySelectorAll('button').forEach(b=>b.setAttribute('aria-expanded','false'));
+  info.hidden=open;info.replaceChildren();
+  if(open) return;
+  btn.setAttribute('aria-expanded','true');
+  const box=el('div'),where=el('p','…');
+  const link=el('a','زانیاری زیاتر لە TMDB');link.href=`https://www.themoviedb.org/${type}/${x.id}`;link.target='_blank';link.rel='noopener';
+  const meta=[x.episode||'',{ko:'کۆری',en:'ئینگلیزی'}[x.original_language]||'',x.vote_average?'⭐ '+x.vote_average.toFixed(1):''].filter(Boolean).join(' · ');
+  box.append(el('b',x.title||x.name),el('p',meta),where,el('p',x.overview||'کورتەی چیرۆک بەردەست نییە.'),link);
+  info.append(box);
+  if(slot==='search') when(type,x,region).then(t=>{const p=el('p',t);p.style.fontWeight='700';where.before(p);}).catch(()=>{});
+  imdbRating(type,x.id).then(r=>{if(r){const p=el('p','IMDb ⭐ '+r);p.dir='ltr';where.before(p);}});
+  try{
+    const w=(await api(`/${type}/${x.id}/watch/providers`)).results[region];
+    where.textContent=[...new Set((w?.flatrate||[]).map(p=>p.provider_name))].join('، ')||'پلاتفۆرم نەزانراوە';
+  }catch(e){where.textContent='پلاتفۆرم نەزانراوە';}
+}
+
+async function find(type,day,lang,region){
+  const ids=await providers(type,region);
+  if(!ids) return [];
+  const p={watch_region:region,with_watch_providers:ids,with_watch_monetization_types:'flatrate|free|ads',with_original_language:lang,sort_by:'popularity.desc'};
+  if(type==='movie') Object.assign(p,{region,with_release_type:4,'release_date.gte':day,'release_date.lte':day});
+  else Object.assign(p,{'air_date.gte':day,'air_date.lte':day,without_genres:'10763,10767'});
+  const first=await api('/discover/'+type,p),list=first.results;
+  /* up to three pages, not only the first 20 */
+  for(let n=2;n<=Math.min(3,first.total_pages||1);n++) list.push(...(await api('/discover/'+type,{...p,page:n})).results);
+  return list.map(x=>({x,region}));
+}
+
+/* season and episode number(s) that air on that day */
+async function episodeOn(id,day){
+  try{
+    const show=await api('/tv/'+id);
+    const se=(show.seasons||[]).filter(n=>n.season_number>0&&n.air_date&&n.air_date<=day).sort((a,b)=>b.season_number-a.season_number)[0];
+    if(!se) return '';
+    const eps=(await api(`/tv/${id}/season/${se.season_number}`)).episodes.filter(e=>e.air_date===day).map(e=>e.episode_number);
+    if(!eps.length) return '';
+    return 'S'+se.season_number+' E'+eps[0]+(eps.length>1?'-'+eps[eps.length-1]:'');
+  }catch(e){return '';}
+}
+
+async function section(type,day,id){
+  const box=$('rl-'+type),info=$('rl-'+type+'-info');
+  info.hidden=true;info.replaceChildren();
   box.innerHTML='<p class="msg">چاوەڕێ بکە…</p>';
   try{
-    const ids=await providers(type,region);
-    let list=[];
-    if(ids){
-      const p={watch_region:region,with_watch_providers:ids,with_watch_monetization_types:'flatrate',sort_by:'popularity.desc'};
-      if(type==='movie') Object.assign(p,{region,with_release_type:4,'release_date.gte':day,'release_date.lte':day});
-      else Object.assign(p,{'air_date.gte':day,'air_date.lte':day,without_genres:'10763,10767'});
-      list=(await api('/discover/'+type,p)).results;
-    }
-    const cards=await Promise.all(list.map(async x=>{
-      const w=(await api(`/${type}/${x.id}/watch/providers`)).results[region];
-      const names=[...new Set((w?.flatrate||[]).map(p=>p.provider_name))].slice(0,2).join('، ');
-      return card(type,x,names);
-    }));
+    const [en,ko]=await Promise.all([find(type,day,'en','US'),find(type,day,'ko','KR')]);
     if(id!==run) return;
-    box.replaceChildren(...cards);
-    if(!cards.length) box.innerHTML='<p class="msg">بۆ ئەم ڕۆژە هیچ نەدۆزرایەوە. ڕۆژ یان وڵاتێکی تر تاقی بکەرەوە.</p>';
+    const all=en.concat(ko).sort((a,b)=>b.x.popularity-a.x.popularity);
+    box.replaceChildren(...all.map(({x,region})=>{
+      const b=el('button'),name=x.title||x.name;b.type='button';b.title=name;b.setAttribute('aria-label',name);
+      if(x.poster_path){const img=el('img');img.src='https://image.tmdb.org/t/p/w154'+x.poster_path;img.alt='';img.loading='lazy';b.append(img);}else{b.textContent=name;b.dir='auto';}b.setAttribute('aria-expanded','false');
+      b.onclick=()=>details(type,x,region,b);
+      if(type==='tv') episodeOn(x.id,day).then(ep=>{
+        if(!ep) return;
+        x.episode=ep;
+        const tag=el('span',ep);tag.className='rl-ep';tag.dir='ltr';b.append(tag);
+        b.setAttribute('aria-label',name+' '+ep);
+      });
+      return b;
+    }));
+    if(!all.length) box.innerHTML='<p class="msg">بۆ ئەم ڕۆژە هیچ نەدۆزرایەوە.</p>';
   }catch(e){
     if(id!==run) return;
     box.textContent=e.message.includes('fetch')?'پەیوەندی نەکرا. ئینتەرنێتەکەت بپشکنە.':e.message;
   }
 }
 
+async function search(){
+  const q=$('rlQ').value.trim(),card=$('rlSearchCard'),box=$('rl-search'),info=$('rl-search-info');
+  info.hidden=true;info.replaceChildren();
+  if(!q){card.hidden=true;return;}
+  card.hidden=false;
+  key=(store.get('tmdb_api_key')||'').trim();
+  if(!key){box.textContent='سەرەتا کلیلی TMDB لە تابی «زانیاری فیلم» دابنێ.';return;}
+  box.textContent='چاوەڕێ بکە…';
+  try{
+    const list=(await api('/search/multi',{query:q})).results.filter(x=>x.media_type==='movie'||x.media_type==='tv');
+    if($('rlQ').value.trim()!==q) return;
+    box.replaceChildren(...list.map(x=>{
+      const name=x.title||x.name,year=(x.release_date||x.first_air_date||'').slice(0,4),b=el('button');
+      b.type='button';b.title=name+' '+year;b.setAttribute('aria-label',b.title);b.setAttribute('aria-expanded','false');
+      if(x.poster_path){const img=el('img');img.src='https://image.tmdb.org/t/p/w154'+x.poster_path;img.alt='';b.append(img);}else{b.textContent=b.title;b.dir='auto';}
+      b.onclick=()=>details(x.media_type,x,x.original_language==='ko'?'KR':'US',b,'search');
+      return b;
+    }));
+    if(!list.length) box.textContent='هیچ نەدۆزرایەوە. ناوەکە بە ئینگلیزی تاقی بکەرەوە.';
+  }catch(e){box.textContent=e.message.includes('fetch')?'پەیوەندی نەکرا.':e.message;}
+}
+
 function load(){
   key=(store.get('tmdb_api_key')||'').trim();
   if(!key){['movie','tv'].forEach(t=>$('rl-'+t).innerHTML='<p class="msg">سەرەتا کلیلی TMDB لە تابی «زانیاری فیلم» دابنێ.</p>');return}
-  const id=++run,day=$('rlDate').value,region=$('rlRegion').value;
+  const id=++run,day=$('rlDate').value;
   if(!day) return;
-  section('movie',day,region,id);section('tv',day,region,id);
+  section('movie',day,id);section('tv',day,id);
 }
 const fmt=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const step=n=>{const d=new Date($('rlDate').value+'T12:00');d.setDate(d.getDate()+n);$('rlDate').value=fmt(d);load()};
 $('rlDate').value=fmt(new Date());
+$('rlFind').onclick=search;
+$('rlQ').onkeydown=e=>{if(e.key==='Enter') search();};
+$('rlQ').oninput=()=>{if(!$('rlQ').value) search();};
 $('rlPrev').onclick=()=>step(-1);
 $('rlNext').onclick=()=>step(1);
 $('rlDate').onchange=load;
-$('rlRegion').onchange=load;
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.tab-btn[data-tab="release"]'))load()},true);
 })();
 </script>
