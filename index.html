@@ -2251,6 +2251,30 @@
 </style>
 <meta name="theme-color" content="#0b1020" id="metaTheme">
 <script>
+/* یەک فەرمانی کۆپی بۆ هەموو پەڕەکە: true دەگەڕێنێتەوە تەنها کاتێک بەڕاستی کۆپی کرابێت */
+window.PS_copy=async function(text){
+  text=String(text==null?'':text);
+  let done=false,ta=null;
+  const prev=document.activeElement;
+  const onCopy=e=>{if(!e.clipboardData)return;e.clipboardData.setData('text/plain',text);e.preventDefault();e.stopImmediatePropagation();done=true;};
+  try{
+    ta=document.createElement('textarea');
+    ta.value=text||' ';ta.readOnly=true;
+    ta.style.cssText='position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px';
+    /* لە شاشەی پڕدا دەبێت لەناو خودی توخمە شاشەپڕەکە بێت */
+    (document.fullscreenElement||document.webkitFullscreenElement||document.body).appendChild(ta);
+    ta.focus({preventScroll:true});ta.select();ta.setSelectionRange(0,ta.value.length);
+    document.addEventListener('copy',onCopy,true);
+    document.execCommand('copy');
+  }catch(_){}
+  document.removeEventListener('copy',onCopy,true);
+  if(ta)ta.remove();
+  try{if(prev&&prev!==document.body&&prev.focus)prev.focus({preventScroll:true});}catch(_){}
+  if(done)return true;
+  try{await navigator.clipboard.writeText(text);return true;}catch(_){return false;}
+};
+</script>
+<script>
 (function(){
   "use strict";
   var KEY='presub_theme_v1';
@@ -4017,34 +4041,10 @@
   }
 
   function copyTextToClipboard(text, onDone, onError){
-    text = nl(text);
-    function legacyFallback(){
-      try{
-        const tmp = document.createElement('textarea');
-        tmp.value = text;
-        tmp.setAttribute('readonly', '');
-        tmp.style.position = 'fixed';
-        tmp.style.top = '0';
-        tmp.style.left = '0';
-        tmp.style.opacity = '0';
-        document.body.appendChild(tmp);
-        tmp.focus();
-        tmp.select();
-        tmp.setSelectionRange(0, text.length);
-        const ok = document.execCommand('copy');
-        document.body.removeChild(tmp);
-        if(ok){ if(onDone) onDone(); }
-        else { if(onError) onError(); }
-      } catch(e){
-        if(onError) onError();
-      }
-    }
-
-    if(navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext){
-      navigator.clipboard.writeText(text).then(()=>{ if(onDone) onDone(); }).catch(legacyFallback);
-    } else {
-      legacyFallback();
-    }
+    window.PS_copy(nl(text)).then(ok=>{
+      if(ok){ if(onDone) onDone(); }
+      else if(onError) onError();
+    });
   }
 
   // کۆپیکردن + گۆڕینی کاتیی نووسینی دوگمەکە
@@ -5837,8 +5837,7 @@ menu.addEventListener('pointerup',e=>{
 menu.addEventListener('pointercancel',()=>{cpEl=null;cpCol=null;});
 document.addEventListener('click',e=>{if(!menu.contains(e.target))closeMenu();});
 async function copy(t){
-  try{await navigator.clipboard.writeText(t);}
-  catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();}
+  if(!await window.PS_copy(t))throw new Error('copy failed');
 }
 /* add block: an EMPTY block right under block i, with the same time as block i (times are copied, never changed).
    Numbers of the blocks after it move on by one; everything remembered by block position (undo, replace) moves with them. */
@@ -5916,10 +5915,10 @@ menu.addEventListener('click',async e=>{
     case 'mergeprev':if(i>0)mergeNext(i-1);break;
     case 'mergenext':mergeNext(i);break;
     case 'delblk':if(S.blocks.length>1&&await seConfirm('بلۆکی '+b.n+' دەسڕدرێتەوە و ژمارەی بلۆکەکانی دوای ئەمە یەک کەم دەبنەوە. بەردەوام بیت؟'))delBlock(i);break;
-    case 'copy':await copy(b.x);break;
-    case 'time':await copy(b.t);break;
+    case 'copy':try{await copy(b.x);say('✓ دەقەکە کۆپی کرا');}catch(_){say('کۆپیکردن سەرکەوتوو نەبوو');}break;
+    case 'time':try{await copy(b.t);say('✓ کاتەکە کۆپی کرا');}catch(_){say('کۆپیکردن سەرکەوتوو نەبوو');}break;
     case 'paste':
-      try{setText(i,await navigator.clipboard.readText(),true);}
+      try{const v=await navigator.clipboard.readText();if(v)setText(i,v,true);else say('کلیپبۆرد بەتاڵە');}
       catch(_){seAlert('ڕێگەپێدان بە پەیست نەدراوە. لە ناو دەقەکە Ctrl+V بەکاربهێنە.');}
       break;
     case 'undo':if(h.i>0){h.i--;setText(i,h.s[h.i],false);}break;
@@ -7450,13 +7449,7 @@ function downloadRec(rec){
   setTimeout(() => URL.revokeObjectURL(url), 1500);
 }
 async function copyText(text){
-  try { await navigator.clipboard.writeText(text); return true; } catch (_) {}
-  try {
-    const ta = document.createElement("textarea");
-    ta.value = text; ta.style.cssText = "position:fixed;opacity:0;top:0;left:0";
-    document.body.appendChild(ta); ta.select();
-    const ok = document.execCommand("copy"); ta.remove(); return ok;
-  } catch (_) { return false; }
+  return window.PS_copy(text);
 }
 function flash(btn, label){
   if (!btn.dataset.o) btn.dataset.o = btn.textContent;
@@ -8282,8 +8275,7 @@ admSearch.addEventListener("input", applyFilter);
   tCopy.addEventListener('click',function(){
     var txt=tOut.value;if(!txt)return;
     var ok=function(){tSay('success','وەرگێڕانەکە کۆپی کرا ✓');};
-    var fb=function(){tOut.select();try{document.execCommand('copy');ok();}catch(_){tSay('error','کۆپیکردن سەرنەکەوت.');}};
-    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(ok,fb);else fb();
+    window.PS_copy(txt).then(function(done){if(done)ok();else tSay('error','کۆپیکردن سەرنەکەوت.');});
   });
   tDl.addEventListener('click',function(){
     var body=tOut.value;if(!body.trim())return;
@@ -8364,8 +8356,7 @@ admSearch.addEventListener("input", applyFilter);
       var acts=document.createElement('div');acts.className='ch-acts';
       var cp=document.createElement('button');cp.type='button';cp.className='ch-copy';cp.textContent='کۆپیکردن';
       cp.addEventListener('click',function(){
-        var done=function(){cp.textContent='کۆپی کرا ✓';setTimeout(function(){cp.textContent='کۆپیکردن';},1500);};
-        try{navigator.clipboard.writeText(text).then(done,done);}catch(_){done();}
+        window.PS_copy(text).then(function(ok){cp.textContent=ok?'کۆپی کرا ✓':'کۆپی نەکرا';setTimeout(function(){cp.textContent='کۆپیکردن';},1500);});
       });
       acts.appendChild(cp);b.appendChild(acts);
     }
