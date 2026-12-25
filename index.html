@@ -2014,7 +2014,6 @@
      turned the background behind text light grey. Keep everything behind text dark. */
   html[data-theme="black"][style] #pentaNet{opacity:.12;}
   html[data-theme="black"]{--lg-tint:rgba(10,10,13,.80);--lg-field:rgba(8,8,11,.82);}
-  html[data-theme="green"]{--lg-tint:rgba(29,50,43,.86);--lg-field:rgba(17,31,27,.85);}
   html[data-theme="black"] body::before,html[data-theme="black"] body::after{opacity:.35;}
   html[data-theme="black"] #panel-seditor .se-list{--se-hi:rgba(255,255,255,.09);--se-chip:rgba(255,255,255,.08);}
   html[data-theme="black"] #panel-seditor .se-list:not(.solo) .se-blk:nth-child(odd){background-color:#161618;}
@@ -2282,7 +2281,7 @@ window.PS_copy=async function(text){
      line = soft accent border, bg/bg2 = page, s = cards, s2 = inputs, b/bs = borders, t/td/tf = text shades */
   var T=[
     {id:'black',n:'ڕەشی تەواو',dark:1,on:'#000000',a:'#d8d8dd',lt:'#ffffff',dim:'#b2b2b8',soft:'#19191d',ink:'#f1f1f4',line:'#3a3a40',bg:'#000000',bg2:'#050506',s:'#0a0a0c',s2:'#111113',b:'#28282d',bs:'#1b1b1f',t:'#f5f5f7',td:'#c2c2c9',tf:'#93939b',ds:'#26181b',os:'#1a1d1a'},
-    {id:'green',n:'سەوزی S22',dark:1,on:'#10201a',a:'#9cc3b2',lt:'#c4e0d3',dim:'#7fa796',soft:'#24403a',ink:'#c4e0d3',line:'#4c6e62',bg:'#111f1b',bg2:'#162722',s:'#1d322b',s2:'#27423a',b:'#3d5c51',bs:'#2f4a41',t:'#f0f6f3',td:'#c3d5cd',tf:'#93ada2',ds:'#3a2426',os:'#1f3a2c'}
+    {id:'white',n:'سپی',dark:0,on:'#ffffff',a:'#2f5fd0',lt:'#3f70de',dim:'#244ba8',soft:'#e7eefc',ink:'#1f47a8',line:'#b7c8f0',bg:'#f4f6fb',bg2:'#eceff6',s:'#ffffff',s2:'#f0f3f9',b:'#cbd2e1',bs:'#dde2ee',t:'#141a2b',td:'#424b62',tf:'#636c84'}
   ];
   var applied=[];
   function rgb(h){h=h.replace('#','');return parseInt(h.slice(0,2),16)+','+parseInt(h.slice(2,4),16)+','+parseInt(h.slice(4,6),16);}
@@ -2307,13 +2306,13 @@ window.PS_copy=async function(text){
         set('--se-ring','rgba(255,255,255,.08)');
         set('--se-flat',t.s2||t.s);
       }
-      if(!t.dark){set('--danger','#d6455a');set('--danger-soft','#fdebee');set('--ok',t.a);set('--ok-soft',t.soft);set('--shadow-pop','0 18px 40px -16px rgba(20,30,28,.35)');set('--match','#e8b100');}if(t.dark){
+      if(!t.dark){set('--danger','#d6455a');set('--danger-soft','#fdebee');set('--ok',t.a);set('--ok-soft',t.soft);set('--shadow-pop','0 18px 40px -16px rgba(20,30,50,.3)');set('--shadow-card','0 1px 2px rgba(20,30,50,.08), 0 8px 22px -14px rgba(20,30,50,.25)');set('--match','#e8b100');}if(t.dark){
         set('--danger-soft',t.ds);set('--ok',t.lt);set('--ok-soft',t.soft);
         set('--shadow-card','0 1px 2px rgba(0,0,0,.35), 0 10px 26px -14px rgba(0,0,0,.7)');
         set('--shadow-pop','0 14px 34px -10px rgba(0,0,0,.75)');
       }
     }
-    st.colorScheme=t.dark?'dark':'';
+    st.colorScheme=t.dark?'dark':'light';
     r.setAttribute('data-theme',t.id);
     var m=document.getElementById('metaTheme');
     if(m)m.setAttribute('content',t.bg||'#0b1020');
@@ -2326,6 +2325,11 @@ window.PS_copy=async function(text){
   apply(saved||'black',false);
 })();
 </script>
+<style>
+html[data-theme="white"]{--lg-tint:rgba(255,255,255,.92);--lg-field:#f0f3f9;--lg-fill:rgba(47,95,208,.07);--lg-fill-hi:rgba(47,95,208,.14);--lg-edge:rgba(20,30,60,.14);--lg-rim:rgba(255,255,255,.9);--lg-shade:rgba(20,30,60,.18);--lg-blob-a:.12;
+--se-bg:linear-gradient(160deg,#1b2233,#111624);--se-flat:#151b2a;--se-fg:#f2f5fc;}
+html[data-theme="white"] #pentaNet{opacity:.1;}
+</style>
 </head>
 <body>
 <div id="pentaNet" aria-hidden="true"></div>
@@ -2392,6 +2396,7 @@ window.PS_copy=async function(text){
     <button class="tab-btn" data-tab="chat" type="button" aria-label="چات" title="چات"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path pathLength="1" d="M21 12a8.5 8.5 0 0 1-12.2 7.6L3.5 20.5l1.2-4.6A8.5 8.5 0 1 1 21 12z" style="--i:0;--sx:-3px;--sy:4px"/><path pathLength="1" d="M8.5 10.5h7" style="--i:1;--sx:5px;--sy:-3px"/><path pathLength="1" d="M8.5 14h4" style="--i:2;--sx:-5px;--sy:3px"/></svg><span class="tab-lbl"><span>چات</span></span></button>
     <button class="tab-btn" data-tab="player" type="button" aria-label="پلەیەر" title="پلەیەر"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path pathLength="1" d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z" style="--i:0;--sx:0px;--sy:-5px"/><path pathLength="1" d="M10 8.5v7l6-3.5z" style="--i:1;--sx:-5px;--sy:3px"/></svg><span class="tab-lbl"><span>پلەیەر</span></span></button>
     <button class="tab-btn" data-tab="movie" type="button" aria-label="زانیاری فیلم" title="زانیاری فیلم"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path pathLength="1" d="M5.5 5h13A1.5 1.5 0 0 1 20 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5v-11A1.5 1.5 0 0 1 5.5 5z" style="--i:0;--sx:0px;--sy:-4px"/><path pathLength="1" d="M8 5v14" style="--i:1;--sx:-5px;--sy:0px"/><path pathLength="1" d="M16 5v14" style="--i:2;--sx:5px;--sy:0px"/><path pathLength="1" d="M4 9.5h4M4 14.5h4" style="--i:3;--sx:-5px;--sy:4px"/><path pathLength="1" d="M16 9.5h4M16 14.5h4" style="--i:4;--sx:5px;--sy:4px"/></svg><span class="tab-lbl"><span>زانیاری فیلم</span></span></button>
+    <button class="tab-btn" data-tab="release" type="button" aria-label="بڵاوبوونەوەکان" title="بڵاوبوونەوەکان"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M4 5h16v15H4zM4 10h16M8 3v4M16 3v4"/></svg></button>
     <button class="tab-btn" data-tab="chunk" type="button" aria-label="هەڵەچن" title="هەڵەچن"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path pathLength="1" d="M6 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" style="--i:0;--sx:-4px;--sy:-4px"/><path pathLength="1" d="M6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" style="--i:1;--sx:-4px;--sy:4px"/><path pathLength="1" d="M20 4 8.1 15.9" style="--i:2;--sx:5px;--sy:-5px"/><path pathLength="1" d="M14.5 14.5 20 20" style="--i:3;--sx:5px;--sy:5px"/><path pathLength="1" d="M8.1 8.1 12 12" style="--i:4;--sx:0px;--sy:0px"/></svg><span class="tab-lbl"><span>هەڵەچن</span></span></button>
     <button class="tab-btn" data-tab="compare" type="button" aria-label="بەراورد" title="بەراورد"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path pathLength="1" d="M4 8h15" style="--i:0;--sx:6px;--sy:0px"/><path pathLength="1" d="M15.5 4.5 19 8l-3.5 3.5" style="--i:1;--sx:4px;--sy:0px"/><path pathLength="1" d="M20 16H5" style="--i:2;--sx:-6px;--sy:0px"/><path pathLength="1" d="M8.5 12.5 5 16l3.5 3.5" style="--i:3;--sx:-4px;--sy:0px"/></svg><span class="tab-lbl"><span>بەراورد</span></span></button>
   </nav>
@@ -2565,7 +2570,7 @@ window.PS_copy=async function(text){
         <div id="seMenu"></div>
         <div id="seDlg" class="se-hide" dir="rtl" role="dialog" aria-modal="true"><div class="se-dlg-box"><div id="seDlgMsg"></div><input type="text" id="seDlgIn" class="se-hide" dir="auto" autocomplete="off" spellcheck="false"><div class="se-dlg-btns"><button class="btn btn-primary" id="seDlgOk" type="button">باشە</button><button class="btn btn-ghost" id="seDlgNo" type="button">پاشگەزبوونەوە</button></div></div></div>
         <div id="seToast" role="status" aria-live="polite"></div>
-        <button id="seRleDel" class="se-hide" type="button" title="لابردنی U+202B" aria-label="لابردنی U+202B">✕ لابردنی 202B</button>
+        <button id="seRleDel" class="se-hide" type="button" title="لابردنی U+202B" aria-label="لابردنی U+202B">✕ لابردنی کۆدە نەبینراوەکان</button>
         <button id="seAnOpt" class="se-hide" type="button" title="شوێنی {\an8}" aria-label="شوێنی {\an8}"></button>
       </div>
     </div>
@@ -3003,6 +3008,38 @@ window.PS_copy=async function(text){
 
 
   <!-- ===================== TAB: PLAYER ===================== -->
+  <section class="panel" id="panel-release">
+    <style>
+      #panel-release .rl-bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;}
+      #panel-release .rl-bar .text-input{width:auto;flex:1 1 110px;min-width:0;}
+      #panel-release .rl-grid{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:6px;}
+      #panel-release .rl-grid>a{flex:0 0 100px;scroll-snap-align:start;}
+      #panel-release .card{padding:12px;margin-bottom:10px;}
+      #panel-release h2{font-size:15px;margin:0 0 8px;}
+      #panel-release .sub{font-size:12px;margin:0;}
+      #panel-release .btn,#panel-release .rl-bar .text-input{font-size:12px;padding:6px 10px;min-height:0;}
+      #panel-release .rl-grid a{color:var(--text);text-decoration:none;background:var(--surface-2);border:1px solid var(--border-soft);border-radius:var(--radius-sm);padding:4px;}
+      #panel-release .rl-grid a:hover,#panel-release .rl-grid a:focus-visible{border-color:var(--accent);}
+      #panel-release .rl-grid img,#panel-release .no{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:10px;display:block;}
+      #panel-release .rl-grid b{display:block;font-size:11.5px;line-height:1.4;margin-top:3px;}
+      #panel-release .rl-grid small{display:block;font-size:10px;}
+      #panel-release small,#panel-release .msg{color:var(--text-dim);}
+    </style>
+    <div class="card">
+      <h2><span class="step-badge">◷</span>ئەمڕۆ چی بڵاودەبێتەوە؟</h2>
+      <p class="sub">فیلم و ئەڵقە نوێیەکانی سەر پلاتفۆرمەکان.</p>
+      <div class="rl-bar">
+        <button class="btn btn-ghost" id="rlPrev" type="button">ڕۆژی پێشوو</button>
+        <input class="text-input" type="date" id="rlDate" aria-label="بەروار">
+        <button class="btn btn-ghost" id="rlNext" type="button">ڕۆژی دواتر</button>
+        <select class="text-input" id="rlRegion" aria-label="وڵات"><option value="US">ئەمریکا</option><option value="KR">کۆریا</option></select>
+      </div>
+    </div>
+    <div class="card"><h2>فیلمەکان</h2><div id="rl-movie" class="rl-grid"></div></div>
+    <div class="card"><h2>دراماکان</h2><div id="rl-tv" class="rl-grid"></div></div>
+    <p><small>زانیاری: TMDB و JustWatch. This product uses the TMDB API but is not endorsed or certified by TMDB.</small></p>
+  </section>
+
   <section class="panel" id="panel-admin">
     <div class="card adm-head">
       <div class="adm-top">
@@ -5399,6 +5436,13 @@ function splitLong(x,max,gap){
     let best=-1;
     if(marks.length>=2&&vp[marks[1]]-vp[marks[0]]<gap)best=marks[1];
     else if(marks.length)best=marks[0];
+    /* a punctuation cut that leaves one part over the limit is replaced by the balanced cut below, if that one is shorter */
+    const longest=q=>Math.max(vp[q],vp[txt.length]-vp[q+1]);
+    if(best>=0&&longest(best)>max){
+      for(let q=3;q<txt.length-3;q++){
+        if(txt[q]===' '&&!br[q]&&!qm[q]&&longest(q)<longest(best))best=q;
+      }
+    }
     if(best>=0)cuts.push(best);
     else{
       /* no punctuation: old behaviour — the space nearest to the middle */
@@ -5837,6 +5881,8 @@ menu.addEventListener('pointerup',e=>{
 menu.addEventListener('pointercancel',()=>{cpEl=null;cpCol=null;});
 document.addEventListener('click',e=>{if(!menu.contains(e.target))closeMenu();});
 async function copy(t){
+  /* the modern clipboard first; the older hidden-textarea way only if the browser refuses it */
+  try{await navigator.clipboard.writeText(t);return;}catch(_){}
   if(!await window.PS_copy(t))throw new Error('copy failed');
 }
 /* add block: an EMPTY block right under block i, with the same time as block i (times are copied, never changed).
@@ -6333,7 +6379,8 @@ bulkBtn();
 $('seSp').onclick=()=>{if(!S)return;const n=bulk(fixSpaces);say(n?('✓ سپەیسی زیادە لابرا لە '+n+' بلۆکدا'):'هیچ سپەیسی زیادە نەدۆزرایەوە');};
 /* tapping the add button also opens a small remove button right under it */
 const rleDel=$('seRleDel');let rleDelT;
-const delRle=x=>x.replace(/[\u202B\u202C]/g,'');
+/* every invisible mark; U+200C and U+200D are kept because Kurdish / Persian spelling needs them */
+const delRle=x=>x.replace(/[\u00AD\u061C\u200B\u200E\u200F\u202A-\u202E\u2060-\u2064\u2066-\u2069\uFEFF]/g,'');
 function rleDelHide(){clearTimeout(rleDelT);rleDel.classList.add('se-hide');toast.style.removeProperty('top');}
 function rleDelShow(){
   rleDel.classList.remove('se-hide');
@@ -6345,7 +6392,7 @@ function rleDelShow(){
   clearTimeout(rleDelT);rleDelT=setTimeout(rleDelHide,5000);
 }
 $('seRle').onclick=()=>{if(!S)return;const n=bulk(addRle);say(n?('✓ U+202B زیادکرا لە '+n+' بلۆکدا'):'U+202B پێشتر لە هەموو بلۆکەکان هەیە');rleDelShow();};
-rleDel.onclick=()=>{rleDelHide();if(!S)return;const n=bulk(delRle);say(n?('✓ U+202B لابرا لە '+n+' بلۆکدا'):'هیچ U+202B نەدۆزرایەوە');};
+rleDel.onclick=()=>{rleDelHide();if(!S)return;S.blocks.forEach(b=>{b.n=delRle(b.n);b.t=delRle(b.t);});const n=bulk(delRle);save(true);say(n?('✓ کۆدە نەبینراوەکان لابران لە '+n+' بلۆکدا'):'هیچ کۆدێکی نەبینراو نەدۆزرایەوە');};
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#seRle,#seRleDel'))rleDelHide();},true);
 $('seTools').addEventListener('scroll',rleDelHide,{passive:true});
 window.addEventListener('resize',rleDelHide);
@@ -8407,5 +8454,87 @@ admSearch.addEventListener("input", applyFilter);
 })();
 </script>
 
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}}};
+const WANT=/netflix|amazon prime video|disney|apple tv|hbo max|^max$|hulu|paramount|shahid|osn|peacock|crunchyroll|tving|wavve|coupang|watcha/i;
+let key='',run=0;
+const cache={};
+
+async function api(path,params={}){
+  const u=new URL('https://api.themoviedb.org/3'+path);
+  Object.entries(params).forEach(([k,v])=>u.searchParams.set(k,v));
+  const opt={};
+  if(key.length>40) opt.headers={Authorization:'Bearer '+key};
+  else u.searchParams.set('api_key',key);
+  const r=await fetch(u,opt);
+  if(!r.ok) throw new Error(r.status===401?'کلیلەکە هەڵەیە. دووبارە کۆپی بکە.':'هەڵەی TMDB: '+r.status);
+  return r.json();
+}
+
+async function providers(type,region){
+  const k=type+region;
+  if(!cache[k]){
+    const d=await api('/watch/providers/'+type,{watch_region:region});
+    cache[k]=d.results.filter(p=>WANT.test(p.provider_name)).map(p=>p.provider_id).join('|');
+  }
+  return cache[k];
+}
+
+function card(type,x,names){
+  const a=document.createElement('a');
+  a.href=`https://www.themoviedb.org/${type}/${x.id}`;a.target='_blank';a.rel='noopener';
+  const img=document.createElement(x.poster_path?'img':'div');
+  if(x.poster_path){img.src='https://image.tmdb.org/t/p/w342'+x.poster_path;img.alt='';img.loading='lazy'}else img.className='no';
+  const t=document.createElement('b');t.dir='auto';t.textContent=x.title||x.name;
+  const s=document.createElement('small');s.dir='auto';s.textContent=names;
+  a.append(img,t,s);return a;
+}
+
+async function section(type,day,region,id){
+  const box=$('rl-'+type);
+  box.innerHTML='<p class="msg">چاوەڕێ بکە…</p>';
+  try{
+    const ids=await providers(type,region);
+    let list=[];
+    if(ids){
+      const p={watch_region:region,with_watch_providers:ids,with_watch_monetization_types:'flatrate',sort_by:'popularity.desc'};
+      if(type==='movie') Object.assign(p,{region,with_release_type:4,'release_date.gte':day,'release_date.lte':day});
+      else Object.assign(p,{'air_date.gte':day,'air_date.lte':day,without_genres:'10763,10767'});
+      list=(await api('/discover/'+type,p)).results;
+    }
+    const cards=await Promise.all(list.map(async x=>{
+      const w=(await api(`/${type}/${x.id}/watch/providers`)).results[region];
+      const names=[...new Set((w?.flatrate||[]).map(p=>p.provider_name))].slice(0,2).join('، ');
+      return card(type,x,names);
+    }));
+    if(id!==run) return;
+    box.replaceChildren(...cards);
+    if(!cards.length) box.innerHTML='<p class="msg">بۆ ئەم ڕۆژە هیچ نەدۆزرایەوە. ڕۆژ یان وڵاتێکی تر تاقی بکەرەوە.</p>';
+  }catch(e){
+    if(id!==run) return;
+    box.textContent=e.message.includes('fetch')?'پەیوەندی نەکرا. ئینتەرنێتەکەت بپشکنە.':e.message;
+  }
+}
+
+function load(){
+  key=(store.get('tmdb_api_key')||'').trim();
+  if(!key){['movie','tv'].forEach(t=>$('rl-'+t).innerHTML='<p class="msg">سەرەتا کلیلی TMDB لە تابی «زانیاری فیلم» دابنێ.</p>');return}
+  const id=++run,day=$('rlDate').value,region=$('rlRegion').value;
+  if(!day) return;
+  section('movie',day,region,id);section('tv',day,region,id);
+}
+const fmt=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const step=n=>{const d=new Date($('rlDate').value+'T12:00');d.setDate(d.getDate()+n);$('rlDate').value=fmt(d);load()};
+$('rlDate').value=fmt(new Date());
+$('rlPrev').onclick=()=>step(-1);
+$('rlNext').onclick=()=>step(1);
+$('rlDate').onchange=load;
+$('rlRegion').onchange=load;
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.tab-btn[data-tab="release"]'))load()},true);
+})();
+</script>
 </body>
 </html>
