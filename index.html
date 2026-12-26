@@ -2330,6 +2330,27 @@ html[data-theme="white"]{--lg-tint:rgba(255,255,255,.92);--lg-field:#f0f3f9;--lg
 --se-bg:linear-gradient(160deg,#1b2233,#111624);--se-flat:#151b2a;--se-fg:#f2f5fc;}
 html[data-theme="white"] #pentaNet{opacity:.1;}
 </style>
+<style>
+/* editor blocks: light cards with black text, white theme only */
+html[data-theme="white"] #panel-seditor .se-list .se-meta em.se-an{background:#e0e4ee!important;color:#1f2a44!important;}
+html[data-theme="white"] #panel-seditor .se-list .se-meta em.se-an svg{color:#1f2a44!important;stroke:#1f2a44;opacity:1!important;}
+/* shorter blocks: the text sits just under the times */
+/* less space between the toolbar and the blocks (the 40px above a later page stays: the "earlier" button sits there) */
+html[data-theme] #panel-seditor .se-bar{margin-bottom:4px!important;}
+html[data-theme] #panel-seditor .se-list{padding-top:0!important;}
+html[data-theme] #panel-seditor .se-list:not(.solo) .se-blk.se-ff[data-i="0"]{margin-top:0!important;}
+html[data-theme] #panel-seditor .se-list .se-blk:not(.se-off){padding:3px 8px 2px!important;row-gap:0!important;}
+html[data-theme] #panel-seditor .se-list .se-blk .se-tw{margin:0!important;padding-top:0!important;padding-bottom:0!important;min-height:0!important;}
+html[data-theme] #panel-seditor .se-list .se-blk .se-tw>*{padding-top:1px!important;padding-bottom:2px!important;min-height:0!important;line-height:1.55!important;}
+html[data-theme="white"] #panel-seditor .se-list{--se-fg:#111318;--se-caret:#000;--se-flat:#fff;--text:#111318;--text-dim:#474d5c;--text-faint:#6b7180;--surface:#fff;--surface-2:#eef0f5;--border:#d5d9e3;--border-soft:#e3e6ee;--se-hi:rgba(var(--accent-rgb),.2);--se-chip:#eef0f5;--ok:#1f9d57;--accent-ink:#1f2a44;--accent-soft:#e0e4ee;}
+html[data-theme="white"] #panel-seditor .se-list .se-meta b{background:#111318;color:#fff;}
+html[data-theme="white"] #panel-seditor .se-list .se-blk{background-image:none;color:#111318;}
+html[data-theme="white"] #panel-seditor .se-list .se-blk:nth-child(odd){background-color:#fff!important;}
+html[data-theme="white"] #panel-seditor .se-list .se-blk:nth-child(even){background-color:#e6ebf5!important;}
+html[data-theme="white"] #panel-seditor .se-list .se-blk.cur{box-shadow:inset -4px 0 0 var(--accent);}
+html[data-theme="white"] #panel-seditor .se-list .se-blk::after{display:none!important;}
+html[data-theme="white"] #panel-seditor .se-list .se-blk .se-tw,html[data-theme="white"] #panel-seditor .se-list .se-blk .se-tw textarea{color:#111318;caret-color:#000;}
+</style>
 </head>
 <body>
 <div id="pentaNet" aria-hidden="true"></div>
@@ -2397,6 +2418,7 @@ html[data-theme="white"] #pentaNet{opacity:.1;}
     <button class="tab-btn" data-tab="player" type="button" aria-label="پلەیەر" title="پلەیەر"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path pathLength="1" d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z" style="--i:0;--sx:0px;--sy:-5px"/><path pathLength="1" d="M10 8.5v7l6-3.5z" style="--i:1;--sx:-5px;--sy:3px"/></svg><span class="tab-lbl"><span>پلەیەر</span></span></button>
     <button class="tab-btn" data-tab="movie" type="button" aria-label="زانیاری فیلم" title="زانیاری فیلم"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path pathLength="1" d="M5.5 5h13A1.5 1.5 0 0 1 20 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5v-11A1.5 1.5 0 0 1 5.5 5z" style="--i:0;--sx:0px;--sy:-4px"/><path pathLength="1" d="M8 5v14" style="--i:1;--sx:-5px;--sy:0px"/><path pathLength="1" d="M16 5v14" style="--i:2;--sx:5px;--sy:0px"/><path pathLength="1" d="M4 9.5h4M4 14.5h4" style="--i:3;--sx:-5px;--sy:4px"/><path pathLength="1" d="M16 9.5h4M16 14.5h4" style="--i:4;--sx:5px;--sy:4px"/></svg><span class="tab-lbl"><span>زانیاری فیلم</span></span></button>
     <button class="tab-btn" data-tab="release" type="button" aria-label="بڵاوبوونەوەکان" title="بڵاوبوونەوەکان"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M4 5h16v15H4zM4 10h16M8 3v4M16 3v4"/></svg></button>
+    <button class="tab-btn" data-tab="api" type="button" aria-label="کلیلەکانی API" title="کلیلەکانی API"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M8 11a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM11 12l9-9M16 7l3 3"/></svg></button>
     <button class="tab-btn" data-tab="chunk" type="button" aria-label="هەڵەچن" title="هەڵەچن"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path pathLength="1" d="M6 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" style="--i:0;--sx:-4px;--sy:-4px"/><path pathLength="1" d="M6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" style="--i:1;--sx:-4px;--sy:4px"/><path pathLength="1" d="M20 4 8.1 15.9" style="--i:2;--sx:5px;--sy:-5px"/><path pathLength="1" d="M14.5 14.5 20 20" style="--i:3;--sx:5px;--sy:5px"/><path pathLength="1" d="M8.1 8.1 12 12" style="--i:4;--sx:0px;--sy:0px"/></svg><span class="tab-lbl"><span>هەڵەچن</span></span></button>
     <button class="tab-btn" data-tab="compare" type="button" aria-label="بەراورد" title="بەراورد"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path pathLength="1" d="M4 8h15" style="--i:0;--sx:6px;--sy:0px"/><path pathLength="1" d="M15.5 4.5 19 8l-3.5 3.5" style="--i:1;--sx:4px;--sy:0px"/><path pathLength="1" d="M20 16H5" style="--i:2;--sx:-6px;--sy:0px"/><path pathLength="1" d="M8.5 12.5 5 16l3.5 3.5" style="--i:3;--sx:-4px;--sy:0px"/></svg><span class="tab-lbl"><span>بەراورد</span></span></button>
   </nav>
@@ -2594,8 +2616,8 @@ html[data-theme="white"] #pentaNet{opacity:.1;}
         <p class="sub">وەرگێڕانی خۆکاری SRT / VTT بۆ کوردیی سۆرانی. کلیلی API تەنها لە وێبگەڕەکەی خۆتدا پاشەکەوت دەبێت.</p>
 
         <div class="gm-sec">ژیریی دەستکرد</div>
-        <div class="field-label"><span>کلیلی Gemini API</span><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="gm-link">وەرگرتنی کلیل ↗</a></div>
-        <div class="gm-keyrow">
+        <div class="field-label api-moved"><span>کلیلی Gemini API</span><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="gm-link">وەرگرتنی کلیل ↗</a></div>
+        <div class="gm-keyrow api-moved">
           <input class="text-input ltr" id="gmKey" type="password" placeholder="AIzaSy..." autocomplete="off" spellcheck="false">
           <button class="btn btn-ghost" id="gmKeyVis" type="button">پیشاندان</button>
         </div>
@@ -2744,14 +2766,14 @@ html[data-theme="white"] #pentaNet{opacity:.1;}
         <h2>چات <span class="badge" id="chatBadge">gemini-3.8-flash</span>
           <button class="ch-ib" id="chatNew" type="button" title="چاتی نوێ" aria-label="چاتی نوێ"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
           <button class="ch-ib" id="chatCfgBtn" type="button" title="ڕێکخستن" aria-label="ڕێکخستن" aria-expanded="false" aria-controls="chatCfgBody"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/></svg></button>
-          <button class="ch-ib" id="chatKeyIc" type="button" title="کلیلی API" aria-label="کلیلی API"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/></svg></button>
+          <button class="ch-ib" id="chatKeyIc" type="button" data-go-api title="کلیلی API" aria-label="کلیلی API"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/></svg></button>
         </h2>
       </div>
 
       <div class="ch-fold-body" id="chatCfgBody"><div>
         <p class="sub" style="margin-top:10px;">گفتوگۆ لەگەڵ Gemini بە کوردیی سۆرانی. کلیلی API تەنها لە وێبگەڕەکەی خۆتدا پاشەکەوت دەبێت.</p>
         <div class="ch-grid2">
-          <div>
+          <div class="api-moved">
             <div class="field-label"><span>کلیلی Gemini API</span><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="ch-link">وەرگرتنی کلیل ↗</a></div>
             <div class="ch-keyrow">
               <input class="text-input ltr" id="chatKey" type="password" placeholder="AIzaSy..." autocomplete="off" spellcheck="false">
@@ -2960,23 +2982,23 @@ html[data-theme="white"] #pentaNet{opacity:.1;}
 
       <button type="button" id="mfCfgToggle" aria-expanded="false" aria-controls="mfCfgBody"
         style="display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:6px 12px;font:inherit;font-size:12.5px;color:var(--text-dim);background:var(--surface-2);border:1px solid var(--border-soft);border-radius:999px;cursor:pointer;">
-        <span>⚙ ڕێکخستنەکان (API)</span><span id="mfCfgWarn" style="color:var(--danger);display:none;">⚠</span><span id="mfCfgArrow">▾</span>
+        <span>⚙ لینکی IMDb</span><span id="mfCfgWarn" class="api-moved" style="color:var(--danger);display:none;">⚠</span><span id="mfCfgArrow">▾</span>
       </button>
 
       <div id="mfCfgBody" style="display:none;margin-top:12px;">
-        <div class="field-gap">
+        <div class="field-gap api-moved">
           <label class="label-sm">OMDb API Key (زانیاری IMDb — خۆڕایی)</label>
           <input type="text" id="omdbApiKey" class="text-input ltr" placeholder="لە omdbapi.com/apikey.aspx وەریبگرە (ئیمەیڵ دەنێرێت)">
           <div class="hint" id="omdbApiKeyStatus" style="margin-top:4px;color:var(--ok);"></div>
         </div>
 
-        <div class="field-gap">
+        <div class="field-gap api-moved">
           <label class="label-sm">Gemini API Key (بۆ وەرگێڕان)</label>
           <input type="text" id="geminiApiKey" class="text-input ltr" placeholder="کلیلەکەت لێرە بنووسە — لە aistudio.google.com وەریبگرە">
           <div class="hint" id="geminiApiKeyStatus" style="margin-top:4px;color:var(--ok);"></div>
         </div>
 
-        <div class="field-gap">
+        <div class="field-gap api-moved">
           <label class="label-sm">TMDB API Key (هەڵبژاردەیی — جێگرەوە ئەگەر OMDb نەبوو + گەڕانی تابی پەخشکەر)</label>
           <input type="text" id="mfApiKey" class="text-input ltr" placeholder="لە themoviedb.org/settings/api وەریبگرە">
           <div class="hint" id="mfApiKeyStatus" style="margin-top:4px;color:var(--ok);"></div>
@@ -3008,6 +3030,30 @@ html[data-theme="white"] #pentaNet{opacity:.1;}
 
 
   <!-- ===================== TAB: PLAYER ===================== -->
+  <section class="panel" id="panel-api">
+    <style>.api-moved{display:none!important;}#panel-api a{color:var(--accent-ink);}</style>
+    <div class="card">
+      <h2><span class="step-badge">⚿</span>کلیلەکانی API</h2>
+      <p class="sub">یەک جار لێرە دایبنێ، لە هەموو بەشەکان کاردەکات. تەنها لە وێبگەڕەکەی خۆتدا پاشەکەوت دەبێت.</p>
+      <div class="field-gap">
+        <label class="label-sm" for="apiGem">Gemini API</label>
+        <input class="text-input ltr" id="apiGem" type="password" autocomplete="off" spellcheck="false">
+        <div class="hint">وەرگێڕان، چات، زانیاری فیلم — <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">وەرگرتنی کلیل</a></div>
+      </div>
+      <div class="field-gap">
+        <label class="label-sm" for="apiTmdb">TMDB API</label>
+        <input class="text-input ltr" id="apiTmdb" type="password" autocomplete="off" spellcheck="false">
+        <div class="hint">بڵاوبوونەوەکان، زانیاری فیلم، پەخشکەر — <a href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener noreferrer">وەرگرتنی کلیل</a></div>
+      </div>
+      <div class="field-gap">
+        <label class="label-sm" for="apiOmdb">OMDb API</label>
+        <input class="text-input ltr" id="apiOmdb" type="password" autocomplete="off" spellcheck="false">
+        <div class="hint">نمرەی IMDb و زانیاری فیلم — <a href="https://www.omdbapi.com/apikey.aspx" target="_blank" rel="noopener noreferrer">وەرگرتنی کلیل</a></div>
+      </div>
+      <button class="btn btn-ghost" id="apiShow" type="button">پیشاندانی کلیلەکان</button>
+    </div>
+  </section>
+
   <section class="panel" id="panel-release">
     <style>
       #panel-release .rl-bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;}
@@ -4780,7 +4826,7 @@ html[data-theme="white"] #pentaNet{opacity:.1;}
     if(!q){ mfSearchStatus.textContent = 'ناوی فیلم یان دراماکە بنووسە.'; return; }
     const omdbKey = omdbKeyEl.value.trim();
     const tmdbKey = getApiKey();
-    if(!omdbKey && !tmdbKey){ mfSearchStatus.textContent = 'سەرەتا کلیلی OMDb (یان TMDB) دابنێ.'; openMfFold(); return; }
+    if(!omdbKey && !tmdbKey){ mfSearchStatus.textContent = 'سەرەتا کلیلی OMDb (یان TMDB) دابنێ.'; window.goApi('apiOmdb'); return; }
     btnMfSearch.disabled = true;
     mfSearchStatus.textContent = 'لە گەڕاندایە...';
     try{
@@ -4806,7 +4852,7 @@ html[data-theme="white"] #pentaNet{opacity:.1;}
     if(!link){ setStatus(statusMovie, 'error', 'تکایە لینکی IMDb بنووسە.'); return; }
     if(!id){ setStatus(statusMovie, 'error', 'لینکەکە دروست نییە. نموونە: https://www.imdb.com/title/tt34374553/'); return; }
     const gKey = getGeminiKey();
-    if(!gKey){ setStatus(statusMovie, 'error', 'تکایە کلیلی Gemini API بنووسە.'); openMfFold(); return; }
+    if(!gKey){ setStatus(statusMovie, 'error', 'تکایە کلیلی Gemini API بنووسە.'); window.goApi('apiGem'); return; }
 
     btnMovieGo.disabled = true;
     setStatus(statusMovie, 'info', 'کۆکردنەوەی زانیاری لە IMDb...');
@@ -4826,7 +4872,7 @@ html[data-theme="white"] #pentaNet{opacity:.1;}
       setStatus(statusMovie, 'success', 'زانیارییەکان بە سەرکەوتوویی ئامادەکران ✓');
       try{ movieResultCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }catch(e){}
     } catch(err){
-      if(err && err.message && err.message.indexOf('کلیلی OMDb') === 0) openMfFold();
+      if(err && err.message && err.message.indexOf('کلیلی OMDb') === 0) window.goApi('apiOmdb');
       setStatus(statusMovie, 'error', 'هەڵەیەک ڕوویدا: ' + (err && err.message ? err.message : 'دووبارە هەوڵبدەرەوە.'));
     } finally {
       btnMovieGo.disabled = false;
@@ -5420,9 +5466,22 @@ function quoteMask(txt){
    visible characters, the cut is made at the second one. A line with no usable punctuation falls back
    to the space nearest to its middle. */
 function splitLong(x,max,gap){
+  const {d,c}=splitColors(x),lines=d.split('\n').filter(l=>l.trim());
+  const seen=l=>l.replace(/\{[^{}]*\}|<[^>]*>|[\u200B\u200E\u200F\u202A-\u202E\u2066-\u2069]/g,'').trim();
+  /* nothing too long: the block is returned exactly as it was */
+  if(!lines.some(l=>seen(l).length>max))return x;
+  if(lines.length<2)return splitOne(x,max,gap);
+  /* two unbalanced lines are joined with a space and cut again; dialogue (- …) and 3+ lines are left alone */
+  if(lines.length>2||lines.some(l=>/^[-–—]|[-–—]$/.test(seen(l))))return x;
+  let nd='';const nc=[];nc.an=c.an>=0?0:-1;
+  const re=/[ \u202B\u202C\u200F]*\n[\u202B\u200F ]*/g;let last=0,m;
+  while((m=re.exec(d))){nd+=d.slice(last,m.index)+' ';nc.push(...c.slice(last,m.index),null);last=re.lastIndex;}
+  nd+=d.slice(last);nc.push(...c.slice(last));
+  const f=ensureRleAn(nd,nc),one=joinColors(f.d,f.c),out=splitOne(one,max,gap);
+  return out===one?x:out;
+}
+function splitOne(x,max,gap){
   if(gap==null)gap=42;
-  /* a block that already has two (or more) lines is left alone */
-  if(splitColors(x).d.split('\n').filter(l=>l.trim()).length>=2)return x;
   return mapLines(x,cells=>{
     const s=cstr(cells),p=lparts(s),inner=cells.slice(p.a,p.b),txt=cstr(inner);
     const vis=txt.replace(/\{[^{}]*\}|<[^>]*>/g,'').length;
@@ -5441,14 +5500,16 @@ function splitLong(x,max,gap){
       if(q<3||q>=txt.length-3||br[q]||qm[q])continue;
       marks.push(q);
     }
+    /* a punctuation cut is used only if it leaves at least two words and 30% of the text on each side and both parts fit;
+       otherwise the space that gives the two most even parts */
+    const total=vp[txt.length],words=t=>t.replace(/\{[^{}]*\}|<[^>]*>/g,'').trim().split(/\s+/).length;
+    const longest=q=>Math.max(vp[q],total-vp[q+1]);
+    const fair=q=>Math.min(vp[q],total-vp[q+1])>=total*0.3&&words(txt.slice(0,q))>1&&words(txt.slice(q+1))>1;
     let best=-1;
-    if(marks.length>=2&&vp[marks[1]]-vp[marks[0]]<gap)best=marks[1];
-    else if(marks.length)best=marks[0];
-    /* a punctuation cut that leaves one part over the limit is replaced by the balanced cut below, if that one is shorter */
-    const longest=q=>Math.max(vp[q],vp[txt.length]-vp[q+1]);
-    if(best>=0&&longest(best)>max){
-      for(let q=3;q<txt.length-3;q++){
-        if(txt[q]===' '&&!br[q]&&!qm[q]&&longest(q)<longest(best))best=q;
+    for(const q of marks)if(fair(q)&&longest(q)<=max&&(best<0||longest(q)<longest(best)))best=q;
+    if(best<0){
+      for(let q=1;q<txt.length-1;q++){
+        if(txt[q]===' '&&!br[q]&&!qm[q]&&(best<0||longest(q)<longest(best)))best=q;
       }
     }
     if(best>=0)cuts.push(best);
@@ -7082,7 +7143,7 @@ try{
     if(!q){ st.textContent = "ناوی فیلم یان دراماکە بنووسە."; return; }
     var key = "";
     try{ key = (localStorage.getItem("tmdb_api_key") || "").trim(); }catch(e){}
-    if(!key){ st.textContent = "سەرەتا کلیلی TMDB لە تابی «زانیاری فیلم» دابنێ — هەمان کلیل لێرەش بەکاردێت."; return; }
+    if(!key){ st.textContent = "سەرەتا کلیلی TMDB لە تابی API دابنێ — هەمان کلیل لێرەش بەکاردێت."; return; }
     st.textContent = "لە گەڕاندایە...";
     try{
       var r = await fetch("https://api.themoviedb.org/3/search/multi?api_key=" + encodeURIComponent(key)
@@ -8190,7 +8251,7 @@ admSearch.addEventListener("input", applyFilter);
   }
   startBtn.addEventListener('click',async function(){
     var apiKey=keyIn.value.trim();
-    if(!apiKey){say('error','تکایە سەرەتا کلیلی Gemini API بنووسە!');setOpen(true,true);keyIn.focus();return;}
+    if(!apiKey){say('error','تکایە سەرەتا کلیلی Gemini API بنووسە!');window.goApi('apiGem');return;}
     clearSay();running=true;ctrl=new AbortController();
     startBtn.disabled=true;stopBtn.disabled=false;prog.classList.remove('gm-hide');logBox.innerHTML='';
     var mdl=model(),bs=Math.max(5,parseInt(batchIn.value)||80),conc=Math.max(1,Math.min(10,parseInt(concIn.value)||3)),
@@ -8290,7 +8351,7 @@ admSearch.addEventListener("input", applyFilter);
   tStop.addEventListener('click',function(){if(tRunning&&tCtrl)tCtrl.abort();});
   tGo.addEventListener('click',async function(){
     var apiKey=keyIn.value.trim();
-    if(!apiKey){tSay('error','تکایە سەرەتا کلیلی Gemini API بنووسە!');setOpen(true,true);keyIn.focus();return;}
+    if(!apiKey){tSay('error','تکایە سەرەتا کلیلی Gemini API بنووسە!');window.goApi('apiGem');return;}
     var c=parsePlain(tIn.value);
     if(!c.length){tSay('error','هیچ دەقێک نەدۆزرایەوە!');return;}
     tCues=c;tClearSay();tRunning=true;tCtrl=new AbortController();
@@ -8372,7 +8433,7 @@ admSearch.addEventListener("input", applyFilter);
   function setOpen(o,keep){cfg.classList.toggle('open',o);cfgBtn.setAttribute('aria-expanded',o?'true':'false');if(keep)LS.set('gemini_chat_cfg_open',o?'1':'0');}
   var so=LS.get('gemini_chat_cfg_open');setOpen(so===null?!keyIn.value.trim():so==='1',false);
   cfgBtn.addEventListener('click',function(){setOpen(!cfg.classList.contains('open'),true);});
-  keyIc.addEventListener('click',function(){setOpen(true,true);setTimeout(function(){keyIn.focus();},300);});
+  keyIc.addEventListener('click',function(){window.goApi('apiGem');});
   sum();
 
   keyIn.addEventListener('input',function(){LS.set('gemini_chat_api_key',keyIn.value.trim());sum();});
@@ -8441,7 +8502,7 @@ admSearch.addEventListener("input", applyFilter);
     if(busy)return;
     var text=input.value.trim();if(!text)return;
     var key=keyIn.value.trim();
-    if(!key){setOpen(true,false);addErr('تکایە سەرەتا کلیلی Gemini API لە بەشی ڕێکخستن دابنێ!');keyIn.focus();return;}
+    if(!key){window.goApi('apiGem');addErr('تکایە سەرەتا کلیلی Gemini API لە تابی API دابنێ!');return;}
     welcome.classList.add('ch-hide');
     input.value='';input.style.height='auto';
     add('user',text);history.push({role:'user',parts:[{text:text}]});
@@ -8599,7 +8660,7 @@ async function search(){
   if(!q){card.hidden=true;return;}
   card.hidden=false;
   key=(store.get('tmdb_api_key')||'').trim();
-  if(!key){box.textContent='سەرەتا کلیلی TMDB لە تابی «زانیاری فیلم» دابنێ.';return;}
+  if(!key){box.textContent='سەرەتا کلیلی TMDB لە تابی API دابنێ.';return;}
   box.textContent='چاوەڕێ بکە…';
   try{
     const list=(await api('/search/multi',{query:q})).results.filter(x=>x.media_type==='movie'||x.media_type==='tv');
@@ -8617,7 +8678,7 @@ async function search(){
 
 function load(){
   key=(store.get('tmdb_api_key')||'').trim();
-  if(!key){['movie','tv'].forEach(t=>$('rl-'+t).innerHTML='<p class="msg">سەرەتا کلیلی TMDB لە تابی «زانیاری فیلم» دابنێ.</p>');return}
+  if(!key){['movie','tv'].forEach(t=>$('rl-'+t).innerHTML='<p class="msg">سەرەتا کلیلی TMDB لە تابی API دابنێ.</p>');return}
   const id=++run,day=$('rlDate').value;
   if(!day) return;
   section('movie',day,id);section('tv',day,id);
@@ -8632,6 +8693,32 @@ $('rlPrev').onclick=()=>step(-1);
 $('rlNext').onclick=()=>step(1);
 $('rlDate').onchange=load;
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.tab-btn[data-tab="release"]'))load()},true);
+})();
+</script>
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const read=k=>{try{return (localStorage.getItem(k)||'').trim()}catch(e){return ''}};
+/* new field -> the original fields, whose own code saves and uses the value */
+const map={apiGem:['geminiApiKey','gmKey','chatKey'],apiTmdb:['mfApiKey'],apiOmdb:['omdbApiKey']};
+const stored={apiGem:['gemini_api_key','gemini_srt_api_key','gemini_chat_api_key'],apiTmdb:['tmdb_api_key'],apiOmdb:['omdb_api_key']};
+const push=(id,v)=>map[id].forEach(t=>{const el=$(t);if(el){el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}));}});
+Object.keys(map).forEach(id=>{
+  const v=stored[id].map(read).find(Boolean)||'';
+  $(id).value=v;
+  if(v) push(id,v);
+  $(id).addEventListener('input',()=>push(id,$(id).value.trim()));
+});
+$('apiShow').onclick=()=>{
+  const show=$('apiGem').type==='password';
+  Object.keys(map).forEach(id=>$(id).type=show?'text':'password');
+  $('apiShow').textContent=show?'شاردنەوەی کلیلەکان':'پیشاندانی کلیلەکان';
+};
+window.goApi=id=>{
+  const t=document.querySelector('.tab-btn[data-tab="api"]');if(t) t.click();
+  setTimeout(()=>$(id).focus(),300);
+};
 })();
 </script>
 </body>
