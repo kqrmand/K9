@@ -6404,13 +6404,15 @@ const TRANSP=/(<[^>]*>|\{[^{}]*\}|[\u200E\u200F\u202A-\u202E\u2066-\u2069\u061C]
 /* every kind of space (normal, NBSP, thin, ideographic ...) is one "space"; zero-width junk is dropped */
 const SPC='[ \\t\\u00A0\\u1680\\u2000-\\u200A\\u202F\\u205F\\u3000]';
 const SPC_RUN=new RegExp(SPC+'+','g');
-const SPC_BEFORE_PUNCT=new RegExp(SPC+'+(?=[?\\u061F!\\u060C,\\u061B;:]|\\.(?!\\.))','g'); /* no gap before ? ؟ ! ، , ؛ ; : . (but "..." is left alone) */
+const SPC_BEFORE_PUNCT=new RegExp(SPC+'+(?=(?:[?\\u061F!\\u060C,\\u061B;:]|\\.(?!\\.))(?!\\p{L}))','gu'); /* no gap before ? ؟ ! ، , ؛ ; : . (but "..." is left alone) */
+/* "word ,next" -> "word, next": the space moves after the punctuation, it is never lost */
+const SPC_MISPLACED=new RegExp('(?<=\\S)'+SPC+'+([?\\u061F!\\u060C,\\u061B;:]+|\\.(?=\\p{Script=Arabic}))(?=\\p{L})','gu');
 function squeeze(line){
   line=line.replace(/[\u200B\uFEFF]/g,'');
   const parts=line.split(TRANSP);
   let prev=true,last=-1;
   for(let k=0;k<parts.length;k+=2){
-    let t=parts[k].replace(SPC_RUN,' ').replace(SPC_BEFORE_PUNCT,'');
+    let t=parts[k].replace(SPC_RUN,' ').replace(SPC_MISPLACED,'$1 ').replace(SPC_BEFORE_PUNCT,'');
     if(prev&&t[0]===' ')t=t.slice(1);
     parts[k]=t;
     if(t){prev=t[t.length-1]===' ';last=k;}
@@ -6418,9 +6420,9 @@ function squeeze(line){
   if(last>=0&&parts[last][parts[last].length-1]===' ')parts[last]=parts[last].slice(0,-1);
   /* a space left at the very start of a text piece that follows a tag / code, right before punctuation */
   let out=parts.join('');
-  out=out.replace(new RegExp(SPC+'+(?=[?\\u061F!\\u060C,\\u061B;:])','g'),'');
+  out=out.replace(new RegExp(SPC+'+(?=[?\\u061F!\\u060C,\\u061B;:](?!\\p{L}))','gu'),'');
   /* no gap between the text and "..." / "…" (a line that starts with ... or a dash / note before it is left alone) */
-  out=out.replace(new RegExp('([^\\s\\-\\u2013\\u2014\\u266A])'+SPC+'+(?=\\.{2,}|\\u2026)','g'),'$1');
+  out=out.replace(new RegExp('([^\\s\\-\\u2013\\u2014\\u266A.\\u2026?\\u061F!\\u060C,\\u061B;:])'+SPC+'+(?=(?:\\.{2,}|\\u2026)(?![.\\p{L}]))','gu'),'$1');
   return out;
 }
 /* no gaps just inside quotes / brackets:  " word "  ->  "word"   ( word )  ->  (word)
