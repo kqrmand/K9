@@ -10008,5 +10008,18 @@ html #panel-seditor>.card:has(>#seRoot.se-pfs){isolation:auto!important;}
   document.addEventListener('webkitfullscreenchange',sync);
 })();
 </script>
+<style>
+/* all tabs: net and colours show through boxes */
+html:not([data-theme="white"]) .panel .card{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;}
+html:not([data-theme="white"]) .panel .card::before,html:not([data-theme="white"]) .panel .card::after{display:none!important;}
+html:not([data-theme="white"]) .panel textarea,html:not([data-theme="white"]) .panel input.text-input,html:not([data-theme="white"]) .panel select.text-input,html:not([data-theme="white"]) .panel .ch-form,html:not([data-theme="white"]) .panel .filename,html:not([data-theme="white"]) .panel .strip,html:not([data-theme="white"]) .panel .cmp-ed-bar,html:not([data-theme="white"]) .panel .gm-log,html:not([data-theme="white"]) .panel .gm-presetnote,html:not([data-theme="white"]) .panel .gm-chip{background-color:rgba(8,70,80,.16)!important;}
+html:not([data-theme="white"]) .panel select.text-input option{background-color:#062a30!important;}
+</style>
+<style>
+/* light blur inside boxes */
+html:not([data-theme="white"]) .panel .card,html:not([data-theme="white"]) #panel-seditor>.card{background:rgba(4,30,36,.22)!important;-webkit-backdrop-filter:blur(3px)!important;backdrop-filter:blur(3px)!important;}
+html:not([data-theme="white"]) #panel-seditor>.card:has(>#seRoot.se-pfs){-webkit-backdrop-filter:none!important;backdrop-filter:none!important;}
+html:not([data-theme="white"]) #seRoot:fullscreen .se-list,html:not([data-theme="white"]) #seRoot.se-pfs .se-list{background:rgba(4,30,36,.22)!important;-webkit-backdrop-filter:blur(3px)!important;backdrop-filter:blur(3px)!important;border-radius:16px;}
+</style>
 </body>
 </html>
