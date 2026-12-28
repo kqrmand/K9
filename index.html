@@ -9983,5 +9983,30 @@ window.goApi=id=>{
 html[data-theme] #panel-seditor:has(.se-lw.solo)>.card,html #panel-seditor:has(.se-lw.solo)>.card{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-color:transparent!important;box-shadow:none!important;}
 html #panel-seditor:has(.se-lw.solo)>.card::before,html #panel-seditor:has(.se-lw.solo)>.card::after{display:none!important;}
 </style>
+<style>
+/* editor: net visible in list view and full screen */
+html[data-theme] #panel-seditor>.card,html #panel-seditor>.card{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-color:transparent!important;box-shadow:none!important;}
+html #panel-seditor>.card::before,html #panel-seditor>.card::after{display:none!important;}
+html:not([data-theme="white"]) #panel-seditor .se-list:not(.solo) .se-blk:nth-child(odd){background-color:rgba(10,75,85,.20)!important;}
+html:not([data-theme="white"]) #panel-seditor .se-list:not(.solo) .se-blk:nth-child(even){background-color:rgba(3,32,38,.08)!important;}
+#seRoot:fullscreen,#seRoot.se-pfs{isolation:isolate;}
+html:not([data-theme="white"]) #seRoot:fullscreen,html:not([data-theme="white"]) #seRoot.se-pfs{background:radial-gradient(55% 40% at 50% 14%,rgba(0,200,215,.34),transparent 72%),radial-gradient(45% 35% at 85% 85%,rgba(0,170,190,.18),transparent 72%),#020a0c!important;}
+html #panel-seditor>.card:has(>#seRoot.se-pfs){isolation:auto!important;}
+</style>
+<script>
+(function(){
+  var root=document.getElementById('seRoot'),net=document.getElementById('pentaNet');
+  if(!root||!net)return;
+  var home=net.parentNode,next=net.nextSibling;
+  function sync(){
+    var fs=(document.fullscreenElement||document.webkitFullscreenElement)===root||root.classList.contains('se-pfs');
+    if(fs&&net.parentNode!==root)root.appendChild(net);
+    else if(!fs&&net.parentNode===root)home.insertBefore(net,next);
+  }
+  new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['class']});
+  document.addEventListener('fullscreenchange',sync);
+  document.addEventListener('webkitfullscreenchange',sync);
+})();
+</script>
 </body>
 </html>
