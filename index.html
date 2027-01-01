@@ -10021,5 +10021,49 @@ html:not([data-theme="white"]) .panel .card,html:not([data-theme="white"]) #pane
 html:not([data-theme="white"]) #panel-seditor>.card:has(>#seRoot.se-pfs){-webkit-backdrop-filter:none!important;backdrop-filter:none!important;}
 html:not([data-theme="white"]) #seRoot:fullscreen .se-list,html:not([data-theme="white"]) #seRoot.se-pfs .se-list{background:rgba(4,30,36,.22)!important;-webkit-backdrop-filter:blur(3px)!important;backdrop-filter:blur(3px)!important;border-radius:16px;}
 </style>
+<style>
+.pst-btn{display:flex;align-items:center;justify-content:center;gap:8px;margin:12px auto 4px;padding:11px 24px;min-width:210px;border-radius:999px;border:1px solid rgba(120,235,245,.38);background:linear-gradient(135deg,rgba(0,190,205,.30),rgba(4,60,70,.45));box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 6px 18px rgba(0,0,0,.28);color:#eafdff;font:inherit;font-weight:700;cursor:pointer;transition:transform .15s,filter .15s}
+.pst-btn:hover{filter:brightness(1.15)}
+.pst-btn:active{transform:scale(.96)}
+.pst-btn:focus-visible{outline:2px solid #7debf5;outline-offset:2px}
+.pst-btn svg{width:18px;height:18px;flex:none}
+html[data-theme="white"] .pst-btn{background:#fff;color:#0b3b43;border-color:rgba(0,0,0,.14);box-shadow:0 4px 14px rgba(0,0,0,.10)}
+.pst-back{position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.55);display:flex;align-items:flex-start;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 24px) 14px 14px}
+.pst-box{width:100%;max-width:520px;background:#06252b;color:#fff;border-radius:18px;padding:14px;text-align:center}
+.pst-box textarea{width:100%;box-sizing:border-box;height:40vh;font-size:16px;direction:ltr;border-radius:12px;padding:10px;background:#02100f;color:#fff}
+.pst-box .pst-btn{display:inline-flex;min-width:0;margin:10px 4px 0}
+</style>
+<script>
+/* paste mode: pasted text goes through the same path as a chosen file */
+(function(){
+  function btn(text,fn){var b=document.createElement('button');b.type='button';b.className='pst-btn';b.textContent=text.replace('📋 ','');
+    if(text.indexOf('📋')===0)b.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6v3H9zM9 5.5H6.5A1.5 1.5 0 0 0 5 7v12a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19V7a1.5 1.5 0 0 0-1.5-1.5H15M9 12h6M9 16h4"/></svg>');b.onclick=fn;return b;}
+  function openBox(input){
+    var back=document.createElement('div');back.className='pst-back';
+    var box=document.createElement('div');box.className='pst-box';box.dir='rtl';
+    var ta=document.createElement('textarea');ta.placeholder='دەقی SRT لێرە پەیست بکە';
+    var msg=document.createElement('div');
+    box.append(ta,msg,btn('✓ بارکردن',function(){
+      var t=ta.value.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n').trim();
+      if(!/\d{1,2}:\d{2}[:.,\d]*\s*-->/.test(t)){msg.textContent='هیچ کاتێکی ژێرنووس (-->) نەدۆزرایەوە';return;}
+      try{
+        var dt=new DataTransfer();
+        dt.items.add(new File([t+'\n'],/^WEBVTT/.test(t)?'paste.vtt':'paste.srt',{type:'text/plain'}));
+        input.files=dt.files;
+        input.dispatchEvent(new Event('change',{bubbles:true}));
+        back.remove();
+      }catch(e){msg.textContent='ئەم وێبگەڕە پشتگیری ناکات: '+e.message;}
+    }),btn('✕ داخستن',function(){back.remove();}));
+    back.appendChild(box);document.body.appendChild(back);ta.focus();
+  }
+  ['fileX','fileChunk','seFile','gmFile','file1','file2','fileU','fileC'].forEach(function(id){
+    var input=document.getElementById(id);if(!input)return;
+    var zone=input.closest('.drop')||input.previousElementSibling;if(!zone)return;
+    if(id==='gmFile'){var run=zone.closest('.gm-run');if(run){run.parentNode.insertBefore(btn('📋 پەیستکردنی دەق',function(){openBox(input);}),run);return;}}
+    var wrap=document.createElement('div');zone.parentNode.insertBefore(wrap,zone);
+    wrap.append(zone,btn('📋 پەیستکردنی دەق',function(){openBox(input);}));
+  });
+})();
+</script>
 </body>
 </html>
